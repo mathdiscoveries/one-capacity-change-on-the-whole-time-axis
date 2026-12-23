@@ -11,12 +11,12 @@ classification:
 sources:
   - title: "Polynomial-time minimum cuts over all time with one capacity change"
     authors: ["Tyler B. Hughes"]
-    id: "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
+    id: "https://doi.org/10.5281/zenodo.25578565"
     type: paper
-    location: "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
+    location: "https://doi.org/10.5281/zenodo.25578565"
     relationship: formalizes
     author_endorsement: participated
-    note: "Formalization of the companion research finding. Both polynomial-time theorems and the fresh-boundary impossibility are proved."
+    note: "Formalization of the companion research finding. Both polynomial-time theorems and the fresh-boundary impossibility are proved. Companion page: https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis."
   - title: "Dynamic Flows with Time-Dependent Capacities"
     authors: ["Thomas Bläsius", "Adrian Feilhauer", "Jannik Westenfelder"]
     id: "arXiv:2302.07657"

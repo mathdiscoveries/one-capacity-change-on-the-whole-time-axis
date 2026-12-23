@@ -26,7 +26,8 @@ theorem answerSpec (N : Net) : ∃ σ : Fin N.n → Side, N.data.answer.1 = List
   rw [answerData]
   exact e
 
-/-- General delays: a cut with one kind of switch has the exact affine cost. -/
+/-- General delays: a one-direction schedule agrees on each bounded interval
+with optima of all sufficiently padded windows, at a cost affine in both ends. -/
 theorem generalOptimum (N : Net) : ∃ (σ : Fin N.n → Side) (c : ℚ),
     uniformDirection σ ∧
     let X := fun v => (σ v).times

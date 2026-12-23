@@ -30,8 +30,9 @@ theorem fallShift (R S : SourceSide N) (t : Fin N.n → ℤ) (a : ℤ) :
   ext v
   simp only [memFall, sub_lt_iff_lt_add]
 
-/-- Shift a layer so that the changed arc starts or ends its crossing at the
-change. The tail switches at zero, or the head at the delay. -/
+/-- Shift all times by one constant, so that the tail of the changed arc has
+time zero if `tail` holds, and its head has the delay as its time otherwise. An
+end that the layer does not move has no switch there. -/
 def pin (N : Net) (D : Fin N.m → ℕ) (tail : Prop) (t : Fin N.n → ℤ) : Fin N.n → ℤ :=
   fun v => t v + if tail then -t (N.src N.changed) else D N.changed - t (N.dst N.changed)
 

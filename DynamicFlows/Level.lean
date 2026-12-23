@@ -94,7 +94,8 @@ theorem levelAdmissible {X : Path N} {c c' : ℤ}
     rw [Finset.filter_false_of_mem fun k hk => (ok k hk).2]
     simp
 
-/-- Total capacity times delay, the largest cost hidden by one interval end. -/
+/-- Sum of weight times delay over the arcs. At a nonnegative rate it bounds the
+cost hidden by one interval end from above. -/
 def Net.slack (N : Net) (D : Fin N.m → ℕ) (p : ℚ) : ℚ := ∑ e, N.weight p e * D e
 
 theorem heldShift (X : Path N) (c c' : ℤ) (v : Fin N.n) (d : ℕ) :

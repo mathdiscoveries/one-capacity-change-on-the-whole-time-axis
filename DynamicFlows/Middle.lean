@@ -7,9 +7,10 @@ module
 public import DynamicFlows.Level
 public import DynamicFlows.Balance
 
-/-! Cost of the middle interval. Any transition between the two extreme sides
-costs at least one falling and one rising transition at the balancing rate, and
-switches at the change time attain this bound. -/
+/-! Cost of the middle interval. Any admissible transition between the two
+extreme sides costs at least one falling and one rising transition at the
+balancing rate. `middleCost` in `Pins.lean` shows that optimal layers, suitably
+shifted in time, attain this bound. -/
 
 @[expose] public section
 noncomputable section
@@ -51,7 +52,10 @@ theorem actualSummable {X : Path N} {L H : SourceSide N} (h : goes X L H) :
   · have : ¬ k < 0 := by omega
     simp only [this, ite_false, hb k hk, sub_self]
 
-/-- Two transitions meeting in a constant stretch can be joined without loss. -/
+/-- Follow `X` before time `w` and `Y` from `w` on. If `X` is a constant side `S`
+from `w` on, `Y` is `S` before `w + M` and no delay exceeds `M`, then by
+`fluxGlue` the flux is that of `X` plus that of `Y` minus the static cost of
+`S`. -/
 def glue (w : ℤ) (X Y : Path N) : Path N := fun k => if k < w then X k else Y k
 
 theorem fluxGlue (p : ℚ) {X Y : Path N} {S : SourceSide N} {w : ℤ} {M : ℕ}
@@ -82,8 +86,9 @@ theorem goesGlue {X Y : Path N} {R S T : SourceSide N} {w : ℤ} (h : goes X R S
   · simp only [glue, show ¬ k < w by omega, ite_false]
     exact hb' k (by omega)
 
-/-- With zero weight between the two differences, the meets of a path between P
-and Q with L and H cost no more than the path itself. -/
+/-- Take a path between `L ∩ H` and `L ∪ H`, a nonnegative rate and zero weight
+between the two differences. The meets of the path with `L` and with `H` together
+cost at most the path itself plus the static cost of `L ∩ H`. -/
 theorem fluxSplit {p : ℚ} (hp : 0 ≤ p) {L H : SourceSide N}
     (eq : N.atRate p L + N.atRate p H = N.atRate p (L ∩ H) + N.atRate p (L ∪ H))
     (X : Path N) (lower : ∀ k, L ∩ H ⊆ X k) (upper : ∀ k, X k ⊆ L ∪ H) (k : ℤ) :

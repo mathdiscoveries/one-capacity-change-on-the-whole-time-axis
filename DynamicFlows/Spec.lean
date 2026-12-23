@@ -11,8 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Fin.VecNotation
 
-/-! Statement file. It defines the model and the two main propositions.
-`DynamicFlows.Main` proves both of them. -/
+/-! Statement file. It defines the model and the three main propositions.
+`DynamicFlows.Main` proves the two algorithmic ones, `oneChangeMinCut` and
+`surroundingClaim`. `DynamicFlows.Fresh` proves `freshClaim`. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory
@@ -147,8 +148,8 @@ def Net.extension (N : Net) (X : Cut N) (c : ℚ) : Prop :=
 the output have the same direction, and the least cost on every window that
 extends far enough on both sides is an affine function of its two ends. When
 the least minimum side before the change is not contained in the greatest one
-after it, any extra rising layer lies beyond any fixed observation window, so
-only the falling layer remains in the output. -/
+after it, the proof can place the extra rising layer beyond any fixed observation
+window, so only the falling layer remains in the output. -/
 def surroundingClaim : Prop :=
   ∃ alg : Net → List Side × ℚ,
     Nonempty (Turing.TM2ComputableInPolyTime encNet encOut alg) ∧

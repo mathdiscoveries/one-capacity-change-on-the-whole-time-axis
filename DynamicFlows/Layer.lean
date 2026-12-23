@@ -171,8 +171,10 @@ theorem rawCongr {A B : ℕ → Bool} {n : ℕ} {E : List Arc} {t u : ℕ → �
   unfold rawArc
   rw [h _ (hE e he).1, h _ (hE e he).2]
 
-/-- The solver call returns optimal times for the transition whenever some
-optimum lies in the given box. -/
+/-- Let the anchor and all arc ends lie below `n`, and let `M ≥ 0` bound the
+absolute offsets. The solver call returns optimal times with the anchor at zero
+whenever some such optimum has its first `n` entries at most `K - M` in absolute
+value. -/
 theorem solveSpec {A B : ℕ → Bool} {n a K : ℕ} {M : ℤ} {E : List Arc} (ha : a < n)
     (hE : ∀ e ∈ E, e.1 < n ∧ e.2.1 < n ∧ |e.2.2.2| ≤ M) (h0 : 0 ≤ M)
     (opt : ∃ u : ℕ → ℤ, u a = 0 ∧ (∀ v < n, |u v| ≤ K - M) ∧

@@ -6,9 +6,10 @@ module
 
 public import DynamicFlows.Flux
 
-/-! Sorting each moving vertex into one switch cannot increase the excess of a
-transition at a nonnegative rate. The four boundary and middle problems then
-have one integer variable per moving vertex. -/
+/-! At a nonnegative rate, take a transition that always stays between its two
+nested ends. Sorting each moving vertex into one switch cannot increase its
+excess. The four boundary and middle problems then have one integer variable per
+moving vertex. -/
 
 @[expose] public section
 noncomputable section
@@ -38,7 +39,8 @@ theorem fluxBits (p : ℚ) (X : Path N) (k : ℤ) :
   unfold Net.flux bit
   exact Finset.sum_congr rfl fun e _ => by split <;> simp
 
-/-- Equal occupation sums and nested step sets give a smaller total crossing. -/
+/-- Replacing two membership sequences by nested ones with equal occupation sums
+does not increase the total crossing. -/
 theorem arcSort (d : ℕ) (x y x' y' : ℤ → Prop)
     (sx : Summable fun k => bit (x k) - bit (x' k))
     (sy : Summable fun k => bit (y k) - bit (y' k))

@@ -829,7 +829,7 @@ theorem formNow : Net.form gate 5 (fun e => lag e) ∅ left (fun _ => 0) ≠ -15
   rw [Net.form, oneArc, arcForm, gateSrc, gateDst]
   simp [Net.weight, leftHas, leftLacks]
 
-/-- Opening three units late saves three units of flow at rate five. -/
+/-- Opening three time units late at rate five lowers the cost by fifteen. -/
 theorem excessLate : Net.excess gate lag 5 ∅ left (rise ∅ left fun _ => 3) = -15 := by
   rw [excessRise 5 (Finset.empty_subset _), formEnters]
 

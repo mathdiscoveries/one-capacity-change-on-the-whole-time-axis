@@ -8,8 +8,9 @@ public import DynamicFlows.Pins
 public import DynamicFlows.Stability
 public import Mathlib.MeasureTheory.Function.Floor
 
-/-! A continuous cut is an integral of integer-time cuts when all delays are
-multiples of one grid length. The phase of a departure inside its grid cell is
+/-! When all delays are multiples of one positive grid length, the cost of a
+valid cut on a window `[A, B)` with `A ≤ B` is an integral of integer-time costs
+(`foldCost` in `General.lean`). The phase of a departure inside its grid cell is
 preserved by every delay. -/
 
 @[expose] public section

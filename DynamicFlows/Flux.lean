@@ -11,8 +11,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Data.Int.Interval
 
-/-! Integer-time cuts. A path assigns a source side to every integer time and
-an arc with integer delay is charged when its delayed head is out. -/
+/-! Integer-time cuts. A path assigns a set of vertices to every integer time.
+An arc with nonnegative integer delay is charged when its tail is in at the
+departure and its head is out at the arrival. -/
 
 @[expose] public section
 noncomputable section

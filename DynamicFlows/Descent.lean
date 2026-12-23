@@ -15,12 +15,14 @@ public import Mathlib.Tactic.Positivity
 # Steepest descent for piecewise linear costs of integer potentials
 
 The energy of a potential `t` is the sum of `c * max 0 (t j - t i - d)` over
-arcs `(i, j, c, d)`. For each scale `2 ^ k` one minimum cut finds the best set
-of vertices to raise by `2 ^ k`; a step takes the best scale. When `2 ^ K`
-exceeds twice the spread of all potentials no worse than the start, convexity
-makes the possible gain at most `n * K` times the gain of one step, so `n * K`
-steps halve the distance to the least energy, and `n * K * R` steps reach it
-when the starting energy is below `2 ^ R`. -/
+arcs `(i, j, c, d)`. Let all arcs join vertices below `n`, and let the minimum
+cuts use `B` bits, where `2 ^ B` exceeds `2 ^ (K + 1)` times the sum of the unit
+costs `c`. For each scale `2 ^ k` with `k < K` one minimum cut then finds the
+best set of vertices to raise by `2 ^ k`; a step takes the best scale. When
+`2 ^ K` exceeds twice the spread of all potentials no worse than the start,
+convexity makes the possible gain at most `n * K` times the gain of one step, so
+`n * K` steps at least halve the distance to the least energy, and `n * K * R`
+steps reach it when the starting energy is below `2 ^ R`. -/
 
 @[expose] public section
 noncomputable section
@@ -60,7 +62,9 @@ def share (n : ℕ) (t : List ℤ) (m : ℤ) (e : Arc) (u v : ℕ) : ℕ :=
 def weight (n : ℕ) (E : List Arc) (t : List ℤ) (m : ℤ) : List (List ℕ) :=
   table (n + 2) fun u v => (E.map fun e => share n t m e u v).sum
 
-/-- The potential after raising the best set by `2 ^ k`. -/
+/-- The potential after raising by `2 ^ k` the set that the minimum cut routine
+returns. By `cand_le` no set is better if all arcs join vertices below `n` and
+`2 ^ B` exceeds `2 ^ (K + 1)` times the sum of the unit costs for some `K > k`. -/
 def cand (n B : ℕ) (E : List Arc) (t : List ℤ) (k : ℕ) : List ℤ :=
   (List.range n).map fun i => pot t i +
     if (minCut (n + 2) B (weight n E t (2 ^ k)) n (n + 1)).getD i false = true
@@ -365,8 +369,10 @@ theorem gain_level (hδ : 0 ≤ δ) (S : ℕ → Bool) : ∀ K : ℕ, (∀ k < K
       push_cast at h2 h3 ⊢
       linarith
 
-/-- Raising by `y` gains at most `m * K` times the best gain when `y` has
-`m` distinct nonzero values. -/
+/-- Let all arcs join vertices below `n`, and let `δ ≥ 0` bound the gain of
+raising any one set by `2 ^ k` with `k < K`. If the entries of `y` below `n` are
+less than `2 ^ K` and have at most `m` distinct nonzero values, then raising by
+`y` gains at most `m * K` times `δ`. -/
 theorem gain_levels (hE : ∀ e ∈ E, e.1 < n ∧ e.2.1 < n) (hδ : 0 ≤ δ)
     (h : ∀ k < K, ∀ S : ℕ → Bool, energy E t ≤
       energy E (fun i => t i + if S i = true then 2 ^ k else 0) + δ) :
@@ -497,10 +503,11 @@ theorem halving {f : ℕ → ℤ} {e : ℤ} {N : ℕ} (h1 : ∀ k, f (k + 1) ≤
     rw [mul_add, mul_one, pow_succ]
     nlinarith
 
-/-- The descent returns `n` values and reaches the least energy. Here `T`
-bounds the spread of all potentials that are no worse than `t0`, scales
-below `2 ^ K` cover `2 * T`, `2 ^ R` exceeds the starting energy, and the
-minimum cuts use `B` bits. -/
+/-- The descent returns `n` values and reaches the least energy. Here all arcs
+join vertices below `n`, `T` bounds the spread of all potentials that are no
+worse than `t0`, `2 ^ K` exceeds `2 * T`, `2 ^ R` exceeds the starting energy,
+and the minimum cuts use `B` bits, where `2 ^ B` exceeds `2 ^ (K + 1)` times the
+sum of the unit costs. -/
 theorem descend_spec {n K B R : ℕ} {E : List Arc} {t0 : List ℤ} {T : ℤ}
     (hE : ∀ e ∈ E, e.1 < n ∧ e.2.1 < n)
     (hbox : ∀ t : ℕ → ℤ, energy E t ≤ energy E (pot t0) →

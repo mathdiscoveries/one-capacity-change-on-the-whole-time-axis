@@ -7,9 +7,10 @@ module
 public import DynamicFlows.Pins
 
 /-! The four transition problems have explicit piecewise-linear objectives.
-Each excess is a weighted sum of positive parts of time differences, with one
-integer variable per moving vertex. Closing long gaps between switch times
-never raises the objective, so optimal integer times exist in a fixed box. -/
+The excess of a sorted transition is a weighted sum of linear terms in single
+switch times and positive parts of shifted time differences, with one integer
+variable per moving vertex. Closing long gaps between switch times never raises
+the objective, so optimal integer times exist in a fixed box. -/
 
 @[expose] public section
 noncomputable section

@@ -98,10 +98,10 @@ theorem squeezeFall {p : ℚ} (hp : 0 ≤ p) {R S : SourceSide N} (sub : S ⊆ R
 
 variable {q m lo hi : ℚ} {L H : SourceSide N}
 
-/-- Optimal integer times of the four transition objectives lie in a fixed box
-and give the least cost of each of the four transitions among all admissible
-transitions with the same ends, not only among sorted ones. The opening stays
-inside `L` and the closing contains `H`. -/
+/-- Some optimal integer times of the four transition objectives lie in a fixed
+box. They give the least cost of each of the four transitions among all
+admissible transitions with the same ends, not only among sorted ones. The
+opening stays inside `L` and the closing contains `H`. -/
 theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D e ≤ M) :
     ∃ first down up last : Fin N.n → ℤ,
       (∀ v, |first v| ≤ N.n * ((M : ℤ) + 1) ∧ |down v| ≤ N.n * ((M : ℤ) + 1) ∧

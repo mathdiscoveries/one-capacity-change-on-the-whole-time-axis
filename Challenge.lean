@@ -159,8 +159,8 @@ def Net.extension (N : Net) (X : Cut N) (c : ℚ) : Prop :=
 the output have the same direction, and the least cost on every window that
 extends far enough on both sides is an affine function of its two ends. When
 the least minimum side before the change is not contained in the greatest one
-after it, any extra rising layer lies beyond any fixed observation window, so
-only the falling layer remains in the output. -/
+after it, the proof can place the extra rising layer beyond any fixed observation
+window, so only the falling layer remains in the output. -/
 def surroundingClaim : Prop :=
   ∃ alg : Net → List Side × ℚ,
     Nonempty (Turing.TM2ComputableInPolyTime encNet encOut alg) ∧
@@ -612,8 +612,9 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Choose 11 on the first path whenever it can avoid paying by
-escaping at the boundary, or when the new rate has taken effect. -/
+/-- At source departures `r ≥ A`, choose 11 on the first path if `0 ≤ r`, when
+the new rate applies, or if `B - 6 ≤ r`, when its last arc no longer fits, and
+choose 1 on the second path if `B - 2 ≤ r`. All other bits are 0. -/
 def pathPlan (A B : ℝ) : Cut twoPaths :=
   let U := Ici A ∩ (Ici 0 ∪ Ici (B-6))
   fromGroups U U (Ici A ∩ Ici (B-2))
@@ -799,8 +800,9 @@ def Net.opening (N : Net) (L : SourceSide N) (Y : Path N) : Prop :=
 def Net.closing (N : Net) (H : SourceSide N) (Z : Path N) : Prop :=
   goes Z H Finset.univ ∧ (∀ k < 0, H ⊆ Z k ∧ N.t ∉ Z k) ∧ ∀ k ≥ 0, Z k = Finset.univ
 
-/-- Shift a layer so that the changed arc starts or ends its crossing at the
-change. The tail switches at zero, or the head at the delay. -/
+/-- Shift all times by one constant, so that the tail of the changed arc has
+time zero if `tail` holds, and its head has the delay as its time otherwise. An
+end that the layer does not move has no switch there. -/
 def pin (N : Net) (D : Fin N.m → ℕ) (tail : Prop) (t : Fin N.n → ℤ) : Fin N.n → ℤ :=
   fun v => t v + if tail then -t (N.src N.changed) else D N.changed - t (N.dst N.changed)
 
@@ -894,10 +896,10 @@ theorem tieSides (N : Net) : ∃ (q : ℚ) (L H : SourceSide N),
         N.dst N.changed ∈ L ∧ N.dst N.changed ∉ H)) := by
   sorry
 
-/-- Optimal integer times of the four transition objectives lie in a fixed box
-and give the least cost of each of the four transitions among all admissible
-transitions with the same ends, not only among sorted ones. The opening stays
-inside `L` and the closing contains `H`. -/
+/-- Some optimal integer times of the four transition objectives lie in a fixed
+box. They give the least cost of each of the four transitions among all
+admissible transitions with the same ends, not only among sorted ones. The
+opening stays inside `L` and the closing contains `H`. -/
 theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D e ≤ M) :
     ∃ first down up last : Fin N.n → ℤ,
       (∀ v, |first v| ≤ N.n * ((M : ℤ) + 1) ∧ |down v| ≤ N.n * ((M : ℤ) + 1) ∧
@@ -974,7 +976,8 @@ noncomputable section
 open scoped Classical
 namespace DynamicFlows
 
-/-- General delays: a cut with one kind of switch has the exact affine cost. -/
+/-- General delays: a one-direction schedule agrees on each bounded interval
+with optima of all sufficiently padded windows, at a cost affine in both ends. -/
 theorem generalOptimum (N : Net) : ∃ (σ : Fin N.n → Side) (c : ℚ),
     uniformDirection σ ∧
     let X := fun v => (σ v).times

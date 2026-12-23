@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "sources_sha256": "1a14b89ea94cc7a8829724a02477331032af6f14bd4819b5124aedc13f173164",
   "discipline": "tcs",
+  "sources_sha256": "0b6e53dd73e7a8dcd9b93c664d0869586e5f608c7fb64404824faaa7c29a004c",
   "scope": {
     "axiom_reports": 690,
-    "specification_definitions": 105,
+    "specification_definitions": 72,
     "compared_theorems": 65,
     "supporting": 625,
-    "note": "Verify.lean queries 690 distinct library theorems, comprising 65 compared results and 625 supporting theorems. The comparator separately checks 105 definition entries. The packet identifies 72 project-local model definitions for individual grading. Neither the specification placeholders nor every public helper or definition has a standalone axiom query."
+    "note": "Verify.lean queries 65 compared library theorems and 625 supporting library theorems. The 72 explicit specification definitions have separate model checks. The comparison includes 105 definition constants counting generated declarations. Definitions and other helpers need not have standalone #print axioms queries. Challenge.lean supplies statements with placeholders. Solution.lean imports the proofs."
   },
   "claims": [
     {
@@ -610,7 +610,7 @@
     },
     {
       "claim_id": "C56",
-      "informal_statement": "For R ⊆ S, the excess at rate p of the rising transition from R to S with entry times t equals Net.form, the exact weighted piecewise-linear transition objective, at t with the arc delays. The rate p may be negative. The linear programming reading of this objective applies only to nonnegative arc weights.",
+      "informal_statement": "For nonnegative integer delays, integer entry times t and R ⊆ S, the excess at rate p of the rising transition from R to S equals Net.form, the exact weighted piecewise-linear transition objective, at t with the arc delays. The rate p may be negative. The linear programming reading of this objective applies only to nonnegative arc weights.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
@@ -621,7 +621,7 @@
     },
     {
       "claim_id": "C57",
-      "informal_statement": "For S ⊆ R, the excess at rate p of the falling transition from R to S with exit times t equals the weighted piecewise-linear transition objective Net.form from S to R with negated times and negated delays. The rate p may be negative. The linear programming reading applies only to nonnegative arc weights.",
+      "informal_statement": "For nonnegative integer delays, integer exit times t and S ⊆ R, the excess at rate p of the falling transition from R to S equals the weighted piecewise-linear transition objective Net.form from S to R with negated times and negated delays. The rate p may be negative. The linear programming reading applies only to nonnegative arc weights.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
@@ -632,7 +632,7 @@
     },
     {
       "claim_id": "C58",
-      "informal_statement": "Let A ⊆ B be sides neither of which gets cheaper at rate p by moving vertices of B outside A other than an anchor. If all signed delays have absolute value at most M, the weighted piecewise-linear transition objective Net.form, restricted to integer times with the anchor at time zero, has a minimizer with all entries at most n(M + 1) in absolute value. The rate p may be negative if these conditions hold. The linear programming reading applies only to nonnegative arc weights.",
+      "informal_statement": "Let A ⊆ B be sides neither of which gets cheaper at rate p by moving vertices of B outside A other than an anchor. If all signed delays are integers of absolute value at most a natural number M, the weighted piecewise-linear transition objective Net.form, restricted to integer times with the anchor at time zero, has a minimizer with all entries at most n(M + 1) in absolute value. The rate p may be negative if these conditions hold. The linear programming reading applies only to nonnegative arc weights.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
@@ -654,7 +654,7 @@
     },
     {
       "claim_id": "C60",
-      "informal_statement": "For balanced data and integer delays at most M there are integer times, all at most n(M + 1) in absolute value, for the four transitions ∅ → L at the old rate, L → L ∩ H and L ∩ H → H at rate q, and H → V at the new rate. They are optimal among single-switch times. At these times the four values of the weighted piecewise-linear transition objective Net.form, whose arc weights are all nonnegative here, are attained minima of the excess over all admissible transitions with the same ends, where the opening is empty before time zero and stays inside L from then on, and the closing contains H before time zero and is the full vertex set from then on.",
+      "informal_statement": "For balanced data and nonnegative integer delays at most a natural number M there are integer times, all at most n(M + 1) in absolute value, for the four transitions ∅ → L at the old rate, L → L ∩ H and L ∩ H → H at rate q, and H → V at the new rate. They are optimal among single-switch times. At these times the four values of the weighted piecewise-linear transition objective Net.form, whose arc weights are all nonnegative here, are attained minima of the excess over all admissible transitions with the same ends, where the opening is empty before time zero and stays inside L from then on, and the closing contains H before time zero and is the full vertex set from then on.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
@@ -676,7 +676,7 @@
     },
     {
       "claim_id": "C62",
-      "informal_statement": "If all delays are integer multiples of a rational grid step δ > 0, the schedule read from the optimal middle transition switches in one direction only, is valid with constant tails, is stable under bounded edits and has padded extensions with intercept δ times the sum of the four transition costs.",
+      "informal_statement": "Let δ > 0 be a rational grid step of which every delay is an integer multiple. For balanced data and optimal transition times for the delays in units of δ, the schedule `sides`, read from the shifted rising times if L ⊆ H and from the shifted falling times otherwise, switches in one direction only, is valid with constant tails, is stable under bounded edits and has padded extensions with intercept δ times the sum of the four transition costs.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
@@ -717,736 +717,880 @@
       "witness_coverage": "inapplicable"
     }
   ],
-  "domain_model_checks": [
-    {
-      "decl": "DynamicFlows.Net",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Finite indices distinguish parallel arcs and permit loops. The terminals differ. A rational time and unequal old and new rates specify exactly one change. Rates and delays may be zero."
-    },
-    {
-      "decl": "DynamicFlows.Cut",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A vertex maps to a set of real times. Keeping the raw carrier unrestricted lets validity impose all feasibility tests explicitly."
-    },
-    {
-      "decl": "DynamicFlows.Net.valid",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "MeasurableSet on the real line gives Borel membership. The source set equals the whole line and the sink set is empty, including at exceptional points."
-    },
-    {
-      "decl": "DynamicFlows.Net.rate",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The new value applies only on the marked arc for departures at or after z. All other rates retain their input values."
-    },
-    {
-      "decl": "DynamicFlows.Net.charge",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The indicator tests the tail at departure and the head at departure plus that arc’s delay. The multiplier uses departure time."
-    },
-    {
-      "decl": "DynamicFlows.Net.window",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The indicator keeps precisely A ≤ r and r+d < B, including the case of an empty feasible range."
-    },
-    {
-      "decl": "DynamicFlows.Net.cost",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each arc contributes its own restricted Lebesgue integral. The finite sum counts parallel arcs separately and adds no storage term."
-    },
-    {
-      "decl": "DynamicFlows.Net.minimum",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Validity and comparison with every valid real-time competitor express an attained optimum for the standalone window."
-    },
-    {
-      "decl": "DynamicFlows.Net.grouped",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each summand evaluates the restricted charge at its own translated argument. Translation invariance preserves the integral in C16."
-    },
-    {
-      "decl": "DynamicFlows.slice",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — network and standalone cost",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Filtering all vertices at a real instant recovers the actual membership set even at a switch."
-    },
-    {
-      "decl": "DynamicFlows.SourceSide",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Every vertex subset is representable. The empty and full sets are also needed for the outer transition layers."
-    },
-    {
-      "decl": "DynamicFlows.Net.admissible",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The predicate requires source membership and sink exclusion, with no graph connectivity condition."
-    },
-    {
-      "decl": "DynamicFlows.Net.staticCost",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The Boolean selects an epoch. Only arcs leaving the set contribute and only the marked rate can change."
-    },
-    {
-      "decl": "DynamicFlows.Net.staticMin",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "An admissible side attains the proposed rational value and every admissible side has cost at least that value."
-    },
-    {
-      "decl": "DynamicFlows.Net.atRate",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The parameter replaces exactly one coefficient in the outgoing sum. This algebraic definition also admits signed test values."
-    },
-    {
-      "decl": "DynamicFlows.Net.opt",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Admissibility and comparison against every admissible side define a minimizer at the supplied rate."
-    },
-    {
-      "decl": "DynamicFlows.Balanced",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The range, lower bound, corrected epoch values and extreme minimizing sides encode the static tie. C54 supplies such data on every input."
-    },
-    {
-      "decl": "DynamicFlows.fits",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §1 — static cuts and the balancing rate",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A strictly cheaper epoch requires a crossing and a strictly dearer one forbids it. At equality either bit is allowed."
-    },
-    {
-      "decl": "DynamicFlows.Net.agree",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Membership equivalence holds for each vertex at every point of the half-open observation interval."
-    },
-    {
-      "decl": "DynamicFlows.Net.tails",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Membership is constant separately below a and from b onward. The two constants can differ by vertex and by tail."
-    },
-    {
-      "decl": "DynamicFlows.Net.padded",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "For each observation interval one threshold covers all independently larger left and right paddings. Enlarging the threshold ensures containment."
-    },
-    {
-      "decl": "DynamicFlows.Net.extension",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Attained epoch minima and the supplied intercept precede all observations. The agreeing finite optimizer carries the affine cost for each padded window."
-    },
-    {
-      "decl": "DynamicFlows.Net.stable",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Every valid bounded edit is tested over all departures. The sum of new minus old charges must be integrable with nonnegative integral."
-    },
-    {
-      "decl": "DynamicFlows.splice",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The replacement uses the edited sets inside the half-open interval and the original exterior everywhere else."
-    },
-    {
-      "decl": "DynamicFlows.Net.fresh",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The same a ≤ b bounds both tails and the standalone minimum. Each enclosing observation needs an agreeing minimum on a window strictly larger at one or both ends."
-    },
-    {
-      "decl": "DynamicFlows.freshClaim",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — observation intervals and the two boundary conventions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Negating existence over all cuts of the specified graph rules out the conjunction of all three fresh-boundary conditions."
-    },
-    {
-      "decl": "DynamicFlows.twoPaths",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The five indexed arcs are su, uv, vt, sw, wt. Delays are 1,4,1,1,1 and rates are 1,4,2,1,2 with su rising to 3 at zero."
-    },
-    {
-      "decl": "DynamicFlows.offsets",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The vector 0,1,5,0,1 aligns all five departures with the two source departures."
-    },
-    {
-      "decl": "DynamicFlows.bill",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Five independent fit tests retain partial paths. The internal bits refer to u at r+1, v at r+5 and w at r+1."
-    },
-    {
-      "decl": "DynamicFlows.fromGroups",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Subtracting 1,5,1 at the three internal vertices inverts the group offsets and both terminal sets stay fixed."
-    },
-    {
-      "decl": "DynamicFlows.pathValue",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The complete long path contributes 1 or 2 according to the epoch. The complete short path contributes 1. Each incomplete path contributes zero to the bound."
-    },
-    {
-      "decl": "DynamicFlows.pathPlan",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The first two memberships require r ≥ A and either r ≥ 0 or r ≥ B−6. The third requires both r ≥ A and r ≥ B−2."
-    },
-    {
-      "decl": "DynamicFlows.pathSides",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The source is always in, u and v enter at 1 and 5, and w and the sink stay out."
-    },
-    {
-      "decl": "DynamicFlows.pathCut",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §5 — two disjoint paths and their departure groups",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Interpreting those five schedule entries as time sets gives the specified whole-line example independently of any window."
-    },
-    {
-      "decl": "DynamicFlows.Side",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — schedules and the zero-delay specialization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The two constants and the two rational switch constructors describe all allowed individual outputs."
-    },
-    {
-      "decl": "DynamicFlows.Side.times",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — schedules and the zero-delay specialization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Joining includes the switch time and leaving excludes it. The two constant constructors give the whole and empty sets."
-    },
-    {
-      "decl": "DynamicFlows.uniformDirection",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — schedules and the zero-delay specialization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Either no entry joins or no entry leaves. A schedule containing only constants satisfies both alternatives."
-    },
-    {
-      "decl": "DynamicFlows.schedule",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — schedules and the zero-delay specialization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The two endpoint bits select one of the four entries. Every changed bit switches at z in this construction."
-    },
-    {
-      "decl": "DynamicFlows.instant",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — schedules and the zero-delay specialization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Applying the time-set interpretation to the endpoint schedule implements the old side before z and the new side from z onward."
-    },
-    {
-      "decl": "DynamicFlows.Path",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "An integer index selects a vertex subset. Tail behavior and terminal constraints are imposed by the relevant predicates on this carrier."
-    },
-    {
-      "decl": "DynamicFlows.goes",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Existential integer thresholds require eventual equality to R and S on the two tails without prescribing a duration."
-    },
-    {
-      "decl": "DynamicFlows.Net.weight",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The distinguished arc receives p and all other arcs retain their static rates."
-    },
-    {
-      "decl": "DynamicFlows.Net.flux",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "At integer departure k each weighted crossing uses the head at k+D(e). The auxiliary delay vector is linked to real delays when transferring the result."
-    },
-    {
-      "decl": "DynamicFlows.Net.crosses",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The Boolean condition in propositional form tests the marked tail at k and exclusion of its head at the delayed index."
-    },
-    {
-      "decl": "DynamicFlows.Net.base",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The homogeneous reference switches between the static costs of R and S at index zero."
-    },
-    {
-      "decl": "DynamicFlows.Net.excess",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The two-sided sum subtracts the homogeneous reference term by term. The prescribed tails give finite support."
-    },
-    {
-      "decl": "DynamicFlows.rise",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "R stays in and each moving vertex of S enters at its own integer time, including that time."
-    },
-    {
-      "decl": "DynamicFlows.fall",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "S stays in and each moving vertex of R remains precisely until its integer exit time, excluding that time."
-    },
-    {
-      "decl": "DynamicFlows.Net.epoch",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Negative indices represent the old epoch and zero begins the new one in coordinates relative to z."
-    },
-    {
-      "decl": "DynamicFlows.Net.actual",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Evaluating flux at the epoch of the departure preserves the timing rule even when arrival crosses the change."
-    },
-    {
-      "decl": "DynamicFlows.step",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The old reference value applies for k < 0 and the new value applies for k ≥ 0."
-    },
-    {
-      "decl": "DynamicFlows.Net.middle",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§2–4 — integer-time formulation of transition excess",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The actual flux minus the epoch minimum is summed over all integers. The balanced endpoint values make the tails vanish."
-    },
-    {
-      "decl": "DynamicFlows.arcForm",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Moving endpoints contribute the positive part of tⱼ−tᵢ−d. Single moving endpoints give the appropriate signed linear term or zero. Fixed endpoints contribute zero."
-    },
-    {
-      "decl": "DynamicFlows.Net.form",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The sum weights the signed integer arc expressions by rational rates. Negating delays and times also represents falling layers."
-    },
-    {
-      "decl": "DynamicFlows.Tight",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "For nested sets the two cost comparisons test every subset of moving vertices avoiding the anchor in both directions."
-    },
-    {
-      "decl": "DynamicFlows.Net.opening",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The path starts empty, stays empty before zero and then contains the source inside L, eventually equaling L. Admissible L excludes the sink."
-    },
-    {
-      "decl": "DynamicFlows.Net.closing",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The path starts at H, contains H and excludes the sink before zero, then is full. Admissible H includes the source."
-    },
-    {
-      "decl": "DynamicFlows.Net.starts",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The source enters at zero and all entry times in L are nonnegative. Coordinates outside L have no effect."
-    },
-    {
-      "decl": "DynamicFlows.Net.stops",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The sink enters at zero and vertices outside H enter by zero. Vertices already in H stay in."
-    },
-    {
-      "decl": "DynamicFlows.Layers",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §2 — transition objectives and outer layers in integer time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Four comparisons quantify over all integer switch vectors with the outer pins. C60 separately proves attainment among general admissible paths."
-    },
-    {
-      "decl": "DynamicFlows.pin",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§3–4 — middle placement and the finite-window intercept",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One common translation places the tail time at zero or the head time at its delay. A fixed endpoint need not switch."
-    },
-    {
-      "decl": "DynamicFlows.core",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§3–4 — middle placement and the finite-window intercept",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Inclusion selects the rising layer. Otherwise the falling layer ends at the intersection. The rate direction selects which coordinate to pin."
-    },
-    {
-      "decl": "DynamicFlows.Net.charges",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§3–4 — middle placement and the finite-window intercept",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The intercept in grid units adds the opening, falling, rising and closing excesses at rates old, q, q and new."
-    },
-    {
-      "decl": "DynamicFlows.sides",
-      "discipline": "tcs",
-      "canonical_reference": "A static tie and four transition costs §§3–4 — middle placement and the finite-window intercept",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The selected layer is mapped to rational time z plus the pinned index times the grid step. Unmoving vertices receive constant entries."
-    },
-    {
-      "decl": "DynamicFlows.natCode",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A unary binary-digit count followed by a separator and those digits makes natural numbers self-delimiting with length proportional to bit size plus one."
-    },
-    {
-      "decl": "DynamicFlows.ratCode",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The numerator sign, absolute numerator and positive denominator encode the canonical rational without rounding."
-    },
-    {
-      "decl": "DynamicFlows.encNet",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The code includes one marker per vertex, both terminal indices, the changed index, new rate, change time and every indexed arc record. Isolated vertices count toward input length."
-    },
-    {
-      "decl": "DynamicFlows.sideCode",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Tags 11, 00, 10 and 01 distinguish always, never, join and leave. The last two carry the rational time."
-    },
-    {
-      "decl": "DynamicFlows.encSchedule",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A self-delimiting list length and the ordered entry codes represent the schedule. The output theorems enforce one entry per vertex."
-    },
-    {
-      "decl": "DynamicFlows.encOut",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The schedule code followed by the rational code makes both the schedule and the affine intercept part of the machine output."
-    },
-    {
-      "decl": "DynamicFlows.surroundingClaim",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One polynomial-time machine computes the pair for every network. The same list meets validity, direction, tails, stability and extension with the returned intercept."
-    },
-    {
-      "decl": "DynamicFlows.oneChangeMinCut",
-      "discipline": "tcs",
-      "canonical_reference": "One capacity change on the whole time axis — binary input, switch output and polynomial bit time",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One polynomial-time machine computes a valid vertex-ordered list with padded agreement. The schedule-only specification permits either direction at each vertex."
-    }
-  ],
   "footgun_signoffs": [
     {
       "declaration": "DynamicFlows.Balanced",
       "kind": "shadows_library_name",
-      "justification": "DynamicFlows.Balanced is the local proposition about a rate, two minima and extreme sets. Its fields are explicit and balancedExists constructs it."
-    },
-    {
-      "declaration": "DynamicFlows.Path",
-      "kind": "shadows_library_name",
-      "justification": "DynamicFlows.Path abbreviates ℤ → SourceSide N. The predicate goes supplies the tails. No library path or continuity instance is used."
+      "justification": "DynamicFlows.Balanced records the tie rate, static values, and extreme sides. Its fields specify the intended local predicate and balancedExists constructs it."
     },
     {
       "declaration": "DynamicFlows.Net.cost",
       "kind": "junk_value_api",
-      "justification": "windowIntegrable proves integrability of each restricted charge for valid cuts. groupCost identifies the integral of the finite sum, and minimum compares only valid cuts."
+      "justification": "For valid cuts windowIntegrable proves integrability of each window indicator. groupCost relates their translated sum to the restricted integrals. Both cuts compared by minimum are valid."
     },
     {
       "declaration": "DynamicFlows.Net.excess",
       "kind": "junk_value_api",
-      "justification": "fluxTails and excessSummable show that goes makes flux minus base vanish off a bounded integer interval. The sorted transitions have those tails by nesting."
+      "justification": "For a transition, fluxTails and excessSummable give a summable difference with finite support. The sorted competitors have the requisite tails by riseGoes or fallGoes."
+    },
+    {
+      "declaration": "DynamicFlows.Net.excess",
+      "kind": "nat_truncating_sub",
+      "justification": "Both flux and base take values in ℚ. Negative excess terms survive subtraction."
     },
     {
       "declaration": "DynamicFlows.Net.middle",
       "kind": "junk_value_api",
-      "justification": "actualSummable gives summability with the static endpoint costs under goes. Balanced.valL and valH identify those values with lo and hi."
+      "justification": "actualSummable applies to paths with the specified tails and reference values. Balanced.valL and Balanced.valH supply those values in the middle optimization."
+    },
+    {
+      "declaration": "DynamicFlows.Net.middle",
+      "kind": "nat_truncating_sub",
+      "justification": "The epoch flux and step are rational, so their difference is signed."
     },
     {
       "declaration": "DynamicFlows.Net.stable",
       "kind": "junk_value_api",
-      "justification": "Integrability of the whole difference is required separately. paddedStable obtains it by identifying that difference with one between integrable window sums."
-    },
-    {
-      "declaration": "DynamicFlows.groupCost",
-      "kind": "junk_value_api",
-      "justification": "The theorem returns integrability together with the integral identity. Translations of the individual integrable window charges and finite addition preserve integrability."
-    },
-    {
-      "declaration": "DynamicFlows.pathMinimum",
-      "kind": "junk_value_api",
-      "justification": "The minimum includes validity of pathPlan. groupCost gives its integrable grouped sum and planGroups identifies that function pointwise with pathValue."
-    },
-    {
-      "declaration": "DynamicFlows.Net.excess",
-      "kind": "nat_truncating_sub",
-      "justification": "Both flux and base are rational. Their subtraction can be negative, as in the excessLate example."
-    },
-    {
-      "declaration": "DynamicFlows.Net.middle",
-      "kind": "nat_truncating_sub",
-      "justification": "Actual flux and the step reference are rational values. The signed difference is taken before summation."
+      "justification": "The predicate explicitly requires Integrable for the whole difference. paddedStable transfers the edit to a finite window and uses integrable grouped costs."
     },
     {
       "declaration": "DynamicFlows.Net.window",
       "kind": "nat_truncating_sub",
-      "justification": "B and the cast delay are real. B minus the delay can be negative, and Ico uses that actual endpoint."
+      "justification": "The window endpoint B and the coerced delay are real. B minus the delay can fall below A."
+    },
+    {
+      "declaration": "DynamicFlows.Path",
+      "kind": "shadows_library_name",
+      "justification": "DynamicFlows.Path abbreviates an integer-indexed sequence of vertex subsets. No continuity or topological path property enters its use."
     },
     {
       "declaration": "DynamicFlows.arcForm",
       "kind": "nat_truncating_sub",
-      "justification": "Both t and d have integer values. The only positive part is the explicit maximum for two moving endpoints."
+      "justification": "Each time and the signed delay have type ℤ. Only the explicit max with zero takes a positive part."
     },
     {
       "declaration": "DynamicFlows.completeGroups",
       "kind": "nat_truncating_sub",
-      "justification": "The upper endpoint B−6 is real and the interval excludes equality there."
+      "justification": "B is a real endpoint. The bound B−6 can be negative."
+    },
+    {
+      "declaration": "DynamicFlows.groupCost",
+      "kind": "junk_value_api",
+      "justification": "Its first conjunct proves integrability by translation of each integrable window charge and finite addition, independently of the integral identity."
     },
     {
       "declaration": "DynamicFlows.lastGroups",
       "kind": "nat_truncating_sub",
-      "justification": "B−2 and B−1 are real endpoints. The lower length test permits equality without rounding or truncation."
+      "justification": "The length test and both bounds B−2 and B−1 use real endpoints."
+    },
+    {
+      "declaration": "DynamicFlows.pathMinimum",
+      "kind": "junk_value_api",
+      "justification": "planGroups gives pointwise equality to the grouped cost of pathPlan. The plan is valid by groupsValid, so groupCost supplies integrability."
     },
     {
       "declaration": "DynamicFlows.pin",
       "kind": "nat_truncating_sub",
-      "justification": "The head time is an integer. The natural delay is coerced to an integer before subtraction, allowing a negative shift."
+      "justification": "The head delay is promoted to ℤ for subtraction of the integer head time. The common offset can have either sign."
     },
     {
       "declaration": "DynamicFlows.spliceCharge",
       "kind": "nat_truncating_sub",
-      "justification": "The endpoints and M are real, as are the differences between window charges and between full charges."
+      "justification": "The expanded left endpoint a−M is real, including when it precedes zero."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "DynamicFlows.Net.staticCost",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, §1, static costs, formal definition DynamicFlows.Net.staticCost.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums outgoing arcs with the old or new capacity on precisely the changed index. Each parallel arc contributes separately."
+    },
+    {
+      "decl": "DynamicFlows.Net",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, formal definition DynamicFlows.Net.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Finite arc and vertex indices allow loops and parallel arcs. Distinct terminals, nonnegative rational data and one genuine rate change at rational z match the input."
+    },
+    {
+      "decl": "DynamicFlows.Net.atRate",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, §1, parameterized cost, formal definition DynamicFlows.Net.atRate.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Substitutes p on just one arc. Evaluation on all subsets and signed parameters supports the auxiliary identities."
+    },
+    {
+      "decl": "DynamicFlows.SourceSide",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, §1, static sides, formal definition DynamicFlows.SourceSide.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A finite subset represents every possible vertex set. Terminal membership is checked separately so exterior layers can also be represented."
+    },
+    {
+      "decl": "DynamicFlows.Net.staticMin",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, Theorem, static minimum rates, formal definition DynamicFlows.Net.staticMin.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires a feasible attaining set and a lower bound over all feasible sets in the indicated epoch."
+    },
+    {
+      "decl": "DynamicFlows.Net.admissible",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, §1, feasible source sides, formal definition DynamicFlows.Net.admissible.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires only source inclusion and sink exclusion."
+    },
+    {
+      "decl": "DynamicFlows.Net.opt",
+      "discipline": "tcs",
+      "canonical_reference": "L. R. Ford Jr. and D. R. Fulkerson, Flows in Networks, Princeton University Press (1962), chapter I, directed cuts and their capacities. One capacity change on the whole time axis, §1, minimizing sides, formal definition DynamicFlows.Net.opt.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The proposed side must be admissible and beat or tie each admissible competitor at the given rate."
+    },
+    {
+      "decl": "DynamicFlows.Net.window",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, standalone cost, formal definition DynamicFlows.Net.window.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Restricts the entire charge to A ≤ r < B−delay, including the left endpoint even for zero delay."
+    },
+    {
+      "decl": "DynamicFlows.Net.charge",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, crossing integrand, formal definition DynamicFlows.Net.charge.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Checks the tail at departure and the head at delayed arrival. The multiplier is the departure rate."
+    },
+    {
+      "decl": "DynamicFlows.Net.rate",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, capacity change, formal definition DynamicFlows.Net.rate.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Only the designated arc takes the new rate from z inclusively. Decreases are allowed."
+    },
+    {
+      "decl": "DynamicFlows.Cut",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, cut membership, formal definition DynamicFlows.Cut.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One real time set per vertex encodes arbitrary time slices. Validity is a separate predicate."
+    },
+    {
+      "decl": "DynamicFlows.Net.valid",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model, measurable cuts, formal definition DynamicFlows.Net.valid.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "MeasurableSet on the reals gives the specified Borel sets. Terminals are fixed at every point and there is no waiting constraint."
+    },
+    {
+      "decl": "DynamicFlows.Net.cost",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, standalone cost, formal definition DynamicFlows.Net.cost.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums real volume integrals over each arc’s fit interval. Empty intervals contribute zero and valid cuts give integrable charges."
+    },
+    {
+      "decl": "DynamicFlows.Net.grouped",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Time translations and path groups, C16, formal definition DynamicFlows.Net.grouped.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each summand is windowed before its own real shift. This reindexes departures without changing total cost."
+    },
+    {
+      "decl": "DynamicFlows.Net.minimum",
+      "discipline": "tcs",
+      "canonical_reference": "Bläsius, Feilhauer and Westenfelder, Dynamic Flows with Time-Dependent Capacities, CIAC 2023, arXiv:2302.07657v1 §2, dynamic networks and cuts. One capacity change on the whole time axis, Model and quantifiers, finite minimum, formal definition DynamicFlows.Net.minimum.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires validity and compares with every valid cut. Any measurable window assignment extends outside by a fixed admissible side."
+    },
+    {
+      "decl": "DynamicFlows.bill",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Time translations and path groups, C18, formal definition DynamicFlows.bill.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All five terms have separate fit tests with shifts 0, 1, 5, 0, 1. The first rate is 3 at zero."
+    },
+    {
+      "decl": "DynamicFlows.offsets",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Time translations and path groups, C18, formal definition DynamicFlows.offsets.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The offsets are distances from the source to the five tails in arc order."
+    },
+    {
+      "decl": "DynamicFlows.twoPaths",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Theorem, fresh-boundary example, formal definition DynamicFlows.twoPaths.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two paths share only their terminals. Delays are 1,4,1,1,1 and rates 1,4,2,1,2 with the first rising to 3 at zero."
+    },
+    {
+      "decl": "DynamicFlows.fromGroups",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Time translations and path groups, C19, formal definition DynamicFlows.fromGroups.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Subtracts 1, 5 and 1 from intermediate vertex times to recover source departures while fixing both terminals."
+    },
+    {
+      "decl": "DynamicFlows.Net.agree",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model and quantifiers, extension, formal definition DynamicFlows.Net.agree.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Quantifies over every vertex and every point of the half-open observation interval, including exceptional null sets."
+    },
+    {
+      "decl": "DynamicFlows.Net.tails",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model and quantifiers, both readings, formal definition DynamicFlows.Net.tails.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Permits different constants before a and from b onward at each vertex."
+    },
+    {
+      "decl": "DynamicFlows.freshClaim",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Theorem, fresh-boundary counterexample, formal definition DynamicFlows.freshClaim.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Negates existence of any solution on the example, with no restriction to switch schedules."
+    },
+    {
+      "decl": "DynamicFlows.Net.fresh",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model and quantifiers, fresh finite boundaries, formal definition DynamicFlows.Net.fresh.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One interval with a ≤ b governs both tails and standalone optimality. Each enclosing observation admits a window strictly larger on at least one side."
+    },
+    {
+      "decl": "DynamicFlows.splice",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §4, bounded modification, formal definition DynamicFlows.splice.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the replacement on the entire half-open edit interval and the original elsewhere."
+    },
+    {
+      "decl": "DynamicFlows.Net.padded",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Scope of the finding, C65, formal definition DynamicFlows.Net.padded.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One threshold per observation covers all independent paddings. It can always be increased to enclose the observation strictly."
+    },
+    {
+      "decl": "DynamicFlows.Net.extension",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Theorem, affine cost and agreement, formal definition DynamicFlows.Net.extension.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both attained static values precede the observation quantifier. One rational intercept works for every required window and its agreeing optimum."
+    },
+    {
+      "decl": "DynamicFlows.Net.stable",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model and quantifiers, surrounding network, formal definition DynamicFlows.Net.stable.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For every bounded valid edit the total new minus old charge is integrable on the line and has nonnegative integral. Earlier affected departures count."
+    },
+    {
+      "decl": "DynamicFlows.schedule",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Nested sides and zero delays, C35–C37, formal definition DynamicFlows.schedule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Assigns constants on common memberships and a single change at z on the symmetric difference."
+    },
+    {
+      "decl": "DynamicFlows.Side",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Theorem, output schedule, formal definition DynamicFlows.Side.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Four alternatives encode the two constants and the two possible rational threshold directions."
+    },
+    {
+      "decl": "DynamicFlows.uniformDirection",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Theorem, common direction, formal definition DynamicFlows.uniformDirection.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Either all joins or all leaves are excluded. An entirely constant schedule satisfies both alternatives."
+    },
+    {
+      "decl": "DynamicFlows.instant",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Nested sides and zero delays, C36, formal definition DynamicFlows.instant.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluates each entry of the simultaneous schedule as a real time set."
+    },
+    {
+      "decl": "DynamicFlows.Side.times",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §3, right-continuous steps, formal definition DynamicFlows.Side.times.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A join includes its threshold and a leave excludes it. The two constant entries give the full and empty sets."
+    },
+    {
+      "decl": "DynamicFlows.slice",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Nested sides and zero delays, C38, formal definition DynamicFlows.slice.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Filters all vertices by membership at the indicated real time without changing boundary values."
+    },
+    {
+      "decl": "DynamicFlows.pathValue",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Two-path optima, C43, formal definition DynamicFlows.pathValue.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Counts 1 or 2 on complete first groups and 1 on complete second groups, with separate lengths 6 and 2."
+    },
+    {
+      "decl": "DynamicFlows.pathPlan",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Two-path optima, C44–C45, formal definition DynamicFlows.pathPlan.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first two bits share the same set with the zero or B−6 threshold. The third uses B−2. All three require departure at least A."
+    },
+    {
+      "decl": "DynamicFlows.pathCut",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Two-path optima, C48–C50, formal definition DynamicFlows.pathCut.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluates the fixed example schedule on the whole line, independently of the window."
+    },
+    {
+      "decl": "DynamicFlows.pathSides",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Two-path optima, C48, formal definition DynamicFlows.pathSides.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "In vertex order the source stays in, u and v join at 1 and 5, and w and the sink stay out."
+    },
+    {
+      "decl": "DynamicFlows.rise",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Integer-time transitions, C51, formal definition DynamicFlows.rise.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For ordered ends the old side stays in and each additional vertex enters at its assigned integer inclusively."
+    },
+    {
+      "decl": "DynamicFlows.Path",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, integer-time transitions, formal definition DynamicFlows.Path.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An unrestricted sequence of finite vertex subsets on ℤ. The separate real cut type is used for the final comparison."
+    },
+    {
+      "decl": "DynamicFlows.Net.excess",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, homogeneous transitions, integer version in C51–C52, formal definition DynamicFlows.Net.excess.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums signed flux minus the static reference. Constant tails and finite delays make only finitely many terms nonzero."
+    },
+    {
+      "decl": "DynamicFlows.Net.base",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, reference density, formal definition DynamicFlows.Net.base.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses the same parameter at both ends and switches the reference side at index zero."
+    },
+    {
+      "decl": "DynamicFlows.Net.flux",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, integer-time transitions, formal definition DynamicFlows.Net.flux.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums the weights of all delayed crossings at the indexed departure. The nonnegative delays are measured in grid units."
+    },
+    {
+      "decl": "DynamicFlows.Net.weight",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §1, rate substitution, formal definition DynamicFlows.Net.weight.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The parameter replaces only the designated arc weight. Sign conditions are supplied by the results that need them."
+    },
+    {
+      "decl": "DynamicFlows.goes",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, transition ends, formal definition DynamicFlows.goes.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires eventual exact equality on both tails without an a priori duration bound."
+    },
+    {
+      "decl": "DynamicFlows.fall",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Integer-time transitions, C52, formal definition DynamicFlows.fall.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For ordered ends the final side stays in and each removed vertex is present strictly before its exit."
+    },
+    {
+      "decl": "DynamicFlows.Balanced",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, The balancing rate, C53–C54, formal definition DynamicFlows.Balanced.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Contains the two extremal optimizers, attained values, bracketing, common lower bound and correction identities. These force the displayed q and m for either rate order."
+    },
+    {
+      "decl": "DynamicFlows.Net.crosses",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, The balancing rate, C55, formal definition DynamicFlows.Net.crosses.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests a delayed crossing of the changed arc alone, even when it is a loop."
+    },
+    {
+      "decl": "DynamicFlows.Net.epoch",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, actual grid rates, formal definition DynamicFlows.Net.epoch.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Index zero begins the new epoch in coordinates centered at z."
+    },
+    {
+      "decl": "DynamicFlows.fits",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §1, equality in the rate bound, formal definition DynamicFlows.fits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Below q the arc must cross and above q it must avoid crossing. Equality of rates leaves the bit free."
+    },
+    {
+      "decl": "DynamicFlows.Net.middle",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §3, integer version in C55 and C61, formal definition DynamicFlows.Net.middle.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses actual departure rates and subtracts the two static minima on their respective epochs. The optimized paths have matching tails."
+    },
+    {
+      "decl": "DynamicFlows.step",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, middle reference, formal definition DynamicFlows.step.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Uses lo for negative indices and hi from zero onward, independently of the order of the values."
+    },
+    {
+      "decl": "DynamicFlows.Net.actual",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, integer-time transitions, formal definition DynamicFlows.Net.actual.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluates the delayed flux at the departure epoch, even when the arrival is in the next epoch."
+    },
+    {
+      "decl": "DynamicFlows.Net.form",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Transition costs, C56–C58, formal definition DynamicFlows.Net.form.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the rational weighted sum of the signed integer coefficients. No relaxation or positivity assumption is built into evaluation."
+    },
+    {
+      "decl": "DynamicFlows.arcForm",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, single-arc coefficients, formal definition DynamicFlows.arcForm.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Two moving endpoints give a positive part. A sole moving head or tail contributes the appropriate signed linear term when the fixed endpoint permits a crossing."
+    },
+    {
+      "decl": "DynamicFlows.Tight",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Transition costs, C58, formal definition DynamicFlows.Tight.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each subset of moving vertices avoiding the anchor, adding it to the lower side and removing it from the upper side cannot lower the respective costs."
+    },
+    {
+      "decl": "DynamicFlows.Net.closing",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, fourth transition, formal definition DynamicFlows.Net.closing.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Before zero the side contains H and excludes the sink. It is eventually H on the left and full from zero onward."
+    },
+    {
+      "decl": "DynamicFlows.Net.opening",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, first transition, formal definition DynamicFlows.Net.opening.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Empty before zero, then contains the source and stays within L until and after becoming L. Admissibility of L supplies sink exclusion."
+    },
+    {
+      "decl": "DynamicFlows.Layers",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Transition costs, C60, formal definition DynamicFlows.Layers.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Compares four single-switch objectives with their feasible time vectors. The wider path minima are proved separately by transitionCosts."
+    },
+    {
+      "decl": "DynamicFlows.Net.stops",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, closing times, formal definition DynamicFlows.Net.stops.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sink enters at zero and all vertices outside H enter no later. Coordinates of fixed vertices are immaterial."
+    },
+    {
+      "decl": "DynamicFlows.Net.starts",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §2, opening times, formal definition DynamicFlows.Net.starts.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The source enters at zero and each vertex of L enters at a nonnegative time."
+    },
+    {
+      "decl": "DynamicFlows.core",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Transition costs, C61, formal definition DynamicFlows.core.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Keeps the pinned rise when L is included in H and the pinned fall to the meet otherwise. A visible switch is optional."
+    },
+    {
+      "decl": "DynamicFlows.pin",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §3, placement of the changed arc, formal definition DynamicFlows.pin.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds one common offset setting the tail time to zero or the head time to its delay. A fixed endpoint may still determine this translation."
+    },
+    {
+      "decl": "DynamicFlows.Net.charges",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, §4, affine constant, formal definition DynamicFlows.Net.charges.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds the four excesses in order at old, balancing, balancing and new rates. Scaling by δ occurs in generalSchedule."
+    },
+    {
+      "decl": "DynamicFlows.sides",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, General delays, C62, formal definition DynamicFlows.sides.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Converts the selected layer to rational times z plus δ times the pinned index. The endpoint used for pinning depends on the change sign and direction."
+    },
+    {
+      "decl": "DynamicFlows.surroundingClaim",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, General delays, C64, formal definition DynamicFlows.surroundingClaim.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One polynomial TM2 computation outputs the whole ordered schedule and the same intercept used in the extension. Explicit obligations include direction, tails, validity and stability."
+    },
+    {
+      "decl": "DynamicFlows.encOut",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, algorithm output and C64, formal definition DynamicFlows.encOut.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Appends the rational intercept to the counted schedule, so both outputs are covered by the time bound."
+    },
+    {
+      "decl": "DynamicFlows.ratCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, binary rational encoding, formal definition DynamicFlows.ratCode.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Encodes numerator sign, magnitude and positive denominator using the rational’s normalized fields and delimited integers."
+    },
+    {
+      "decl": "DynamicFlows.natCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, self-delimiting integers, formal definition DynamicFlows.natCode.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The unary prefix counts binary digits, followed by a separator and those digits. Its length is linear in the bit length."
+    },
+    {
+      "decl": "DynamicFlows.encSchedule",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, algorithm output, formal definition DynamicFlows.encSchedule.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Encodes the list length and then all side entries in order. The algorithm claims enforce one entry per vertex."
+    },
+    {
+      "decl": "DynamicFlows.sideCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, switch encoding, formal definition DynamicFlows.sideCode.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Distinct two-bit tags identify both constants and the two switch directions. Only switches carry a rational."
+    },
+    {
+      "decl": "DynamicFlows.encNet",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Model, binary network input, formal definition DynamicFlows.encNet.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Includes a marker per vertex, all indices, the changed rate and time, and every ordered arc record. Isolates count toward input length as specified."
+    },
+    {
+      "decl": "DynamicFlows.oneChangeMinCut",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. One capacity change on the whole time axis, Scope of the finding, C65, formal definition DynamicFlows.oneChangeMinCut.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A single polynomial TM2 function returns the vertex list with validity and padded agreement. Uniform direction and an intercept are absent from this output contract."
     }
   ]
 }

@@ -40,7 +40,7 @@ instance : Enc ℚ := ⟨fun x => enc (x.num, x.den)⟩
 
 instance {n : ℕ} : Enc (Fin n) := ⟨fun i => enc i.val⟩
 
-/-- A natural number whose size is its value. -/
+/-- A natural number encoded in unary. Its size is twice its value plus one. -/
 @[ext] structure Unary where
   /-- The value. -/
   val : ℕ

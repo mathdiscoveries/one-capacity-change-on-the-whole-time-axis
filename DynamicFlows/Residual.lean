@@ -19,7 +19,9 @@ Matrices are lists of rows of natural numbers. A search from the source grows a
 tree of vertices through residual entries at least `2 ^ k`; when it reaches the
 sink, `2 ^ k` units are pushed along the tree path. Every push along a full
 path lowers all cuts separating source and sink by the same amount, so the
-minimizers never change, and the last search returns one of them. -/
+minimizers never change. If source and sink are distinct indices of the matrix
+and all its entries are below `2 ^ K`, where the scales are those with `k < K`,
+the last search returns one of the minimizers. -/
 
 @[expose] public section
 noncomputable section
@@ -41,7 +43,8 @@ def cut (n : ℕ) (w : List (List ℕ)) (S : ℕ → Bool) : ℕ :=
   ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n,
     if S i = true ∧ S j = false then at2 w i j else 0
 
-/-- Move `a` units of residual capacity from `(u, v)` to `(v, u)`. -/
+/-- Subtract `a` from entry `(u, v)`, stopping at zero, and add `a` to entry
+`(v, u)` if `u ≠ v`. -/
 def reroute (n a : ℕ) (r : List (List ℕ)) (u v : ℕ) : List (List ℕ) :=
   table n fun i j =>
     if i = u ∧ j = v then at2 r i j - a
@@ -81,7 +84,9 @@ def scales (n K : ℕ) : List ℕ :=
 def residual (n K : ℕ) (w : List (List ℕ)) (s t : ℕ) : List (List ℕ) :=
   (scales n K).foldl (aug n s t) w
 
-/-- The source side of a minimum cut, as a list of `n` membership bits. -/
+/-- The vertices reached by the last search, as a list of `n` membership bits.
+By `minCut_spec` they form the source side of a minimum cut if `s` and `t` are
+distinct and below `n` and all entries are below `2 ^ K`. -/
 def minCut (n K : ℕ) (w : List (List ℕ)) (s t : ℕ) : List Bool :=
   (List.range n).map fun v =>
     decide (v ∈ (reach n (residual n K w s t) 1 s).map Prod.fst)

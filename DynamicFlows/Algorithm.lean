@@ -8,7 +8,8 @@ public import DynamicFlows.Codec
 public import DynamicFlows.Routine
 
 /-! The algorithm on the plain data of a network: two extreme minimum cuts,
-one balancing rate, four integer descents, then one switch time per vertex. -/
+one balancing rate, four integer descents, then a constant side or one switch
+time for each vertex. -/
 
 @[expose] public section
 noncomputable section

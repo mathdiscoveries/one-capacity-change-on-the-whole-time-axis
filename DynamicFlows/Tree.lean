@@ -114,7 +114,7 @@ theorem length_le_size (l : List α) : l.length < size l := by
   | nil => simp
   | cons x l ih => simp; omega
 
-/-- An element is smaller than its list. -/
+/-- The size of an element is at most the size of its list. -/
 theorem size_mem {x : α} {l : List α} (h : x ∈ l) : size x ≤ size l := by
   induction l with
   | nil => simp at h

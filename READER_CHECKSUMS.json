@@ -11,42 +11,2045 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "ba47e8ba015a7e964c7b5ec1100718ef7674474ab0ff730a419b75db8ea24748",
+      "source_lines": 998,
+      "reader_sha256": "ba47e8ba015a7e964c7b5ec1100718ef7674474ab0ff730a419b75db8ea24748",
+      "reader_lines": 998,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7e840f5eab899fbc922627c232e9b25e8c5cfb4226d143dffe2b6e8ecf9a069c",
+      "dossier_code_sha256": "9d69ec3baa88599bbf0cde34e4b164663cd4128f2a17e870f47cc0ac808e1930",
+      "dossier_doc_slots": [
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "mod_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          552,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ],
+        [
+          584,
+          false,
+          "decl_doc"
+        ],
+        [
+          587,
+          false,
+          "decl_doc"
+        ],
+        [
+          591,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          664,
+          false,
+          "decl_doc"
+        ],
+        [
+          670,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Algorithm.lean",
+      "source_sha256": "b8ef0eee2cfff622f45eddbcefc5a94499a4c36941b2e1cb7f82e28e1dd0a19c",
+      "source_lines": 291,
+      "reader_sha256": "b8ef0eee2cfff622f45eddbcefc5a94499a4c36941b2e1cb7f82e28e1dd0a19c",
+      "reader_lines": 291,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9856cb04738c06cba84abc5b109b2614f7e610e3e9604453cfb5af03986bc8f8",
+      "dossier_code_sha256": "5f90b018947cb88667b1783bddf84ee7d577d62209ba303a64f3278e8b3dc6f9",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Costs.lean",
+      "source_sha256": "e79c41b8e7fa69da0187fb6bee88bb2b0def0b16d85951c93ac2b55a98347641",
+      "source_lines": 191,
+      "reader_sha256": "e79c41b8e7fa69da0187fb6bee88bb2b0def0b16d85951c93ac2b55a98347641",
+      "reader_lines": 191,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d3803c8a9a1194c072ced18c01979923e780928f4a69f7bb492c6b5df70abecd",
+      "dossier_code_sha256": "79876fa310a7375b98b701fe08df3e1dee83b935174967118aaaff1d074f79f5",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Descent.lean",
+      "source_sha256": "cc411b2dcc0fab099ef54a788e89968d5d42e798b9803a02c89906b6c643fe1f",
+      "source_lines": 576,
+      "reader_sha256": "cc411b2dcc0fab099ef54a788e89968d5d42e798b9803a02c89906b6c643fe1f",
+      "reader_lines": 576,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ad477e53c28ea555c1ecf7639c243d4c37d3ed1398b847bb0abbc97b973585cb",
+      "dossier_code_sha256": "92195c1ad4e5c6bb838097dfaa86c0c67013cb77673972f9f7baab2d6843f8a4",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "mod_doc"
+        ],
+        [
+          258,
+          false,
+          "mod_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          389,
+          false,
+          "mod_doc"
+        ],
+        [
+          389,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Energy.lean",
+      "source_sha256": "44320ce2fe8f6170a13dc2790c04e09d8307187cba3cab12ea0ec32ea6b67e1d",
+      "source_lines": 546,
+      "reader_sha256": "44320ce2fe8f6170a13dc2790c04e09d8307187cba3cab12ea0ec32ea6b67e1d",
+      "reader_lines": 546,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "aa27c4b1cbe3a608e473cc51c5f9afa330db6f6ba3af89b681d7a82cdeb8e947",
+      "dossier_code_sha256": "ee8887a8521d348253822a4d18a63c11389643ae85ab5d38d7f398ef27d9ac13",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "mod_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "mod_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Feasible.lean",
+      "source_sha256": "4aa32ee87f6a5ca37858edb2d2f4f18bcab18d9eb81b6f36f8e1e4944f8d2f91",
+      "source_lines": 942,
+      "reader_sha256": "4aa32ee87f6a5ca37858edb2d2f4f18bcab18d9eb81b6f36f8e1e4944f8d2f91",
+      "reader_lines": 942,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "03d87356f5e5e7654676ed50a4d6e20d34d57be536064e042ac281f886ff9135",
+      "dossier_code_sha256": "978140ae010ae1084e04238ca1dd440733d109979c8165af3a26674d6188f989",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "mod_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "mod_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "mod_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "decl_doc"
+        ],
+        [
+          552,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "mod_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Flux.lean",
+      "source_sha256": "b2b6ea6ae46c88c58a7ed56b69d13e4622a28da27967fe31580fd84cae5e05d7",
+      "source_lines": 198,
+      "reader_sha256": "b2b6ea6ae46c88c58a7ed56b69d13e4622a28da27967fe31580fd84cae5e05d7",
+      "reader_lines": 198,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a8c490a598d05042c23d18f4ce4e16c2bb30cd0dcbe3442ae2a491bcadf054ae",
+      "dossier_code_sha256": "8aaa5e4ef719ec0ff0fc51f72ad45874ced550e780a4e25ddc726ab78f936f41",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Layer.lean",
+      "source_sha256": "7813caced5317cc4c797073a50f01142a9248e13f42204fc2689bea1b8785ba9",
+      "source_lines": 245,
+      "reader_sha256": "7813caced5317cc4c797073a50f01142a9248e13f42204fc2689bea1b8785ba9",
+      "reader_lines": 245,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "08f1f95c0e683b18e3492a7e0afbbae2272379f3bb14fa99ba6e965cebba14c7",
+      "dossier_code_sha256": "5ede0c5ae80b7c4ba3806075884feab487323ee28786753be1d4ea5e0f794ae2",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Level.lean",
+      "source_sha256": "0bf6eaa68eed78b38dd25b606b3b688c1300f530999253d88a28bc43b3b61b97",
+      "source_lines": 338,
+      "reader_sha256": "0bf6eaa68eed78b38dd25b606b3b688c1300f530999253d88a28bc43b3b61b97",
+      "reader_lines": 338,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8ae7bc01eda07eba6c1ba5b520e7b3b7d60ee2b53ee933be4130a6573ac10cc7",
+      "dossier_code_sha256": "59d8317d2b50864671e4144efe873128915011f04412891ea565a8da1334aac4",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Main.lean",
+      "source_sha256": "eff9f9f714692390c16229cca34f558263a607b188ef3b0fc414507cc0f98be3",
+      "source_lines": 52,
+      "reader_sha256": "eff9f9f714692390c16229cca34f558263a607b188ef3b0fc414507cc0f98be3",
+      "reader_lines": 52,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "03950172270c1f79c2373872e2aa1e9e3526644ebbe05007c1d9d3a875aac881",
+      "dossier_code_sha256": "92f78ab352702bb7d943a71f86a00b280b0cf20767c54c8f6afdf0732f3a0b91",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Middle.lean",
+      "source_sha256": "1351b68c48cd2aaf4de8de49c231d8feb375d5461e771af6d8dab9f4c9d5ec9b",
+      "source_lines": 238,
+      "reader_sha256": "1351b68c48cd2aaf4de8de49c231d8feb375d5461e771af6d8dab9f4c9d5ec9b",
+      "reader_lines": 238,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fcde24d80c5866c7bc79ddfe439a632f59392439d5137ad579178ea07b1f76b4",
+      "dossier_code_sha256": "792f2a54df07c250d5e7c7e9f37f95c8234cadb40053a838f1497a4919645364",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Paths.lean",
+      "source_sha256": "bc36022126c437ee91a0771e151c910f4465fd807fd29c863e980b105ef5fff3",
+      "source_lines": 102,
+      "reader_sha256": "bc36022126c437ee91a0771e151c910f4465fd807fd29c863e980b105ef5fff3",
+      "reader_lines": 102,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4d08d82b943a2e2dd67fe75757cbb8156ffaaebeeb5dbf321ddefa87bd6f797f",
+      "dossier_code_sha256": "03bc7a82f521f6364068b3c08f0d429057042a05d0b1082ad4575a08a3bcc8f7",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Pins.lean",
+      "source_sha256": "50714b187038169a9731a3ad326e883e763ae2399f2c857e79a7452749c10df5",
+      "source_lines": 329,
+      "reader_sha256": "50714b187038169a9731a3ad326e883e763ae2399f2c857e79a7452749c10df5",
+      "reader_lines": 329,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "552ebb13c2d92f8c92ff7e3a9d942b4ef1633d5bb6e80a666b1c7f14f39acc0f",
+      "dossier_code_sha256": "ea9b63255c793e0a724b33134f41f270b86b1fb966dd8a82b4c4004bfc5b8daa",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Residual.lean",
+      "source_sha256": "b3ea782a565344b18ccb61b780ca1a48bfa8370ee6a82003fbb24432307f0210",
+      "source_lines": 525,
+      "reader_sha256": "b3ea782a565344b18ccb61b780ca1a48bfa8370ee6a82003fbb24432307f0210",
+      "reader_lines": 525,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "88479d9c6c8300dd1349dd2a87517acbf7f7f4d4090ab66979183144f8321b41",
+      "dossier_code_sha256": "b32f23d0046071ac5ac5cc1f4297b5bf6efdea989f82208e6dd8cc236a5fba70",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Sanity.lean",
+      "source_sha256": "335255b5a2cc9d5c4038fbf508b69fba2dc57e5e00e14ecaa3d1b9d642210e03",
+      "source_lines": 1009,
+      "reader_sha256": "335255b5a2cc9d5c4038fbf508b69fba2dc57e5e00e14ecaa3d1b9d642210e03",
+      "reader_lines": 1009,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "099475103c92c5acb25b41846e0a7538435ab70dea506c07da0b07dbe26384b6",
+      "dossier_code_sha256": "afd81d35f1b6e19c5444170e2883df9b809b8058512ab9fea0c1d99917cd4d0f",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "mod_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          473,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Slices.lean",
+      "source_sha256": "093edeec7da5aa725ed5cc73967c1f24a009c26624f1b2fce53a758549ccb558",
+      "source_lines": 275,
+      "reader_sha256": "093edeec7da5aa725ed5cc73967c1f24a009c26624f1b2fce53a758549ccb558",
+      "reader_lines": 275,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8666b82c11aa80b7458af8478e96b977159879fdafd6ed78d0714f12d01d0bd4",
+      "dossier_code_sha256": "a9f993b23ff7f59a422e66458ebfee99f48c495d21636a7dae893791ca19e1e1",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Sorting.lean",
+      "source_sha256": "ecd4f83bf6450d4d69b751b6ad9e424f4d9222f3e9c20e0df007702d501e6502",
+      "source_lines": 290,
+      "reader_sha256": "ecd4f83bf6450d4d69b751b6ad9e424f4d9222f3e9c20e0df007702d501e6502",
+      "reader_lines": 290,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "df65b2e20aed7fb94f195bb55df830a5bc5e8b72cc7b3bf82be957b098c9a1d3",
+      "dossier_code_sha256": "e6d7aab5da1c0fd1cea89c3c112ab792778d3de9615f1ebb455a1d51f6f1b169",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Spec.lean",
+      "source_sha256": "4c9241655610f45cb419e22e8b896ba50dcd1704bb0b73431bb675a54a31b9d9",
+      "source_lines": 193,
+      "reader_sha256": "4c9241655610f45cb419e22e8b896ba50dcd1704bb0b73431bb675a54a31b9d9",
+      "reader_lines": 193,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "facdefd1d66c6e5774a5d1941256013f17433b5cf546aca2edfdfebeba44789e",
+      "dossier_code_sha256": "3c52989b9e7bab467df52a676500b5d8413f630a0e9981129a89fb1a66e421a3",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DynamicFlows/Tree.lean",
+      "source_sha256": "ccb1a92aabff0e805a72f1348e50f0cbcf15d7a3606ba75c2025928809182fb0",
+      "source_lines": 730,
+      "reader_sha256": "ccb1a92aabff0e805a72f1348e50f0cbcf15d7a3606ba75c2025928809182fb0",
+      "reader_lines": 730,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8877dd764a007767c71121f3098984d69845c0effea60ed68363c4aa0f5319b5",
+      "dossier_code_sha256": "ff24939d19aa6cac8a9a410236e5de2154b883f23a00ef87150c05b0dcc9a7a4",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "mod_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "mod_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "mod_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          484,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "DynamicFlows/fidelity-packet-record.json",
-      "source_sha256": "736bd44e3579ff1a3c6f60047207a3917a0a7bd388febdf32744a98ff67d1e30",
+      "source_sha256": "d9fb040f89499de0db1d94a7ef9848b99bae1b015835df8afdb575e72fe40528",
       "source_lines": 215,
-      "reader_sha256": "8bec289245c7509aeb8bbc5ffabfda44dc7537f703938242a630d8dbe72d45ed",
+      "reader_sha256": "757ab049905eb9b42d1b596a66efc3d349e75521710e8e70e2c7b5005daea6fd",
       "reader_lines": 210,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "DynamicFlows/fidelity.json",
-      "source_sha256": "7622bbdcd6455456b9eeeaa87f1b3947a77fc1761096cb1812f1f968cf9a46d9",
-      "source_lines": 1470,
-      "reader_sha256": "60cdd3286de18f8f48ea6fdffeeb1984833236e71d5847b8f2bef349055b30ff",
-      "reader_lines": 1452,
+      "source_sha256": "617768c1f461d7ed231fae11f63b1130bfde6e3d88f9e71e60dae33377c40c93",
+      "source_lines": 1614,
+      "reader_sha256": "00a0469933aa24e2b1796c3bd2bcc3bbeaeec0df367c51d3123f1d4715e46c61",
+      "reader_lines": 1596,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "DynamicFlows/receipt.json",
-      "source_sha256": "4a22f04c3ca40a631c78a62c591add90753028370617c96368fff6e3b69929b3",
-      "source_lines": 8763,
-      "reader_sha256": "c5e2ecedbba5c8b9e8661773dd89802328ffff52ca44941c3851a55def7acb80",
+      "source_sha256": "1d733ae19d12e89d045f52fe97fab7c3912cc8e44b7b240f79353d6c5fbd3e63",
+      "source_lines": 8769,
+      "reader_sha256": "1aa5b67e2bc2ddd7c53fbbd0a8a4a820c83b7cfa6e1f010f20e37aa5ffd95da2",
       "reader_lines": 8011,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "f8e429845af25db41d25e2382a7f33413111e8ee4096d4d9d5e211d00abc282e",
+      "source_sha256": "93b74aeac375446cc7dff442e8dcfcd99fd014061adb4c8c3329e5544730bb55",
       "source_lines": 44,
-      "reader_sha256": "56c6697149e83042565a562e2a8031ded9d9729d758e76a3b88fec864b5546d2",
+      "reader_sha256": "67dd0f66e697e3a220b256e472f828148cd1bef9a14a69cd74ceca9eefdda7ce",
       "reader_lines": 46,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "bba6f801e28881611c01f4977aad61b3af5b25a1aeb66d407b6e98941eb201c7",
+      "source_sha256": "9e86eeb4a43ec44d071b499f2d2402a6ae9ab4ccfd9661dfd4586d190dd7463f",
       "source_lines": 217,
-      "reader_sha256": "5c0dd36df3a265d008f3ae37cfb5c221986454dede61afb2e454016f11b47759",
+      "reader_sha256": "bf0f47d8b7553bb8c25790fff0227850c1f448c38dfd41707336170057dd8040",
       "reader_lines": 217,
       "summary": "standalone reader metadata export"
     },

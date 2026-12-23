@@ -39,8 +39,9 @@ theorem pathBill (A B r : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.valid X) :
 def fromGroups (U V W : Set ℝ) : Cut twoPaths :=
   ![univ, {t | t - 1 ∈ U}, {t | t - 5 ∈ V}, {t | t - 1 ∈ W}, ∅]
 
-/-- Choose 11 on the first path whenever it can avoid paying by
-escaping at the boundary, or when the new rate has taken effect. -/
+/-- At source departures `r ≥ A`, choose 11 on the first path if `0 ≤ r`, when
+the new rate applies, or if `B - 6 ≤ r`, when its last arc no longer fits, and
+choose 1 on the second path if `B - 2 ≤ r`. All other bits are 0. -/
 def pathPlan (A B : ℝ) : Cut twoPaths :=
   let U := Ici A ∩ (Ici 0 ∪ Ici (B-6))
   fromGroups U U (Ici A ∩ Ici (B-2))

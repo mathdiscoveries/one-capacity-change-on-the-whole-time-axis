@@ -36,8 +36,9 @@ theorem completeGroups (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimu
   apply (completeBill A B r h.1 h.2 _ _ _).2
   simpa [U,V,W,hd] using hr
 
-/-- On the final unit of a long enough window, the second path has an
-incoming arc but no outgoing arc at its intermediate vertex. -/
+/-- On the two-path network and a window of length at least two, every optimum
+has the intermediate vertex of the second path inside at almost every time of
+the final unit. There that vertex has an incoming arc but no outgoing arc. -/
 theorem lastGroups (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimum A B X)
     (len : A ≤ B - 2) :
     ∀ᵐ r : ℝ, r ∈ Ico (B-2) (B-1) → r+1 ∈ X 3 := by
@@ -71,8 +72,9 @@ theorem sampleInterval (a b : ℝ) (lt : a < b) (P : ℝ → Prop) (hp : ∀ᵐ 
     exact (ENNReal.ofReal_pos.mpr (sub_pos.mpr lt)).ne'
   · exact ae_restrict_of_ae hp
 
-/-- Agreement with just one sufficiently extended optimum already
-rules out fresh boundaries. The same samples witness the two tail constraints. -/
+/-- On the two-path network, agreement with just one sufficiently extended
+optimum already rules out fresh boundaries. The same samples witness the two
+tail constraints. -/
 theorem noFreshWindow (a b l u A B : ℝ) (X Y : Fin 5 → Set ℝ)
     (left : l ≤ min a (-10)) (right : max b 10 + 6 ≤ u)
     (ha : A ≤ l) (hb : u ≤ B) (tails : twoPaths.tails X a b)

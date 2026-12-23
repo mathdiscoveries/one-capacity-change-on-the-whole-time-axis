@@ -318,7 +318,9 @@ theorem generalExtension (b : Balanced N q m lo hi L H) {first down up last : Fi
   rw [← near]
   simp [Y, assemble, vs, vt]
 
-/-- Everything the written theorem asserts about the schedule and intercept. -/
+/-- Everything the written theorem asserts about the schedule and intercept,
+for balanced data, optimal layer times and a grid step `δ > 0` of which every
+delay is a multiple. -/
 theorem generalSchedule (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (y : Layers N D q L H first down up last) {δ : ℚ} (hδ : 0 < δ)
     (dd : ∀ e, N.delay e = D e * δ) :

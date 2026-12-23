@@ -7,8 +7,8 @@ module
 public import DynamicFlows.Flux
 
 /-! Sorting each moving vertex into one switch cannot increase the excess of a
-transition. The four boundary and middle problems then have one integer
-variable per moving vertex. -/
+transition at a nonnegative rate. The four boundary and middle problems then
+have one integer variable per moving vertex. -/
 
 @[expose] public section
 noncomputable section
@@ -224,7 +224,8 @@ theorem riseCount (x : ℤ → Prop) (lo hi : ℤ) (hl : ∀ k < lo, ¬ x k) (hh
     change _ ≤ c at this
     omega
 
-/-- Sorting a transition squeezed between its two ends, rising case. -/
+/-- Sorting a transition squeezed between its two ends at a nonnegative rate,
+rising case. -/
 theorem riseSort {p : ℚ} (hp : 0 ≤ p) {X : Path N} {R S : SourceSide N} (h : goes X R S)
     (lower : ∀ k, R ⊆ X k) (upper : ∀ k, X k ⊆ S) :
     ∃ t : Fin N.n → ℤ, N.excess D p R S (rise R S t) ≤ N.excess D p R S X ∧
@@ -251,7 +252,8 @@ theorem riseSort {p : ℚ} (hp : 0 ≤ p) {X : Path N} {R S : SourceSide N} (h :
   · have b : v ∉ R := fun z => a (sub z)
     simp [memRise, a, b, fun k => show v ∉ X k from fun z => a (upper k z)]
 
-/-- Sorting a transition squeezed between its two ends, falling case. -/
+/-- Sorting a transition squeezed between its two ends at a nonnegative rate,
+falling case. -/
 theorem fallSort {p : ℚ} (hp : 0 ≤ p) {X : Path N} {R S : SourceSide N} (h : goes X R S)
     (lower : ∀ k, S ⊆ X k) (upper : ∀ k, X k ⊆ R) :
     ∃ t : Fin N.n → ℤ, N.excess D p R S (fall R S t) ≤ N.excess D p R S X := by

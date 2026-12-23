@@ -15,12 +15,11 @@ public import Mathlib.Tactic.Linarith
 /-!
 # Minimum cuts by capacity scaling on a residual matrix
 
-Matrices are lists of rows of natural numbers. A search from the source
-grows a tree of vertices through residual entries at least `2 ^ k`; when it
-reaches the sink, `2 ^ k` units are pushed along the tree path. Every reroute
-lowers all cuts separating source and sink by the same amount, so the
-minimizers never change, and the last search returns one of them.
--/
+Matrices are lists of rows of natural numbers. A search from the source grows a
+tree of vertices through residual entries at least `2 ^ k`; when it reaches the
+sink, `2 ^ k` units are pushed along the tree path. Every push along a full
+path lowers all cuts separating source and sink by the same amount, so the
+minimizers never change, and the last search returns one of them. -/
 
 @[expose] public section
 noncomputable section

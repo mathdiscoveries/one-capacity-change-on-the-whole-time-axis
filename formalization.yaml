@@ -96,7 +96,7 @@ alignment:
     - name: staticGap
       informal: "For a rate increase the static minimum increases by an amount between zero and the rate increment, inclusive."
     - name: staticTie
-      informal: "Adding the increase in static minimum to the original rate gives a rate in the closed input range where every old and new minimizer attains the new minimum value."
+      informal: "When the rate of the changed arc does not decrease, adding the increase in static minimum to the original rate gives a rate in the closed input range where every old and new minimizer attains the new minimum value."
     - name: bitSort
       informal: "Sorting both pairs of endpoint membership bits by meet and join does not increase the sum of the two directed crossing costs at a common nonnegative rate."
     - name: staticSubmodular
@@ -116,25 +116,25 @@ alignment:
     - name: windowIntegrable
       informal: "Every individual arc charge restricted to a finite window is integrable for a valid cut."
     - name: groupCost
-      informal: "Translating each restricted charge by its own real offset gives an integrable sum with integral equal to the finite cost."
+      informal: "For a valid cut, translating each restricted charge by its own real offset gives an integrable sum with integral equal to the finite cost."
     - name: optimalGroups
       informal: "If a valid competitor weakly improves the translated sum pointwise against a finite minimum at common offsets, the sums are equal almost everywhere."
     - name: pathBill
-      informal: "In the two-path network the grouped cost at departure r equals the five-term bill on the intermediate bits at r+1, r+5 and r+1, including precisely the arcs fitting in the window."
+      informal: "In the two-path network the grouped cost of a valid cut at departure r equals the five-term bill on the intermediate bits at r+1, r+5 and r+1, including precisely the arcs fitting in the window."
     - name: groupsValid
       informal: "Three measurable sets of departure times give a valid cut by shifting the intermediate memberships forward by 1, 5 and 1 respectively."
     - name: billComparison
-      informal: "For a finite optimum, any three measurable departure sets with pointwise no larger bills must have equal bills almost everywhere."
+      informal: "For a finite optimum of the two-path network, any three measurable departure sets with pointwise no larger bills must have equal bills almost everywhere."
     - name: completeBill
-      informal: "For A ≤ r < B−6 the unique minimum bill uses the first two bits equal to the truth of r ≥ 0 and the third bit false."
+      informal: "In the two-path network, for A ≤ r < B−6 the unique minimum bill uses the first two bits equal to the truth of r ≥ 0 and the third bit false."
     - name: completeGroups
-      informal: "Every finite optimum uses the unique minimum triple at almost every complete first-path departure."
+      informal: "In the two-path network every finite optimum uses the unique minimum triple at almost every complete first-path departure."
     - name: lastGroups
-      informal: "For A ≤ B−2 a finite optimum includes w at time r+1 for almost every r in [B−2,B−1)."
+      informal: "In the two-path network, for A ≤ B−2 every finite optimum includes w at time r+1 for almost every r in [B−2,B−1)."
     - name: sampleInterval
       informal: "Any almost-everywhere property of real numbers holds at some point of every nonempty half-open interval."
     - name: noFreshWindow
-      informal: "If X is constant on both tails outside [a,b), an observation interval starting at or before min(a,−10) and ending at or after max(b,10)+6 precludes simultaneous optimality of X on [a,b), optimality of Y on a window containing the observation interval, and agreement there."
+      informal: "In the two-path network, if X is constant on both tails outside [a,b), an observation interval starting at or before min(a,−10) and ending at or after max(b,10)+6 precludes simultaneous optimality of X on [a,b), optimality of Y on a window containing the observation interval, and agreement there."
     - name: freshImpossible
       informal: "No cut on the specified two-path network satisfies the tail, standalone optimality and extension conditions together with fresh boundaries."
     - name: spliceValid
@@ -196,15 +196,15 @@ alignment:
     - name: middleBound
       informal: "For balanced data and any integer-time path from L to H, the excess over the two static minima at the actual rates is at least the excess at the constant rate q. The two are equal when the changed arc is crossed at every departure whose actual rate is below q and at no departure whose actual rate is above q."
     - name: excessRise
-      informal: "The excess at rate p of the rising transition from R to S with entry times t equals the linear program objective of t with the arc delays."
+      informal: "For R ⊆ S, the excess at rate p of the rising transition from R to S with entry times t equals Net.form, the exact weighted piecewise-linear transition objective, at t with the arc delays. The rate p may be negative. The linear programming reading of this objective applies only to nonnegative arc weights."
     - name: excessFall
-      informal: "The excess at rate p of the falling transition from R to S with exit times t equals the linear program objective from S to R with negated times and negated delays."
+      informal: "For S ⊆ R, the excess at rate p of the falling transition from R to S with exit times t equals the weighted piecewise-linear transition objective Net.form from S to R with negated times and negated delays. The rate p may be negative. The linear programming reading applies only to nonnegative arc weights."
     - name: formMinimum
-      informal: "Let A ⊆ B be sides neither of which gets cheaper at rate p by moving vertices of B outside A other than an anchor. If all signed delays have absolute value at most M, the linear program objective with the anchor at time zero has an integer minimizer with all entries at most n(M + 1) in absolute value."
+      informal: "Let A ⊆ B be sides neither of which gets cheaper at rate p by moving vertices of B outside A other than an anchor. If all signed delays have absolute value at most M, the weighted piecewise-linear transition objective Net.form, restricted to integer times with the anchor at time zero, has a minimizer with all entries at most n(M + 1) in absolute value. The rate p may be negative if these conditions hold. The linear programming reading applies only to nonnegative arc weights."
     - name: tieSides
       informal: "For either sign of the change, let L be the least minimum side before it and H the greatest minimum side after it. Some rate q between the two rates makes both L and H minimum. If L is not contained in H, then q is strictly between the two rates. For an increase the changed arc then leaves L and has both ends outside H. For a decrease its tail lies in both sides and its head lies in L but not in H."
     - name: transitionCosts
-      informal: "For balanced data and integer delays at most M there are integer times, all at most n(M + 1) in absolute value, for the four transitions ∅ → L at the old rate, L → L ∩ H and L ∩ H → H at rate q, and H → V at the new rate. They are optimal among single-switch times. The four linear program values are attained minima of the excess over all admissible transitions with the same ends, where the opening starts at time zero and the closing ends at time zero."
+      informal: "For balanced data and integer delays at most M there are integer times, all at most n(M + 1) in absolute value, for the four transitions ∅ → L at the old rate, L → L ∩ H and L ∩ H → H at rate q, and H → V at the new rate. They are optimal among single-switch times. At these times the four values of the weighted piecewise-linear transition objective Net.form, whose arc weights are all nonnegative here, are attained minima of the excess over all admissible transitions with the same ends, where the opening is empty before time zero and stays inside L from then on, and the closing contains H before time zero and is the full vertex set from then on."
     - name: middleOptimum
       informal: "For balanced data and optimal transition times, the least excess of the middle interval over the two static minima, among all admissible integer-time paths from L to H at the actual rates, is attained and equals the cost of the falling transition L → L ∩ H plus the cost of the rising transition L ∩ H → H, both at rate q. For any prescribed bounded interval some optimal path shows only one transition there, the rising one if L ⊆ H and the falling one otherwise."
     - name: generalSchedule

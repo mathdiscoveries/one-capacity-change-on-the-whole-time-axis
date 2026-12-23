@@ -156,10 +156,11 @@ def Net.extension (N : Net) (X : Cut N) (c : ℚ) : Prop :=
           ((N.z : ℝ) - A) * lo + (B - N.z) * hi + c
 
 /-- Stronger main claim, proved in `DynamicFlows.surrounding`. All switches in
-the output have the same direction, and the least cost on every wide enough
-horizon is an affine function of its two ends. When the two static sides are
-not nested, the extra rising layer lies beyond any fixed observation window,
-so only the falling layer remains in the output. -/
+the output have the same direction, and the least cost on every window that
+extends far enough on both sides is an affine function of its two ends. When
+the least minimum side before the change is not contained in the greatest one
+after it, any extra rising layer lies beyond any fixed observation window, so
+only the falling layer remains in the output. -/
 def surroundingClaim : Prop :=
   ∃ alg : Net → List Side × ℚ,
     Nonempty (Turing.TM2ComputableInPolyTime encNet encOut alg) ∧
@@ -239,9 +240,9 @@ theorem staticGap (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     l ≤ h ∧ h-l ≤ N.newCap - N.cap N.changed := by
   sorry
 
-/-- At the old rate plus the change in minimum value, every low
-minimizer and every high minimizer is a minimizer. No crossing class
-is required to be inhabited. This includes a changed loop. -/
+/-- For a nondecreasing change, at the old rate plus the increase in minimum
+value, every low minimizer and every high minimizer is a minimizer. No crossing
+class is required to be inhabited. This includes a changed loop. -/
 theorem staticTie (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     (l h : ℚ) (lo : N.staticMin false l) (hi : N.staticMin true h) :
     let p := N.cap N.changed + (h-l)
@@ -285,7 +286,8 @@ theorem admissibleJoin (N : Net) {S T : SourceSide N}
     (s : N.admissible S) (t : N.admissible T) : N.admissible (S ∪ T) := by
   sorry
 
-/-- The intersection and union of any two minimizing sides also minimize. -/
+/-- At a nonnegative rate, the intersection and union of any two minimizing
+sides also minimize. -/
 theorem closedMinima (N : Net) (p : ℚ) (hp : 0 ≤ p) (S T : SourceSide N)
     (s : N.opt p S) (t : N.opt p T) :
     N.opt p (S ∩ T) ∧ N.opt p (S ∪ T) := by
@@ -306,9 +308,9 @@ end
 noncomputable section
 namespace DynamicFlows
 
-/-- At a common price, if a low minimizer is not included in a high
-one, the two extremal choices force the changed arc to leave the low
-side. Neither endpoint belongs to the high side. -/
+/-- For a nondecreasing change, if the least old minimizer is not contained in
+the greatest new one, the changed arc leaves the old side. Neither endpoint
+belongs to the new side. -/
 theorem incomparableEnds (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     (l h : ℚ) (lo : N.staticMin false l) (hi : N.staticMin true h)
     (L H : SourceSide N) (ls : N.admissible L) (hs : N.admissible H)
@@ -320,9 +322,9 @@ theorem incomparableEnds (N : Net) (inc : N.cap N.changed ≤ N.newCap)
       N.src N.changed ∉ H ∧ N.dst N.changed ∉ H := by
   sorry
 
-/-- Static preparation of the two middle transitions. This uses the
-smallest old minimizer and the largest new one. All four endpoint
-partitions minimize simultaneously at one nonnegative rate. -/
+/-- Static preparation of the two middle transitions for a nondecreasing
+change. This uses the smallest old minimizer and the largest new one. All four
+endpoint partitions minimize simultaneously at one nonnegative rate. -/
 theorem transitionSides (N : Net) (inc : N.cap N.changed ≤ N.newCap) :
     ∃ (l h p : ℚ) (L H : SourceSide N),
       N.staticMin false l ∧ N.staticMin true h ∧
@@ -346,7 +348,8 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Keep precisely the departures whose arrivals precede the right boundary. -/
+/-- Keep precisely the departures at or after `A` whose arrivals precede
+`B`. -/
 def Net.window (N : Net) (A B : ℝ) (X : Cut N) (e : Fin N.m) : ℝ → ℝ :=
   (Ico A (B - (N.delay e : ℝ))).indicator (N.charge X e)
 
@@ -364,7 +367,8 @@ theorem groupCost (N : Net) (A B : ℝ) (X : Cut N) (hx : N.valid X)
       (∫ r, N.grouped A B X shift r) = N.cost A B X := by
   sorry
 
-/-- At a minimum any pointwise improvement after regrouping must tie almost everywhere. -/
+/-- If a valid cut, regrouped with the same shifts, costs nowhere more than a
+minimum, the two regrouped costs tie almost everywhere. -/
 theorem optimalGroups (N : Net) (A B : ℝ) (X Y : Cut N) (hx : N.minimum A B X)
     (hy : N.valid Y) (shift : Fin N.m → ℝ)
     (le : ∀ r, N.grouped A B Y shift r ≤ N.grouped A B X shift r) :
@@ -413,7 +417,8 @@ theorem billComparison (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimu
       bill A B r (r+1 ∈ X 1) (r+5 ∈ X 2) (r+1 ∈ X 3) := by
   sorry
 
-/-- All complete groups have a unique cheapest triple. -/
+/-- On the two-path network all complete groups have a unique cheapest
+triple. -/
 theorem completeBill (A B r : ℝ) (ha : A ≤ r) (hb : r < B - 6) (i j k : Prop) :
     bill A B r (0 ≤ r) (0 ≤ r) False ≤ bill A B r i j k ∧
     (bill A B r (0 ≤ r) (0 ≤ r) False = bill A B r i j k →
@@ -435,8 +440,9 @@ theorem completeGroups (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimu
       (r+1 ∈ X 1 ↔ 0 ≤ r) ∧ (r+5 ∈ X 2 ↔ 0 ≤ r) ∧ r+1 ∉ X 3 := by
   sorry
 
-/-- On the final unit of a long enough window, the second path has an
-incoming arc but no outgoing arc at its intermediate vertex. -/
+/-- On the two-path network and a window of length at least two, every optimum
+has the intermediate vertex of the second path inside at almost every time of
+the final unit. There that vertex has an incoming arc but no outgoing arc. -/
 theorem lastGroups (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimum A B X)
     (len : A ≤ B - 2) :
     ∀ᵐ r : ℝ, r ∈ Ico (B-2) (B-1) → r+1 ∈ X 3 := by
@@ -446,8 +452,9 @@ theorem sampleInterval (a b : ℝ) (lt : a < b) (P : ℝ → Prop) (hp : ∀ᵐ 
     ∃ r ∈ Ico a b, P r := by
   sorry
 
-/-- Agreement with just one sufficiently extended optimum already
-rules out fresh boundaries. The same samples witness the two tail constraints. -/
+/-- On the two-path network, agreement with just one sufficiently extended
+optimum already rules out fresh boundaries. The same samples witness the two
+tail constraints. -/
 theorem noFreshWindow (a b l u A B : ℝ) (X Y : Fin 5 → Set ℝ)
     (left : l ≤ min a (-10)) (right : max b 10 + 6 ≤ u)
     (ha : A ≤ l) (hb : u ≤ B) (tails : twoPaths.tails X a b)
@@ -481,8 +488,9 @@ theorem chargeCongr (N : Net) (X Y : Cut N) (e : Fin N.m) (r : ℝ)
     N.charge X e r = N.charge Y e r := by
   sorry
 
-/-- An edit on [a,b) affects departures back to a-M. Both ends of every
-affected arc lie in the agreement interval, including for zero delays. -/
+/-- For an arc of delay at most M, an edit on [a,b) affects departures back to
+a-M. Both ends of every affected arc lie in the agreement interval [a-M,b+M),
+including for zero delays. That interval lies inside the window. -/
 theorem spliceCharge (N : Net) (X Y W : Cut N) (a b M A B : ℝ)
     (outside : ∀ v, ∀ r ∉ Ico a b, (r ∈ Y v ↔ r ∈ X v))
     (eq : N.agree X W (a-M) (b+M)) (left : A ≤ a-M) (right : b+M ≤ B)
@@ -518,8 +526,9 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Keeping a low optimum fixed, uncross a high optimum against it. If the
-high side avoids the changed arc, at least one of meet and join avoids it. -/
+/-- For rates `0 ≤ p ≤ q`, keep an optimum at `p` fixed and uncross an optimum
+at `q` against it. If the high side avoids the changed arc, at least one of
+meet and join avoids it. -/
 theorem nestedIncrease (N : Net) (p q : ℚ) (hp : 0 ≤ p) (inc : p ≤ q) :
     ∃ L H, N.opt p L ∧ N.opt q H ∧ (L ⊆ H ∨ H ⊆ L) := by
   sorry
@@ -709,14 +718,16 @@ def rise (R S : SourceSide N) (t : Fin N.n → ℤ) : Path N := fun k =>
 def fall (R S : SourceSide N) (t : Fin N.n → ℤ) : Path N := fun k =>
   Finset.univ.filter fun v => v ∈ S ∨ v ∈ R ∧ k < t v
 
-/-- Sorting a transition squeezed between its two ends, rising case. -/
+/-- Sorting a transition squeezed between its two ends at a nonnegative rate,
+rising case. -/
 theorem riseSort {p : ℚ} (hp : 0 ≤ p) {X : Path N} {R S : SourceSide N} (h : goes X R S)
     (lower : ∀ k, R ⊆ X k) (upper : ∀ k, X k ⊆ S) :
     ∃ t : Fin N.n → ℤ, N.excess D p R S (rise R S t) ≤ N.excess D p R S X ∧
       ∀ v ∈ S, v ∉ R → ((∀ k < 0, v ∉ X k) → 0 ≤ t v) ∧ ((∀ k ≥ 0, v ∈ X k) → t v ≤ 0) := by
   sorry
 
-/-- Sorting a transition squeezed between its two ends, falling case. -/
+/-- Sorting a transition squeezed between its two ends at a nonnegative rate,
+falling case. -/
 theorem fallSort {p : ℚ} (hp : 0 ≤ p) {X : Path N} {R S : SourceSide N} (h : goes X R S)
     (lower : ∀ k, S ⊆ X k) (upper : ∀ k, X k ⊆ R) :
     ∃ t : Fin N.n → ℤ, N.excess D p R S (fall R S t) ≤ N.excess D p R S X := by
@@ -772,8 +783,8 @@ def Net.middle (N : Net) (D : Fin N.m → ℕ) (lo hi : ℚ) (X : Path N) : ℚ 
 
 variable {q m lo hi : ℚ} {L H : SourceSide N}
 
-/-- The actual middle excess dominates the balanced one, with equality when the
-changed arc is used exactly as each epoch requires. -/
+/-- For balanced data, the actual middle excess dominates the balanced one,
+with equality when the changed arc is used exactly as each epoch requires. -/
 theorem middleBound (b : Balanced N q m lo hi L H) {X : Path N} (h : goes X L H) :
     N.excess D q L H X ≤ N.middle D lo hi X ∧
       ((∀ k, fits q (N.epoch k) (N.crosses D X k)) →
@@ -841,12 +852,13 @@ def arcForm {n : ℕ} (A B : Finset (Fin n)) (i j : Fin n) (d : ℤ) (t : Fin n 
 def Net.form (N : Net) (p : ℚ) (d : Fin N.m → ℤ) (A B : SourceSide N) (t : Fin N.n → ℤ) : ℚ :=
   ∑ e, N.weight p e * (arcForm A B (N.src e) (N.dst e) (d e) t : ℤ)
 
-/-- Objective of a rising transition. -/
+/-- Objective of a rising transition from `R` to `S`, where `R ⊆ S`. -/
 theorem excessRise (p : ℚ) {R S : SourceSide N} (sub : R ⊆ S) (t : Fin N.n → ℤ) :
     N.excess D p R S (rise R S t) = N.form p (fun e => D e) R S t := by
   sorry
 
-/-- Objective of a falling transition: a rising one with negated times and delays. -/
+/-- Objective of a falling transition from `R` to `S`, where `S ⊆ R`: a rising
+one with negated times and delays. -/
 theorem excessFall (p : ℚ) {R S : SourceSide N} (sub : S ⊆ R) (t : Fin N.n → ℤ) :
     N.excess D p R S (fall R S t) = N.form p (fun e => -(D e : ℤ)) S R (fun v => -t v) := by
   sorry
@@ -858,7 +870,8 @@ structure Tight (N : Net) (p : ℚ) (A B : SourceSide N) (a : Fin N.n) : Prop wh
   upper : ∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p B ≤ N.atRate p (B \ U)
   lower : ∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p A ≤ N.atRate p (A ∪ U)
 
-/-- An optimal choice of integer times exists and lies in the box. -/
+/-- For a tight pair of ends, an optimal choice of integer times with the
+anchor at zero exists and lies in the box. -/
 theorem formMinimum {p : ℚ} {d : Fin N.m → ℤ} {A B : SourceSide N} {a : Fin N.n}
     (h : Tight N p A B a) {M : ℕ} (hd : ∀ e, |d e| ≤ M) :
     ∃ u : Fin N.n → ℤ, u a = 0 ∧ (∀ v, |u v| ≤ N.n * ((M : ℤ) + 1)) ∧
@@ -866,8 +879,9 @@ theorem formMinimum {p : ℚ} {d : Fin N.m → ℤ} {A B : SourceSide N} {a : Fi
   sorry
 
 /-- The least minimum cut before the change and the greatest one after it are
-both minimum at one intermediate rate. If they are not nested, that rate is
-strictly between the two rates and one end of the changed arc moves. -/
+both minimum at one intermediate rate. If the first is not contained in the
+second, that rate is strictly between the two rates and one end of the changed
+arc moves. -/
 theorem tieSides (N : Net) : ∃ (q : ℚ) (L H : SourceSide N),
     min (N.cap N.changed) N.newCap ≤ q ∧ q ≤ max (N.cap N.changed) N.newCap ∧
     N.opt (N.cap N.changed) L ∧ (∀ S, N.opt (N.cap N.changed) S → L ⊆ S) ∧
@@ -880,9 +894,10 @@ theorem tieSides (N : Net) : ∃ (q : ℚ) (L H : SourceSide N),
         N.dst N.changed ∈ L ∧ N.dst N.changed ∉ H)) := by
   sorry
 
-/-- Integral optimal times of the four linear programs lie in a fixed box and
-give the least cost of each of the four transitions among all admissible
-transitions with the same ends, not only among sorted ones. -/
+/-- Optimal integer times of the four transition objectives lie in a fixed box
+and give the least cost of each of the four transitions among all admissible
+transitions with the same ends, not only among sorted ones. The opening stays
+inside `L` and the closing contains `H`. -/
 theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D e ≤ M) :
     ∃ first down up last : Fin N.n → ℤ,
       (∀ v, |first v| ≤ N.n * ((M : ℤ) + 1) ∧ |down v| ≤ N.n * ((M : ℤ) + 1) ∧
@@ -900,10 +915,11 @@ theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D 
         (N.form N.newCap (fun e => D e) H Finset.univ last) := by
   sorry
 
-/-- The least excess of the middle interval over the two static minima is the
-falling cost plus the rising cost. On any prescribed interval an optimal
-transition shows one layer only: the rising one when the two sides are nested
-and the falling one otherwise. -/
+/-- For balanced data and optimal layer times, the least excess of the middle
+interval over the two static minima, among admissible paths from `L` to `H`, is
+the falling cost plus the rising cost. On any prescribed interval an optimal
+transition shows one layer only: the rising one when `L ⊆ H` and the falling
+one otherwise. -/
 theorem middleOptimum (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (y : Layers N D q L H first down up last) :
     let c := N.excess D q L (L ∩ H) (fall L (L ∩ H) down) +
@@ -937,7 +953,9 @@ def sides (N : Net) (D : Fin N.m → ℕ) (δ : ℚ) (L H : SourceSide N) (down 
 
 variable {q m lo hi : ℚ} {L H : SourceSide N}
 
-/-- Everything the written theorem asserts about the schedule and intercept. -/
+/-- Everything the written theorem asserts about the schedule and intercept,
+for balanced data, optimal layer times and a grid step `δ > 0` of which every
+delay is a multiple. -/
 theorem generalSchedule (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (y : Layers N D q L H first down up last) {δ : ℚ} (hδ : 0 < δ)
     (dd : ∀ e, N.delay e = D e * δ) :

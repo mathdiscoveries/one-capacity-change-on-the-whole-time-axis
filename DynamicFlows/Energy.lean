@@ -6,7 +6,7 @@ module
 
 public import DynamicFlows.Pins
 
-/-! The four transition problems are linear programs with explicit objectives.
+/-! The four transition problems have explicit piecewise-linear objectives.
 Each excess is a weighted sum of positive parts of time differences, with one
 integer variable per moving vertex. Closing long gaps between switch times
 never raises the objective, so optimal integer times exist in a fixed box. -/
@@ -96,7 +96,7 @@ theorem excessArcs (p : ℚ) (R S : SourceSide N) (X : Path N) (v : Fin N.m → 
   rw [Summable.tsum_finsetSum fun e _ => (h e).1.mul_left _]
   exact Finset.sum_congr rfl fun e _ => by rw [tsum_mul_left, (h e).2]
 
-/-- Objective of a rising transition. -/
+/-- Objective of a rising transition from `R` to `S`, where `R ⊆ S`. -/
 theorem excessRise (p : ℚ) {R S : SourceSide N} (sub : R ⊆ S) (t : Fin N.n → ℤ) :
     N.excess D p R S (rise R S t) = N.form p (fun e => D e) R S t := by
   obtain ⟨C, _, hC⟩ := timesBound t
@@ -166,7 +166,8 @@ theorem excessRise (p : ℚ) {R S : SourceSide N} (sub : R ⊆ S) (t : Fin N.n �
     refine ⟨u, w.trans ?_⟩
     simp [iR, iS, bit]
 
-/-- Objective of a falling transition: a rising one with negated times and delays. -/
+/-- Objective of a falling transition from `R` to `S`, where `S ⊆ R`: a rising
+one with negated times and delays. -/
 theorem excessFall (p : ℚ) {R S : SourceSide N} (sub : S ⊆ R) (t : Fin N.n → ℤ) :
     N.excess D p R S (fall R S t) = N.form p (fun e => -(D e : ℤ)) S R (fun v => -t v) := by
   obtain ⟨C, _, hC⟩ := timesBound t
@@ -414,7 +415,8 @@ theorem compress {p : ℚ} {d : Fin N.m → ℤ} {A B : SourceSide N} {a : Fin N
     · rw [abs_zero]
       positivity
 
-/-- An optimal choice of integer times exists and lies in the box. -/
+/-- For a tight pair of ends, an optimal choice of integer times with the
+anchor at zero exists and lies in the box. -/
 theorem formMinimum {p : ℚ} {d : Fin N.m → ℤ} {A B : SourceSide N} {a : Fin N.n}
     (h : Tight N p A B a) {M : ℕ} (hd : ∀ e, |d e| ≤ M) :
     ∃ u : Fin N.n → ℤ, u a = 0 ∧ (∀ v, |u v| ≤ N.n * ((M : ℤ) + 1)) ∧
@@ -490,7 +492,8 @@ theorem anchorFree {p : ℚ} {d : Fin N.m → ℤ} {A B : SourceSide N} {u : Fin
   (h (fun v => if v = N.s then 0 else t v) (by simp)).trans_eq
     (formCongr p d fun v _ b => ite_eq_right (fun e => b (by rw [e]; exact s)))
 
-/-- Optimal times of the four linear programs give the optimal layers. -/
+/-- Optimal integer times of the four transition objectives give the optimal
+layers. -/
 theorem layersOf (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (s1 : first N.s = 0) (s2 : last N.t = 0)
     (h1 : ∀ t, t N.s = 0 → N.form (N.cap N.changed) (fun e => D e) ∅ L first ≤

@@ -10,9 +10,9 @@ public import DynamicFlows.Lattice
 noncomputable section
 namespace DynamicFlows
 
-/-- At a common price, if a low minimizer is not included in a high
-one, the two extremal choices force the changed arc to leave the low
-side. Neither endpoint belongs to the high side. -/
+/-- For a nondecreasing change, if the least old minimizer is not contained in
+the greatest new one, the changed arc leaves the old side. Neither endpoint
+belongs to the new side. -/
 theorem incomparableEnds (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     (l h : ℚ) (lo : N.staticMin false l) (hi : N.staticMin true h)
     (L H : SourceSide N) (ls : N.admissible L) (hs : N.admissible H)
@@ -69,9 +69,9 @@ theorem incomparableEnds (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     exact fun i hi' => greatest _ both val (Finset.mem_union.mpr (.inl hi'))
   exact ⟨cross.1,cross.2,fun hm => noH ⟨hm,noDst⟩,noDst⟩
 
-/-- Static preparation of the two middle transitions. This uses the
-smallest old minimizer and the largest new one. All four endpoint
-partitions minimize simultaneously at one nonnegative rate. -/
+/-- Static preparation of the two middle transitions for a nondecreasing
+change. This uses the smallest old minimizer and the largest new one. All four
+endpoint partitions minimize simultaneously at one nonnegative rate. -/
 theorem transitionSides (N : Net) (inc : N.cap N.changed ≤ N.newCap) :
     ∃ (l h p : ℚ) (L H : SourceSide N),
       N.staticMin false l ∧ N.staticMin true h ∧

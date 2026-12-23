@@ -29,8 +29,9 @@ theorem chargeCongr (N : Net) (X Y : Cut N) (e : Fin N.m) (r : ℝ)
     N.charge X e r = N.charge Y e r := by
   simp [Net.charge, indicator,hs,ht]
 
-/-- An edit on [a,b) affects departures back to a-M. Both ends of every
-affected arc lie in the agreement interval, including for zero delays. -/
+/-- For an arc of delay at most M, an edit on [a,b) affects departures back to
+a-M. Both ends of every affected arc lie in the agreement interval [a-M,b+M),
+including for zero delays. That interval lies inside the window. -/
 theorem spliceCharge (N : Net) (X Y W : Cut N) (a b M A B : ℝ)
     (outside : ∀ v, ∀ r ∉ Ico a b, (r ∈ Y v ↔ r ∈ X v))
     (eq : N.agree X W (a-M) (b+M)) (left : A ≤ a-M) (right : b+M ≤ B)

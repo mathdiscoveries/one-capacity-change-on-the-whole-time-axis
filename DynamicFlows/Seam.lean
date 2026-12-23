@@ -6,9 +6,10 @@ module
 
 public import DynamicFlows.Middle
 
-/-! A cut on a long integer window splits, in two quiet stretches, into an
-opening layer, a middle transition and a closing layer. The three parts can
-also be reassembled at no cost. -/
+/-! A cut of nearly static cost on an integer window that extends far enough on
+both sides splits, in two quiet stretches, into an opening layer, a middle
+transition and a closing layer. The three parts can also be reassembled at no
+cost. -/
 
 @[expose] public section
 noncomputable section
@@ -195,8 +196,8 @@ def Net.closing (N : Net) (H : SourceSide N) (Z : Path N) : Prop :=
 
 variable {q m lo hi : ℚ} {L H : SourceSide N}
 
-/-- Every sufficiently long window whose cost is near the static value splits
-into the three parts. -/
+/-- Every path whose cost is near the static value, on a window that extends
+far enough on both sides, splits into the three parts. -/
 theorem splitWindow (b : Balanced N q m lo hi L H) (C : ℚ) :
     ∃ R : ℕ, ∀ A B : ℤ, A ≤ -R → R ≤ B → ∀ X, N.framed A B X →
       N.total D X ≤ -(A : ℚ) * lo + B * hi + C →
@@ -298,8 +299,8 @@ theorem splitWindow (b : Balanced N q m lo hi L H) (C : ℚ) :
   change N.flux D (N.epoch k) Y0 k + _ + N.flux D (N.epoch k) Z0 k - _ - _ ≤ _
   linarith
 
-/-- The three parts can be joined on every sufficiently long window, keeping
-the middle part on any prescribed observation interval. -/
+/-- The three parts can be joined on every window that extends far enough on
+both sides, keeping the middle part on any prescribed observation interval. -/
 theorem joinWindow (vL : N.atRate (N.cap N.changed) L = lo) (vH : N.atRate N.newCap H = hi)
     (aL : N.admissible L) (aH : N.admissible H) {Y T Z : Path N}
     (op : N.opening L Y) (gT : goes T L H) (okT : ∀ k, N.admissible (T k))

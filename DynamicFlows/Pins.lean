@@ -6,10 +6,10 @@ module
 
 public import DynamicFlows.Seam
 
-/-! Placing the switches so that the changed arc is used exactly as each
-epoch requires. This attains the balanced cost of the middle interval for
-rate increases and rate decreases. Then the four layer problems determine the
-optimal cost of every long integer window. -/
+/-! Placing the switches so that the changed arc is used exactly as each epoch
+requires. This attains the balanced cost of the middle interval for rate
+increases and rate decreases. Then the four layer problems determine the
+optimal cost of every integer window that extends far enough on both sides. -/
 
 @[expose] public section
 noncomputable section
@@ -292,8 +292,8 @@ theorem closingBound {first down up last : Fin N.n → ℤ} (y : Layers N D q L 
   exact (y.lastMin t ⟨le_antisymm (neg _ aH.2) ((ht _ (Finset.mem_univ _) aH.2).1 fun k hk =>
     (h.2.1 k hk).2), neg⟩).trans le
 
-/-- Every long integer window has the affine optimal cost, and an optimum equal
-to the core on any prescribed interval. -/
+/-- Every integer window that extends far enough on both sides has the affine
+optimal cost, and an optimum equal to the core on any prescribed interval. -/
 theorem windows (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (y : Layers N D q L H first down up last) (a c : ℤ) :
     ∃ R : ℕ, ∀ A B : ℤ, A ≤ -R → R ≤ B →

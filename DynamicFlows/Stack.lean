@@ -16,10 +16,11 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! # A structured language on four stacks of bits
 
-Programs are built from pushes, pops, sequencing and a loop.  The step
-count of the big-step semantics is exactly the number of steps of the
-compiled `Turing.FinTM2`.  Four stacks are enough for every program in
-this package, because values are kept on top of an arbitrary rest. -/
+Programs are built from pushes, pops, sequencing and a loop. The step count of
+the big-step semantics is exactly the number of steps of the compiled
+`Turing.FinTM2` up to its exit label. The machine then takes one more step to
+halt. Four stacks are enough for every program in this package, because values
+are kept on top of an arbitrary rest. -/
 @[expose] public section
 noncomputable section
 open Function Turing

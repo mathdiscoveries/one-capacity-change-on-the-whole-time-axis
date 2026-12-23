@@ -200,8 +200,8 @@ theorem excessPieces (b : Balanced N q m lo hi L H) {X : Path N} (h : goes X L H
     (fun k => Finset.subset_inter (lower k) PH) fun k => Finset.inter_subset_right
   exact ⟨t, u, by linarith⟩
 
-/-- The actual middle excess dominates the balanced one, with equality when the
-changed arc is used exactly as each epoch requires. -/
+/-- For balanced data, the actual middle excess dominates the balanced one,
+with equality when the changed arc is used exactly as each epoch requires. -/
 theorem middleBound (b : Balanced N q m lo hi L H) {X : Path N} (h : goes X L H) :
     N.excess D q L H X ≤ N.middle D lo hi X ∧
       ((∀ k, fits q (N.epoch k) (N.crosses D X k)) →

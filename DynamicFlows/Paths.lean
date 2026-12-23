@@ -39,6 +39,16 @@ theorem pathBill (A B r : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.valid X) :
 def fromGroups (U V W : Set ℝ) : Cut twoPaths :=
   ![univ, {t | t - 1 ∈ U}, {t | t - 5 ∈ V}, {t | t - 1 ∈ W}, ∅]
 
+/-- Choose 11 on the first path whenever it can avoid paying by
+escaping at the boundary, or when the new rate has taken effect. -/
+def pathPlan (A B : ℝ) : Cut twoPaths :=
+  let U := Ici A ∩ (Ici 0 ∪ Ici (B-6))
+  fromGroups U U (Ici A ∩ Ici (B-2))
+
+def pathValue (A B r : ℝ) : ℝ :=
+  (if r ∈ Ico A (B-6) then (if 0 ≤ r then 2 else 1) else 0) +
+  (if r ∈ Ico A (B-2) then 1 else 0)
+
 theorem groupsValid (U V W : Set ℝ) (hu : MeasurableSet U)
     (hv : MeasurableSet V) (hw : MeasurableSet W) :
     twoPaths.valid (fromGroups U V W) := by
@@ -70,7 +80,8 @@ theorem billComparison (A B : ℝ) (X : Fin 5 → Set ℝ) (hx : twoPaths.minimu
   filter_upwards [optimalGroups _ _ _ _ _ hx hy offsets aux] with r hr
   rwa [eq, pathBill _ _ _ _ hx.1] at hr
 
-/-- All complete groups have a unique cheapest triple. -/
+/-- On the two-path network all complete groups have a unique cheapest
+triple. -/
 theorem completeBill (A B r : ℝ) (ha : A ≤ r) (hb : r < B - 6) (i j k : Prop) :
     bill A B r (0 ≤ r) (0 ≤ r) False ≤ bill A B r i j k ∧
     (bill A B r (0 ≤ r) (0 ≤ r) False = bill A B r i j k →

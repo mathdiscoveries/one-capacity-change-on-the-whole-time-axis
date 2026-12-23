@@ -22,19 +22,34 @@
       "resource_type": "other"
     },
     {
-      "identifier": "https://doi.org/10.4230/LIPIcs.SAND.2026.23",
+      "identifier": "arXiv:2302.07657",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "arxiv"
     },
     {
-      "identifier": "https://doi.org/10.1007/s10479-026-07461-x",
+      "identifier": "arXiv:2411.04906",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "arxiv"
     },
     {
-      "identifier": "https://doi.org/10.1016/0041-5553(80)90061-0",
+      "identifier": "arXiv:2605.00277",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.SAND.2026.23",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10479-026-07461-x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0041-5553(80)90061-0",
+      "relation": "references",
+      "scheme": "doi"
     }
   ]
 }

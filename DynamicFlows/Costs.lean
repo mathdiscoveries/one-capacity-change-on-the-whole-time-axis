@@ -18,8 +18,9 @@ namespace DynamicFlows
 variable {N : Net} {D : Fin N.m → ℕ}
 
 /-- The least minimum cut before the change and the greatest one after it are
-both minimum at one intermediate rate. If they are not nested, that rate is
-strictly between the two rates and one end of the changed arc moves. -/
+both minimum at one intermediate rate. If the first is not contained in the
+second, that rate is strictly between the two rates and one end of the changed
+arc moves. -/
 theorem tieSides (N : Net) : ∃ (q : ℚ) (L H : SourceSide N),
     min (N.cap N.changed) N.newCap ≤ q ∧ q ≤ max (N.cap N.changed) N.newCap ∧
     N.opt (N.cap N.changed) L ∧ (∀ S, N.opt (N.cap N.changed) S → L ⊆ S) ∧
@@ -97,9 +98,10 @@ theorem squeezeFall {p : ℚ} (hp : 0 ≤ p) {R S : SourceSide N} (sub : S ⊆ R
 
 variable {q m lo hi : ℚ} {L H : SourceSide N}
 
-/-- Integral optimal times of the four linear programs lie in a fixed box and
-give the least cost of each of the four transitions among all admissible
-transitions with the same ends, not only among sorted ones. -/
+/-- Optimal integer times of the four transition objectives lie in a fixed box
+and give the least cost of each of the four transitions among all admissible
+transitions with the same ends, not only among sorted ones. The opening stays
+inside `L` and the closing contains `H`. -/
 theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D e ≤ M) :
     ∃ first down up last : Fin N.n → ℤ,
       (∀ v, |first v| ≤ N.n * ((M : ℤ) + 1) ∧ |down v| ≤ N.n * ((M : ℤ) + 1) ∧
@@ -158,10 +160,11 @@ theorem transitionCosts (b : Balanced N q m lo hi L H) {M : ℕ} (hM : ∀ e, D 
     rintro c ⟨Z, hZ, rfl⟩
     exact closingBound y b.optH.1 hZ
 
-/-- The least excess of the middle interval over the two static minima is the
-falling cost plus the rising cost. On any prescribed interval an optimal
-transition shows one layer only: the rising one when the two sides are nested
-and the falling one otherwise. -/
+/-- For balanced data and optimal layer times, the least excess of the middle
+interval over the two static minima, among admissible paths from `L` to `H`, is
+the falling cost plus the rising cost. On any prescribed interval an optimal
+transition shows one layer only: the rising one when `L ⊆ H` and the falling
+one otherwise. -/
 theorem middleOptimum (b : Balanced N q m lo hi L H) {first down up last : Fin N.n → ℤ}
     (y : Layers N D q L H first down up last) :
     let c := N.excess D q L (L ∩ H) (fall L (L ∩ H) down) +

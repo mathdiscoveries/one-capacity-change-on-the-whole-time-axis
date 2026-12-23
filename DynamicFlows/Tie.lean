@@ -70,9 +70,9 @@ theorem staticGap (N : Net) (inc : N.cap N.changed ≤ N.newCap)
   · linarith only [eqH, lo.2 H hs ht, (slope H).1]
   · linarith only [eqL, hi.2 L ls lt, (slope L).2]
 
-/-- At the old rate plus the change in minimum value, every low
-minimizer and every high minimizer is a minimizer. No crossing class
-is required to be inhabited. This includes a changed loop. -/
+/-- For a nondecreasing change, at the old rate plus the increase in minimum
+value, every low minimizer and every high minimizer is a minimizer. No crossing
+class is required to be inhabited. This includes a changed loop. -/
 theorem staticTie (N : Net) (inc : N.cap N.changed ≤ N.newCap)
     (l h : ℚ) (lo : N.staticMin false l) (hi : N.staticMin true h) :
     let p := N.cap N.changed + (h-l)

@@ -13,16 +13,6 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Choose 11 on the first path whenever it can avoid paying by
-escaping at the boundary, or when the new rate has taken effect. -/
-def pathPlan (A B : ℝ) : Cut twoPaths :=
-  let U := Ici A ∩ (Ici 0 ∪ Ici (B-6))
-  fromGroups U U (Ici A ∩ Ici (B-2))
-
-def pathValue (A B r : ℝ) : ℝ :=
-  (if r ∈ Ico A (B-6) then (if 0 ≤ r then 2 else 1) else 0) +
-  (if r ∈ Ico A (B-2) then 1 else 0)
-
 theorem bestBill (A B r : ℝ) (i j k : Prop) :
     pathValue A B r ≤ bill A B r i j k := by
   by_cases full : r ∈ Ico A (B-6)

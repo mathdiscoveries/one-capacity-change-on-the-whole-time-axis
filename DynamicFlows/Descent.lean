@@ -15,12 +15,12 @@ public import Mathlib.Tactic.Positivity
 # Steepest descent for piecewise linear costs of integer potentials
 
 The energy of a potential `t` is the sum of `c * max 0 (t j - t i - d)` over
-arcs `(i, j, c, d)`. For each scale `2 ^ k` one minimum cut finds the best
-set of vertices to raise by `2 ^ k`; a step takes the best scale. Convexity
-makes the possible gain at most `n * K` times the gain of one step, so
-`n * K` steps halve the distance to the least energy, and `n * K * R` steps
-reach it when the starting energy is below `2 ^ R`.
--/
+arcs `(i, j, c, d)`. For each scale `2 ^ k` one minimum cut finds the best set
+of vertices to raise by `2 ^ k`; a step takes the best scale. When `2 ^ K`
+exceeds twice the spread of all potentials no worse than the start, convexity
+makes the possible gain at most `n * K` times the gain of one step, so `n * K`
+steps halve the distance to the least energy, and `n * K * R` steps reach it
+when the starting energy is below `2 ^ R`. -/
 
 @[expose] public section
 noncomputable section

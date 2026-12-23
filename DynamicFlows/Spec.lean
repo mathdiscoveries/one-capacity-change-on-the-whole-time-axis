@@ -144,10 +144,11 @@ def Net.extension (N : Net) (X : Cut N) (c : ℚ) : Prop :=
           ((N.z : ℝ) - A) * lo + (B - N.z) * hi + c
 
 /-- Stronger main claim, proved in `DynamicFlows.surrounding`. All switches in
-the output have the same direction, and the least cost on every wide enough
-horizon is an affine function of its two ends. When the two static sides are
-not nested, the extra rising layer lies beyond any fixed observation window,
-so only the falling layer remains in the output. -/
+the output have the same direction, and the least cost on every window that
+extends far enough on both sides is an affine function of its two ends. When
+the least minimum side before the change is not contained in the greatest one
+after it, any extra rising layer lies beyond any fixed observation window, so
+only the falling layer remains in the output. -/
 def surroundingClaim : Prop :=
   ∃ alg : Net → List Side × ℚ,
     Nonempty (Turing.TM2ComputableInPolyTime encNet encOut alg) ∧

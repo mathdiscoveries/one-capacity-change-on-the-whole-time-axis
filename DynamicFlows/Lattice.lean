@@ -47,7 +47,8 @@ theorem admissibleJoin (N : Net) {S T : SourceSide N}
   ⟨Finset.mem_union.mpr (.inl s.1), fun h =>
     (Finset.mem_union.mp h).elim s.2 t.2⟩
 
-/-- The intersection and union of any two minimizing sides also minimize. -/
+/-- At a nonnegative rate, the intersection and union of any two minimizing
+sides also minimize. -/
 theorem closedMinima (N : Net) (p : ℚ) (hp : 0 ≤ p) (S T : SourceSide N)
     (s : N.opt p S) (t : N.opt p T) :
     N.opt p (S ∩ T) ∧ N.opt p (S ∪ T) := by

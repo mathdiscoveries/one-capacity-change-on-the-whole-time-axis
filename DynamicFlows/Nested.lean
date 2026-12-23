@@ -12,8 +12,9 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Keeping a low optimum fixed, uncross a high optimum against it. If the
-high side avoids the changed arc, at least one of meet and join avoids it. -/
+/-- For rates `0 ≤ p ≤ q`, keep an optimum at `p` fixed and uncross an optimum
+at `q` against it. If the high side avoids the changed arc, at least one of
+meet and join avoids it. -/
 theorem nestedIncrease (N : Net) (p q : ℚ) (hp : 0 ≤ p) (inc : p ≤ q) :
     ∃ L H, N.opt p L ∧ N.opt q H ∧ (L ⊆ H ∨ H ⊆ L) := by
   obtain ⟨L,_,lo,_,_⟩ := extremeMinima N p hp

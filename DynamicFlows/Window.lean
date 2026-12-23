@@ -15,7 +15,8 @@ open MeasureTheory Set Filter
 open scoped Classical
 namespace DynamicFlows
 
-/-- Keep precisely the departures whose arrivals precede the right boundary. -/
+/-- Keep precisely the departures at or after `A` whose arrivals precede
+`B`. -/
 def Net.window (N : Net) (A B : ℝ) (X : Cut N) (e : Fin N.m) : ℝ → ℝ :=
   (Ico A (B - (N.delay e : ℝ))).indicator (N.charge X e)
 
@@ -58,7 +59,8 @@ theorem groupCost (N : Net) (A B : ℝ) (X : Cut N) (hx : N.valid X)
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [integral_add_right_eq_self, Net.window, integral_indicator measurableSet_Ico]
 
-/-- At a minimum any pointwise improvement after regrouping must tie almost everywhere. -/
+/-- If a valid cut, regrouped with the same shifts, costs nowhere more than a
+minimum, the two regrouped costs tie almost everywhere. -/
 theorem optimalGroups (N : Net) (A B : ℝ) (X Y : Cut N) (hx : N.minimum A B X)
     (hy : N.valid Y) (shift : Fin N.m → ℝ)
     (le : ∀ r, N.grouped A B Y shift r ≤ N.grouped A B X shift r) :

@@ -1,0 +1,96 @@
+{
+  "format": "Statement fidelity.json schema_version 2, field reference only",
+  "fields": {
+    "auditors[]": [
+      "seat",
+      "model",
+      "family",
+      "verdict",
+      "blocking_reds"
+    ],
+    "auditors[].seat": [
+      "blind",
+      "lean-auditor",
+      "automated AI system"
+    ],
+    "claims[]": [
+      "claim_id",
+      "informal_statement",
+      "fidelity",
+      "counts_as_lean",
+      "is_main",
+      "lean_theorem",
+      "lean_statement_sha256",
+      "witness_coverage",
+      "nonvacuous_witness"
+    ],
+    "claims[].fidelity": [
+      "different",
+      "exact",
+      "unformalized",
+      "weaker"
+    ],
+    "footgun_signoffs[]": [
+      "declaration",
+      "kind",
+      "justification"
+    ],
+    "domain_model_checks[]": [
+      "decl",
+      "discipline",
+      "canonical_reference",
+      "restrictions",
+      "stated_in",
+      "fidelity",
+      "notes"
+    ]
+  },
+  "discipline (top level and each domain_model_checks row)": [
+    "control-opt",
+    "cryptography",
+    "econ-finance",
+    "info-coding",
+    "math-bio",
+    "physics",
+    "pl-logic",
+    "pure-math",
+    "stat-ml",
+    "tcs"
+  ],
+  "auditors[].verdict": [
+    "PASS",
+    "FAIL"
+  ],
+  "auditors[].blocking_reds": "integer count for this auditor",
+  "domain_model_checks[].decl": "Fully qualified name. Cover every project-local definition in Challenge.lean and the kernel trusted definition surface, including encodings, structures, inductives and abbreviations.",
+  "domain_model_checks[].canonical_reference": "Name the mathematical definition or source in words without staging paths or line numbers.",
+  "domain_model_checks[].allowed_values": {
+    "fidelity": [
+      "exact",
+      "qualified",
+      "toy_model",
+      "unstated_restriction"
+    ],
+    "stated_in": [
+      "README.md",
+      "abstract",
+      "definition",
+      "project.description",
+      "scope",
+      "theorem"
+    ]
+  },
+  "domain_model_checks[].restrictions": "**`domain_model_checks` `exact`-vs-`qualified` `restrictions` contract (machine-validated fail-closed):** (a) Leave `\"restrictions\": []` when `\"fidelity\": \"exact\"` and there is no narrowing domain-modeling restriction relative to the claimed theorem scope — do NOT put ordinary standard mathematical hypotheses (e.g., `\"connected\"`, `\"n >= 1\"`) into `\"restrictions\"`. (b) Use `\"fidelity\": \"qualified\"` whenever stated scope or domain restrictions are recorded in `\"restrictions\"`, with `\"stated_in\"` listing every location (e.g., `[\"theorem\"]` or `[\"theorem\", \"abstract\"]`) where they appear. (c) Never pair `\"fidelity\": \"exact\"` with non-empty `\"restrictions\"` unless every restriction is explicitly stated in BOTH `\"theorem\"` AND `\"abstract\"`/`\"project.description\"`.",
+  "sources": [
+    "ourotrix.briefs.lean_audit_fields",
+    "ourotrix.briefs.domain_model_vocabulary",
+    "ourotrix.disciplines.DISCIPLINE_BY_KEY",
+    "ourotrix.domain_model_contract.domain_model_restrictions_contract"
+  ],
+  "stated_in text lookup (ourotrix.gates_lean.domain_model_source_texts)": {
+    "definition and theorem": "Lean specification and Challenge.lean",
+    "scope": "project.description and package README.md, not the scope note or claims.md",
+    "abstract": "project.description if present",
+    "validation": "Every restriction must occur in every location listed for that row. Use the precise wording present in the cited text. Do not assert a location you could not inspect."
+  }
+}

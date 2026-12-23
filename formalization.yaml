@@ -1,0 +1,217 @@
+version: "v0.4"
+project:
+  name: "Polynomial-time minimum cuts over all time with one capacity change"
+  description: "One arc of a finite network changes its capacity once. All capacities, transit times and the change time are rational. The formalization proves that a minimum cut over all time can be computed in time polynomial in the length of the binary input, with the surrounding network retained. In the computed cut each vertex switches sides at most once and all switches have the same direction. On every bounded interval it agrees with an optimal cut of every sufficiently padded window. The optimal cost of such windows is affine in their two ends, with a computed rational intercept. A network of two paths shows that no such cut need exist if the central interval must also be optimal in isolation. The proofs cover arbitrary measurable competitors. They concern cuts and give no maximum flow. The 65 compared theorems use the standard Lean axioms. AI systems constructed the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
+  authors: ["Tyler B. Hughes"]
+  responsible_maintainers: ["Tyler B. Hughes"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C21", "90B10"]
+sources:
+  - title: "Polynomial-time minimum cuts over all time with one capacity change"
+    authors: ["Tyler B. Hughes"]
+    id: "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Formalization of the companion research finding. Both polynomial-time theorems and the fresh-boundary impossibility are proved."
+  - title: "Dynamic Flows with Time-Dependent Capacities"
+    authors: ["Thomas Bläsius", "Adrian Feilhauer", "Jannik Westenfelder"]
+    id: "arXiv:2302.07657"
+    type: paper
+    location: "https://arxiv.org/abs/2302.07657"
+    relationship: background
+    author_endorsement: n/a
+    note: "Source of the one-change problem. No theorem from this work is assumed."
+  - title: "Faster feasibility for dynamic flows and transshipments on temporal networks"
+    authors: ["Kristin Sheridan", "Shuchi Chawla"]
+    id: "arXiv:2411.04906"
+    type: paper
+    location: "https://arxiv.org/abs/2411.04906"
+    relationship: background
+    author_endorsement: n/a
+    note: "Withdrawn by the authors. No result is used."
+  - title: "Brief Announcement: A Special Case of Maximum Flow over Time with Network Changes"
+    authors: ["Shuchi Chawla", "Kristin Sheridan"]
+    id: "arXiv:2605.00277"
+    type: paper
+    location: "https://doi.org/10.4230/LIPIcs.SAND.2026.23"
+    relationship: background
+    author_endorsement: n/a
+    note: "Maximum flow with uniform edge lengths."
+  - title: "Even flow in dynamic networks for wastewater treatment"
+    authors: ["Antton Kasslin", "Jeremias Berg"]
+    id: "https://doi.org/10.1007/s10479-026-07461-x"
+    type: paper
+    location: "https://doi.org/10.1007/s10479-026-07461-x"
+    relationship: background
+    author_endorsement: n/a
+    note: "Discrete time and bounded storage in Section 2."
+  - title: "Polynomial algorithms in linear programming"
+    authors: ["L. G. Khachiyan"]
+    id: "https://doi.org/10.1016/0041-5553(80)90061-0"
+    type: paper
+    location: "https://doi.org/10.1016/0041-5553(80)90061-0"
+    relationship: background
+    author_endorsement: n/a
+    note: "The written proof uses the 1980 polynomial bit bound. The Lean proof uses integer descent."
+related_formalizations: []
+status:
+  scope: "All three main claims are proved for arbitrary nonnegative rational delays and either sign of the change. All 65 compared theorems use pure-kernel proofs, with 65 intentional sorry placeholders only in Challenge.lean. No theorem has an unproved hypothesis standing for an external result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean 4.35.0 with Mathlib, kernel statement comparison and axiom checks on cloud machines."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "The specification retains both readings of finite-window optimality. Raw prompt and session transcripts are not archived."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: "Lean computes the extreme static cuts by breaking ties with modified weights and using capacity-scaling residual augmentations. It finds transition times by integer descent. The companion proof solves the continuous transition problems by linear programming for nonnegative arc weights. The identities for Net.form and its integer minimum also allow signed weights under their stated hypotheses. Its time bound is a polynomial with no stated degree. No strongly polynomial algorithm, maximum flow or result for insufficiently padded windows is claimed."
+review:
+  status: agent-reviewed
+  reviewers: ["AI systems"]
+  notes: "The automated statement-fidelity review checked the Lean theorem statements and definitions against the informal claims by back-translation. It also checked domain conditions and non-vacuity witnesses. DynamicFlows/fidelity.json records the comparison. No human mathematician has yet refereed the proof."
+alignment:
+  namespace: DynamicFlows
+  theorems:
+    - name: originalRate
+      informal: "Evaluating the parameterized static cut at the original rate gives its pre-change cost."
+    - name: finalRate
+      informal: "Evaluating the parameterized static cut at the new rate gives its post-change cost."
+    - name: rateDifference
+      informal: "The difference of two parameterized costs is the rate difference if the changed arc leaves the side and zero otherwise."
+    - name: staticExists
+      informal: "Each epoch admits an attained static minimum."
+    - name: staticGap
+      informal: "For a rate increase the static minimum increases by an amount between zero and the rate increment, inclusive."
+    - name: staticTie
+      informal: "Adding the increase in static minimum to the original rate gives a rate in the closed input range where every old and new minimizer attains the new minimum value."
+    - name: bitSort
+      informal: "Sorting both pairs of endpoint membership bits by meet and join does not increase the sum of the two directed crossing costs at a common nonnegative rate."
+    - name: staticSubmodular
+      informal: "At any nonnegative parameter the static cut cost is submodular on all vertex subsets."
+    - name: admissibleMeet
+      informal: "Intersection preserves inclusion of the source and exclusion of the sink."
+    - name: admissibleJoin
+      informal: "Union preserves inclusion of the source and exclusion of the sink."
+    - name: closedMinima
+      informal: "At any nonnegative rate both the intersection and union of optimal sides are optimal."
+    - name: extremeMinima
+      informal: "There exist least and greatest optimal source sides for every nonnegative rate."
+    - name: incomparableEnds
+      informal: "For a rate increase, if the least old optimum is not contained in the greatest new optimum, the changed arc leaves the former and both endpoints lie outside the latter."
+    - name: transitionSides
+      informal: "For an increase, the least old and greatest new sides, their meet and their join all minimize at the old rate plus the minimum-value increment. Both original sides attain the new value there, and either the old side is included in the new one or the changed arc leaves the old side with neither endpoint in the new one."
+    - name: windowIntegrable
+      informal: "Every individual arc charge restricted to a finite window is integrable for a valid cut."
+    - name: groupCost
+      informal: "Translating each restricted charge by its own real offset gives an integrable sum with integral equal to the finite cost."
+    - name: optimalGroups
+      informal: "If a valid competitor weakly improves the translated sum pointwise against a finite minimum at common offsets, the sums are equal almost everywhere."
+    - name: pathBill
+      informal: "In the two-path network the grouped cost at departure r equals the five-term bill on the intermediate bits at r+1, r+5 and r+1, including precisely the arcs fitting in the window."
+    - name: groupsValid
+      informal: "Three measurable sets of departure times give a valid cut by shifting the intermediate memberships forward by 1, 5 and 1 respectively."
+    - name: billComparison
+      informal: "For a finite optimum, any three measurable departure sets with pointwise no larger bills must have equal bills almost everywhere."
+    - name: completeBill
+      informal: "For A ≤ r < B−6 the unique minimum bill uses the first two bits equal to the truth of r ≥ 0 and the third bit false."
+    - name: completeGroups
+      informal: "Every finite optimum uses the unique minimum triple at almost every complete first-path departure."
+    - name: lastGroups
+      informal: "For A ≤ B−2 a finite optimum includes w at time r+1 for almost every r in [B−2,B−1)."
+    - name: sampleInterval
+      informal: "Any almost-everywhere property of real numbers holds at some point of every nonempty half-open interval."
+    - name: noFreshWindow
+      informal: "If X is constant on both tails outside [a,b), an observation interval starting at or before min(a,−10) and ending at or after max(b,10)+6 precludes simultaneous optimality of X on [a,b), optimality of Y on a window containing the observation interval, and agreement there."
+    - name: freshImpossible
+      informal: "No cut on the specified two-path network satisfies the tail, standalone optimality and extension conditions together with fresh boundaries."
+    - name: spliceValid
+      informal: "Replacing one valid cut on a bounded half-open interval by another valid cut preserves validity."
+    - name: chargeCongr
+      informal: "Arc charges coincide when the departure memberships at the tail and the arrival memberships at the head coincide."
+    - name: spliceCharge
+      informal: "For a bounded edit on [a,b), agreement with a window cut on [a−M,b+M) inside the window makes the transplanted window charge difference equal the whole-line difference at every departure of any arc of delay at most M."
+    - name: extensionPadded
+      informal: "The affine extension property implies agreement with a finite optimum on every sufficiently padded window for every observation interval, including empty intervals."
+    - name: paddedStable
+      informal: "Agreement with a finite optimum on every sufficiently padded window for each bounded interval alone implies stability under bounded edits, without an affine formula."
+    - name: extensionStable
+      informal: "The padded extension property implies integrability and nonnegative integral of the total charge difference for every bounded measurable edit."
+    - name: nestedIncrease
+      informal: "For nonnegative p ≤ q one can choose minimizing sides at p and q comparable by inclusion."
+    - name: nestedSides
+      informal: "Either direction of the capacity change admits a pair of nested pre-change and post-change minimizing sides."
+    - name: scheduleDirection
+      informal: "The schedule on two nested sides switches in a single direction."
+    - name: instantMem
+      informal: "The schedule selects the old side strictly before the change and the new side from the change onward."
+    - name: instantValid
+      informal: "For admissible endpoint sides the schedule is valid and has constant tails outside [z−1,z)."
+    - name: instantDensity
+      informal: "With zero delays the grouped density at zero offsets equals the static cost of the current time slice in the appropriate epoch inside the window and vanishes outside."
+    - name: instantMinimum
+      informal: "With zero delays the schedule between any two endpoint minimizers minimizes every finite window."
+    - name: instantCost
+      informal: "With zero delays and A ≤ z ≤ B the schedule between admissible sides costs the sum of each epoch length times the corresponding static cost."
+    - name: instantExtension
+      informal: "With zero delays the schedule between endpoint minimizers has the padded extension property with intercept zero."
+    - name: zeroDelaySolution
+      informal: "For every zero-delay network there is a valid one-direction rational schedule with constant tails, stability under every bounded edit, padded extensions of intercept zero and optimality on every window."
+    - name: bestBill
+      informal: "For the two paths each bill is at least the first complete-path rate (one before zero and two thereafter) plus one for a complete second path, counting zero for each incomplete path."
+    - name: planGroups
+      informal: "Taking the first two bits together on departures at least A that are nonnegative or at least B−6, and the third on departures at least both A and B−2, attains that lower bound pointwise."
+    - name: pathMinimum
+      informal: "The resulting two-path plan minimizes every finite window and its cost is the integral of the group lower bound."
+    - name: pathStatic
+      informal: "The two-path static minima are 2 before zero and 3 thereafter."
+    - name: pathAffine
+      informal: "For A ≤ 0 and B ≥ 6 the minimum plan costs −2A + 3B − 14."
+    - name: pathAgreement
+      informal: "For A ≤ a−5 and B ≥ b+6 the finite plan agrees throughout [a,b) with the cut in which u joins at 1, v at 5 and w never joins."
+    - name: pathExtension
+      informal: "The specified whole-line cut on the two paths has the padded extension property with intercept −14."
+    - name: pathSurrounding
+      informal: "The two-path schedule has a single switch direction, is valid with constant tails outside [1,5), is stable under bounded edits and has padded extensions with intercept −14."
+    - name: riseSort
+      informal: "Let p ≥ 0 and let an integer-time transition go from R to S while always containing R and contained in S. Then some choice of one entry time per vertex gives a rising transition from R to S of no larger excess at rate p. A vertex of S outside R that is absent before time zero enters no earlier than zero, and one that is present from time zero on enters no later than zero."
+    - name: fallSort
+      informal: "Let p ≥ 0 and let an integer-time transition go from R to S while always containing S and contained in R. Then some choice of one exit time per vertex gives a falling transition from R to S of no larger excess at rate p."
+    - name: balance
+      informal: "For either sign of the change, let lo and hi be the static minima before and after it, let q be the smaller of the two rates plus |hi − lo|, and let m be the larger of lo and hi. Then q lies between the two rates, every admissible side costs at least m at rate q, and lo = m + min(0, old rate − q) and hi = m + min(0, new rate − q)."
+    - name: balancedExists
+      informal: "Every network has a nonnegative rate q between the two rates, a value m, the two static minima lo and hi, the least minimum side L before the change and the greatest minimum side H after it, satisfying the relations of the previous claim."
+    - name: middleBound
+      informal: "For balanced data and any integer-time path from L to H, the excess over the two static minima at the actual rates is at least the excess at the constant rate q. The two are equal when the changed arc is crossed at every departure whose actual rate is below q and at no departure whose actual rate is above q."
+    - name: excessRise
+      informal: "The excess at rate p of the rising transition from R to S with entry times t equals the linear program objective of t with the arc delays."
+    - name: excessFall
+      informal: "The excess at rate p of the falling transition from R to S with exit times t equals the linear program objective from S to R with negated times and negated delays."
+    - name: formMinimum
+      informal: "Let A ⊆ B be sides neither of which gets cheaper at rate p by moving vertices of B outside A other than an anchor. If all signed delays have absolute value at most M, the linear program objective with the anchor at time zero has an integer minimizer with all entries at most n(M + 1) in absolute value."
+    - name: tieSides
+      informal: "For either sign of the change, let L be the least minimum side before it and H the greatest minimum side after it. Some rate q between the two rates makes both L and H minimum. If L is not contained in H, then q is strictly between the two rates. For an increase the changed arc then leaves L and has both ends outside H. For a decrease its tail lies in both sides and its head lies in L but not in H."
+    - name: transitionCosts
+      informal: "For balanced data and integer delays at most M there are integer times, all at most n(M + 1) in absolute value, for the four transitions ∅ → L at the old rate, L → L ∩ H and L ∩ H → H at rate q, and H → V at the new rate. They are optimal among single-switch times. The four linear program values are attained minima of the excess over all admissible transitions with the same ends, where the opening starts at time zero and the closing ends at time zero."
+    - name: middleOptimum
+      informal: "For balanced data and optimal transition times, the least excess of the middle interval over the two static minima, among all admissible integer-time paths from L to H at the actual rates, is attained and equals the cost of the falling transition L → L ∩ H plus the cost of the rising transition L ∩ H → H, both at rate q. For any prescribed bounded interval some optimal path shows only one transition there, the rising one if L ⊆ H and the falling one otherwise."
+    - name: generalSchedule
+      informal: "If all delays are integer multiples of a rational grid step δ > 0, the schedule read from the optimal middle transition switches in one direction only, is valid with constant tails, is stable under bounded edits and has padded extensions with intercept δ times the sum of the four transition costs."
+    - name: generalOptimum
+      informal: "Every network with nonnegative rational delays and rates, and one change of either sign, has a schedule with at most one rational switch per vertex and one common switch direction, and a rational c. The schedule is valid with constant tails, stable under bounded edits, has padded extensions with intercept c, and agrees on every bounded interval with a finite optimum on every sufficiently padded window."
+    - name: surrounding
+      informal: "Main claim. Some map from networks to a list of switches and a rational number is computable by a Turing machine in time polynomial in the length of the binary input. On every network its list is a schedule with at most one switch per vertex and one common switch direction, valid with constant tails and stable under bounded edits, and its rational number is the intercept of the padded extension property."
+    - name: oneChange
+      informal: "Main claim. Some map from networks to lists of switches is computable by a Turing machine in time polynomial in the length of the binary input. On every network its list is a valid schedule with at most one rational switch per vertex that agrees on every bounded interval with a finite optimum on every sufficiently padded window."

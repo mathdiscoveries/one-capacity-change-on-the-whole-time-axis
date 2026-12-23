@@ -1,0 +1,210 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "ae1289c193babd3531a2cf7430c8a8ccfd35a7c8ea12ddd99ca274817f969fc2",
+    "lake-manifest.json": "d44ee1414f78b78b3d53928e7a9bce64eaeb17b12e764c3a2101528589a8b643",
+    "lakefile.toml": "63325aa12b9ed64c9a1ff9d63081a976a7145a8be8037a00e4ac1a306c58d8b0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "14120fbc2d1254cbc6fe7d25a26f842bcec010f46f5c434741fdb21fbdd0fa8e",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "DynamicFlows.Balanced",
+        "details": [
+          "Balanced"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "DynamicFlows.Net.cost",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DynamicFlows.Net.excess",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DynamicFlows.Net.middle",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DynamicFlows.Net.stable",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DynamicFlows.Path",
+        "details": [
+          "Path"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "DynamicFlows.groupCost",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DynamicFlows.pathMinimum",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "DynamicFlows.admissibleJoin": "∃ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N) (T : DynamicFlows.SourceSide N) (_ : N.admissible S) (_ : N.admissible T), True",
+      "DynamicFlows.admissibleMeet": "∃ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N) (T : DynamicFlows.SourceSide N) (_ : N.admissible S) (_ : N.admissible T), True",
+      "DynamicFlows.balance": "∃ (N : DynamicFlows.Net) (lo : ℚ) (hi : ℚ) (_ : ∃ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S ∧ N.atRate (N.cap N.changed) S = lo) (_ : ∃ (S : DynamicFlows.SourceSide N), N.opt N.newCap S ∧ N.atRate N.newCap S = hi), True",
+      "DynamicFlows.balancedExists": "∃ (N : DynamicFlows.Net), True",
+      "DynamicFlows.bestBill": "∃ (A : ℝ) (B : ℝ) (r : ℝ) (i : Prop) (j : Prop) (k : Prop), True",
+      "DynamicFlows.billComparison": "∃ (A : ℝ) (B : ℝ) (X : Fin 5 → Set ℝ) (_ : DynamicFlows.twoPaths.minimum A B X) (U : Set ℝ) (V : Set ℝ) (W : Set ℝ) (_ : MeasurableSet U) (_ : MeasurableSet V) (_ : MeasurableSet W) (_ : ∀ (r : ℝ), DynamicFlows.bill A B r (r ∈ U) (r ∈ V) (r ∈ W) ≤ DynamicFlows.bill A B r (r + 1 ∈ X 1) (r + 5 ∈ X 2) (r + 1 ∈ X 3)), True",
+      "DynamicFlows.bitSort": "∃ (a : Prop) (b : Prop) (c : Prop) (d : Prop) (inst : Decidable a) (inst : Decidable b) (inst : Decidable c) (inst : Decidable d) (r : ℚ) (_ : 0 ≤ r), True",
+      "DynamicFlows.chargeCongr": "∃ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (Y : DynamicFlows.Cut N) (e : Fin N.m) (r : ℝ) (_ : r ∈ X (N.src e) ↔ r ∈ Y (N.src e)) (_ : r + ↑(N.delay e) ∈ X (N.dst e) ↔ r + ↑(N.delay e) ∈ Y (N.dst e)), True",
+      "DynamicFlows.closedMinima": "∃ (N : DynamicFlows.Net) (p : ℚ) (_ : 0 ≤ p) (S : DynamicFlows.SourceSide N) (T : DynamicFlows.SourceSide N) (_ : N.opt p S) (_ : N.opt p T), True",
+      "DynamicFlows.completeBill": "∃ (A : ℝ) (B : ℝ) (r : ℝ) (_ : A ≤ r) (_ : r < B - 6) (i : Prop) (j : Prop) (k : Prop), True",
+      "DynamicFlows.completeGroups": "∃ (A : ℝ) (B : ℝ) (X : Fin 5 → Set ℝ) (_ : DynamicFlows.twoPaths.minimum A B X), True",
+      "DynamicFlows.excessFall": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (R : DynamicFlows.SourceSide N) (S : DynamicFlows.SourceSide N) (_ : S ⊆ R) (t : Fin N.n → ℤ), True",
+      "DynamicFlows.excessRise": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (R : DynamicFlows.SourceSide N) (S : DynamicFlows.SourceSide N) (_ : R ⊆ S) (t : Fin N.n → ℤ), True",
+      "DynamicFlows.extensionPadded": "∃ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ) (_ : N.extension X c) (a : ℝ) (b : ℝ), True",
+      "DynamicFlows.extensionStable": "∃ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ) (_ : N.extension X c) (Y : DynamicFlows.Cut N) (_ : N.valid Y) (_ : ∃ (a : ℝ) (b : ℝ), a < b ∧ ∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v), True",
+      "DynamicFlows.extremeMinima": "∃ (N : DynamicFlows.Net) (p : ℚ) (_ : 0 ≤ p), True",
+      "DynamicFlows.fallSort": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (_ : 0 ≤ p) (X : DynamicFlows.Path N) (R : DynamicFlows.SourceSide N) (S : DynamicFlows.SourceSide N) (_ : DynamicFlows.goes X R S) (_ : ∀ (k : ℤ), S ⊆ X k) (_ : ∀ (k : ℤ), X k ⊆ R), True",
+      "DynamicFlows.finalRate": "∃ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N), True",
+      "DynamicFlows.formMinimum": "∃ (N : DynamicFlows.Net) (p : ℚ) (d : Fin N.m → ℤ) (A : DynamicFlows.SourceSide N) (B : DynamicFlows.SourceSide N) (a : Fin N.n) (_ : DynamicFlows.Tight N p A B a) (M : ℕ) (_ : ∀ (e : Fin N.m), |d e| ≤ ↑M), True",
+      "DynamicFlows.freshImpossible": "True",
+      "DynamicFlows.generalOptimum": "∃ (N : DynamicFlows.Net), True",
+      "DynamicFlows.generalSchedule": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (q : ℚ) (m : ℚ) (lo : ℚ) (hi : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : DynamicFlows.Balanced N q m lo hi L H) (first : Fin N.n → ℤ) (down : Fin N.n → ℤ) (up : Fin N.n → ℤ) (last : Fin N.n → ℤ) (_ : DynamicFlows.Layers N D q L H first down up last) (δ : ℚ) (_ : 0 < δ) (_ : ∀ (e : Fin N.m), N.delay e = ↑(D e) * δ), True",
+      "DynamicFlows.groupCost": "∃ (N : DynamicFlows.Net) (A : ℝ) (B : ℝ) (X : DynamicFlows.Cut N) (_ : N.valid X) (shift : Fin N.m → ℝ), True",
+      "DynamicFlows.groupsValid": "∃ (U : Set ℝ) (V : Set ℝ) (W : Set ℝ) (_ : MeasurableSet U) (_ : MeasurableSet V) (_ : MeasurableSet W), True",
+      "DynamicFlows.incomparableEnds": "∃ (N : DynamicFlows.Net) (_ : N.cap N.changed ≤ N.newCap) (l : ℚ) (h : ℚ) (_ : N.staticMin false l) (_ : N.staticMin true h) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : N.admissible L) (_ : N.admissible H) (_ : N.staticCost false L = l) (_ : N.staticCost true H = h) (_ : ∀ (S : DynamicFlows.SourceSide N), N.admissible S → N.staticCost false S = l → L ⊆ S) (_ : ∀ (S : DynamicFlows.SourceSide N), N.admissible S → N.staticCost true S = h → S ⊆ H) (_ : ¬L ⊆ H), True",
+      "DynamicFlows.instantCost": "∃ (N : DynamicFlows.Net) (_ : ∀ (e : Fin N.m), N.delay e = 0) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : N.admissible L) (_ : N.admissible H) (A : ℝ) (B : ℝ) (_ : A ≤ ↑N.z) (_ : ↑N.z ≤ B), True",
+      "DynamicFlows.instantDensity": "∃ (N : DynamicFlows.Net) (_ : ∀ (e : Fin N.m), N.delay e = 0) (A : ℝ) (B : ℝ) (r : ℝ) (X : DynamicFlows.Cut N), True",
+      "DynamicFlows.instantExtension": "∃ (N : DynamicFlows.Net) (_ : ∀ (e : Fin N.m), N.delay e = 0) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : N.opt (N.cap N.changed) L) (_ : N.opt N.newCap H), True",
+      "DynamicFlows.instantMem": "∃ (N : DynamicFlows.Net) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (r : ℝ) (v : Fin N.n), True",
+      "DynamicFlows.instantMinimum": "∃ (N : DynamicFlows.Net) (_ : ∀ (e : Fin N.m), N.delay e = 0) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : N.opt (N.cap N.changed) L) (_ : N.opt N.newCap H) (A : ℝ) (B : ℝ), True",
+      "DynamicFlows.instantValid": "∃ (N : DynamicFlows.Net) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : N.admissible L) (_ : N.admissible H), True",
+      "DynamicFlows.lastGroups": "∃ (A : ℝ) (B : ℝ) (X : Fin 5 → Set ℝ) (_ : DynamicFlows.twoPaths.minimum A B X) (_ : A ≤ B - 2), True",
+      "DynamicFlows.middleBound": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (q : ℚ) (m : ℚ) (lo : ℚ) (hi : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : DynamicFlows.Balanced N q m lo hi L H) (X : DynamicFlows.Path N) (_ : DynamicFlows.goes X L H), True",
+      "DynamicFlows.middleOptimum": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (q : ℚ) (m : ℚ) (lo : ℚ) (hi : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : DynamicFlows.Balanced N q m lo hi L H) (first : Fin N.n → ℤ) (down : Fin N.n → ℤ) (up : Fin N.n → ℤ) (last : Fin N.n → ℤ) (_ : DynamicFlows.Layers N D q L H first down up last), True",
+      "DynamicFlows.nestedIncrease": "∃ (N : DynamicFlows.Net) (p : ℚ) (q : ℚ) (_ : 0 ≤ p) (_ : p ≤ q), True",
+      "DynamicFlows.nestedSides": "∃ (N : DynamicFlows.Net), True",
+      "DynamicFlows.noFreshWindow": "∃ (a : ℝ) (b : ℝ) (l : ℝ) (u : ℝ) (A : ℝ) (B : ℝ) (X : Fin 5 → Set ℝ) (Y : Fin 5 → Set ℝ) (_ : l ≤ min a (-10)) (_ : max b 10 + 6 ≤ u) (_ : A ≤ l) (_ : u ≤ B) (_ : DynamicFlows.twoPaths.tails X a b), True",
+      "DynamicFlows.oneChange": "True",
+      "DynamicFlows.optimalGroups": "∃ (N : DynamicFlows.Net) (A : ℝ) (B : ℝ) (X : DynamicFlows.Cut N) (Y : DynamicFlows.Cut N) (_ : N.minimum A B X) (_ : N.valid Y) (shift : Fin N.m → ℝ) (_ : ∀ (r : ℝ), N.grouped A B Y shift r ≤ N.grouped A B X shift r), True",
+      "DynamicFlows.originalRate": "∃ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N), True",
+      "DynamicFlows.paddedStable": "∃ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (_ : N.padded X) (Y : DynamicFlows.Cut N) (_ : N.valid Y) (_ : ∃ (a : ℝ) (b : ℝ), a < b ∧ ∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v), True",
+      "DynamicFlows.pathAffine": "∃ (A : ℝ) (B : ℝ) (_ : A ≤ 0) (_ : 6 ≤ B), True",
+      "DynamicFlows.pathAgreement": "∃ (a : ℝ) (b : ℝ) (A : ℝ) (B : ℝ) (_ : A ≤ a - 5) (_ : b + 6 ≤ B) (v : Fin DynamicFlows.twoPaths.n) (r : ℝ) (_ : r ∈ Set.Ico a b), True",
+      "DynamicFlows.pathBill": "∃ (A : ℝ) (B : ℝ) (r : ℝ) (X : Fin 5 → Set ℝ) (_ : DynamicFlows.twoPaths.valid X), True",
+      "DynamicFlows.pathExtension": "True",
+      "DynamicFlows.pathMinimum": "∃ (A : ℝ) (B : ℝ), True",
+      "DynamicFlows.pathStatic": "True",
+      "DynamicFlows.pathSurrounding": "True",
+      "DynamicFlows.planGroups": "∃ (A : ℝ) (B : ℝ) (r : ℝ), True",
+      "DynamicFlows.rateDifference": "∃ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N) (p : ℚ) (r : ℚ), True",
+      "DynamicFlows.riseSort": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (_ : 0 ≤ p) (X : DynamicFlows.Path N) (R : DynamicFlows.SourceSide N) (S : DynamicFlows.SourceSide N) (_ : DynamicFlows.goes X R S) (_ : ∀ (k : ℤ), R ⊆ X k) (_ : ∀ (k : ℤ), X k ⊆ S), True",
+      "DynamicFlows.sampleInterval": "∃ (a : ℝ) (b : ℝ) (_ : a < b) (P : ℝ → Prop) (_ : ∀ᵐ (r : ℝ), P r), True",
+      "DynamicFlows.scheduleDirection": "∃ (N : DynamicFlows.Net) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : L ⊆ H ∨ H ⊆ L), True",
+      "DynamicFlows.spliceCharge": "∃ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (Y : DynamicFlows.Cut N) (W : DynamicFlows.Cut N) (a : ℝ) (b : ℝ) (M : ℝ) (A : ℝ) (B : ℝ) (_ : ∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v) (_ : N.agree X W (a - M) (b + M)) (_ : A ≤ a - M) (_ : b + M ≤ B) (e : Fin N.m) (_ : ↑(N.delay e) ≤ M) (r : ℝ), True",
+      "DynamicFlows.spliceValid": "∃ (N : DynamicFlows.Net) (Y : DynamicFlows.Cut N) (W : DynamicFlows.Cut N) (a : ℝ) (b : ℝ) (_ : N.valid Y) (_ : N.valid W), True",
+      "DynamicFlows.staticExists": "∃ (N : DynamicFlows.Net) (after : Bool), True",
+      "DynamicFlows.staticGap": "∃ (N : DynamicFlows.Net) (_ : N.cap N.changed ≤ N.newCap) (l : ℚ) (h : ℚ) (_ : N.staticMin false l) (_ : N.staticMin true h), True",
+      "DynamicFlows.staticSubmodular": "∃ (N : DynamicFlows.Net) (p : ℚ) (_ : 0 ≤ p) (S : DynamicFlows.SourceSide N) (T : DynamicFlows.SourceSide N), True",
+      "DynamicFlows.staticTie": "∃ (N : DynamicFlows.Net) (_ : N.cap N.changed ≤ N.newCap) (l : ℚ) (h : ℚ) (_ : N.staticMin false l) (_ : N.staticMin true h), True",
+      "DynamicFlows.surrounding": "True",
+      "DynamicFlows.tieSides": "∃ (N : DynamicFlows.Net), True",
+      "DynamicFlows.transitionCosts": "∃ (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (q : ℚ) (m : ℚ) (lo : ℚ) (hi : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N) (_ : DynamicFlows.Balanced N q m lo hi L H) (M : ℕ) (_ : ∀ (e : Fin N.m), D e ≤ M), True",
+      "DynamicFlows.transitionSides": "∃ (N : DynamicFlows.Net) (_ : N.cap N.changed ≤ N.newCap), True",
+      "DynamicFlows.windowIntegrable": "∃ (N : DynamicFlows.Net) (A : ℝ) (B : ℝ) (X : DynamicFlows.Cut N) (_ : N.valid X) (e : Fin N.m), True",
+      "DynamicFlows.zeroDelaySolution": "∃ (N : DynamicFlows.Net) (_ : ∀ (e : Fin N.m), N.delay e = 0), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "DynamicFlows.admissibleJoin": "a5ce640b784939557ce760700d39ddca69215f0134e35fc75509b023cd0a6582",
+      "DynamicFlows.admissibleMeet": "7a1037d187005e81549c01db924586c06fcc9d518e70543482b8d2fac2b837d3",
+      "DynamicFlows.balance": "e8b4122dd3eb2b29ba042fa9f7b7a931174414814062b72a2eee88b03e3caf3a",
+      "DynamicFlows.balancedExists": "5d7224b03a2c8e3ad0dacd6506bc69db1ff90834f85f467297918e892e196c3e",
+      "DynamicFlows.bestBill": "3299ae3637892aa797a5817fec84167e757caa39e13f0a99b15a1ebd83a20e3a",
+      "DynamicFlows.billComparison": "4ab1d85542dce358ea3f84b978cb41b6aa6bb970df602953132997664e07e4fa",
+      "DynamicFlows.bitSort": "7586294947e5b8f57c7a9ba7aa76cb4b8a1939df07c7e4786f2296487878858e",
+      "DynamicFlows.chargeCongr": "507c65369ae7ebd9620a48e25134505989850c3b74f64a86bf9f1ed9ed513887",
+      "DynamicFlows.closedMinima": "567013e7b68a3be39cb7ee30120970fc8ac122cd5e5438189603202c4915d63b",
+      "DynamicFlows.completeBill": "a0eaa65d297daa8b1e1dd45a3ad1698abc32ae0e1b79de82e56e8caaaf30fcf7",
+      "DynamicFlows.completeGroups": "2fa9d1d5919d014218ae559e489f8fa084eb16ef89ab70e3d547c6a42243885e",
+      "DynamicFlows.excessFall": "db55c6f28e575d3069dc251fe736dca90d3ad05c8e26f9bab8f225eec80d6e99",
+      "DynamicFlows.excessRise": "a083a1c009150afec145cd6d182c5a8fb257dc6dbef70ce0be6b4c0012f8e92e",
+      "DynamicFlows.extensionPadded": "a60e77abade53185b18cf1360605e4270fbf94886da54eab24c1c2fd5af1959f",
+      "DynamicFlows.extensionStable": "3dc96013b0daa2b048978677c889d86a59c86c4137a2e0ae934954fc9c905ba3",
+      "DynamicFlows.extremeMinima": "25388cf0ecfcac646d375c15e49f5b46dcddfacaa224df5424bc593f50210498",
+      "DynamicFlows.fallSort": "722d2990efb32cd67b74ce80a1c14dc95af5397c014f2f9ded464ef6aa4cc91d",
+      "DynamicFlows.finalRate": "2192aa39091168f25887e3aaba51f3132f8fa8f4a071c1f48aa01a9048fa7234",
+      "DynamicFlows.formMinimum": "83587c16e0d5e7221af99e131dfe96ba697e1362b070ea2181a0b8748b86261e",
+      "DynamicFlows.freshImpossible": "88f2e70fbdf588bd3cf19423e82b674d78269679d706cf5de60248586c495871",
+      "DynamicFlows.generalOptimum": "296b47104a5ec82333c8f1c50ce3e41b798d64f5107ed1e9098e63e1c709e0d1",
+      "DynamicFlows.generalSchedule": "bd4ec71bd48980b5d98e535dddd450b570be3b4e2d735d64455e3b9c17c9f3db",
+      "DynamicFlows.groupCost": "8dee60ec8cab76d1fd5c64d96a5387a9a44f535665fb2d7a63f4cc7b0bafc616",
+      "DynamicFlows.groupsValid": "9457d3199e2e746490c82dffa0b544cfb1e779e9a4689ec447ec1d86e244e346",
+      "DynamicFlows.incomparableEnds": "dc0506301506f1d37c92bb96dbbb4ab9832632667d016a72f6cce8a9df5521f5",
+      "DynamicFlows.instantCost": "99de5278aad4dbbd2b9c41c3dc755f438cd01ac191b5f32093a73bc4c603922b",
+      "DynamicFlows.instantDensity": "49e2de76cfc139f6b5938d3e4df2bc26f66eec49b18b7bae931ac521afb9cb7f",
+      "DynamicFlows.instantExtension": "b1e77f1e44d75d775103f5d4ea74e11eff2020dcfa7a4246f5413249f26cd35d",
+      "DynamicFlows.instantMem": "38b22fb97d397fe83c6e1e2e0c0771a7801ab14e2cb2d390737232219040078b",
+      "DynamicFlows.instantMinimum": "faed791cdd4827652ad8e94a291175bc330ff9ccc91bffb13ecdc53688436f48",
+      "DynamicFlows.instantValid": "52d5d6fbe69d61ec84bf49a626f01a93de30dc2cead79c7761935733f97ed92a",
+      "DynamicFlows.lastGroups": "9ac08e897d05483a1246b0de743b75f748e60ba46f2d16bbdf51da828c750226",
+      "DynamicFlows.middleBound": "8b8165c1adab947b29fb63c1488002a45ebd0d74ff8972d169d5e241385a8c29",
+      "DynamicFlows.middleOptimum": "765240de0ab8d10420e920e55fd2ed9a947cb803b7f962473f06e2f5d792ef78",
+      "DynamicFlows.nestedIncrease": "bf23df4c0389e2220183be4af79fed5681f219cd29353519c50adbebb78db576",
+      "DynamicFlows.nestedSides": "1f18ed2b797d3bc3cd9441276cfee92bdeff2aab4791d468bae1dea9c2a01ef5",
+      "DynamicFlows.noFreshWindow": "f9b68c46554b11575cdff791e1c52a0408b496e01fe7a8a907caa8d0c649d7d6",
+      "DynamicFlows.oneChange": "29455f0f42aa929131bb0ed459dabed03d1673827b38970f918ce53775d95e28",
+      "DynamicFlows.optimalGroups": "415039a83d709c43262918c4df32218751f7107bdba355626c3c45fb9223c705",
+      "DynamicFlows.originalRate": "4fd2841e3722828f4a55c014a3c145003fdd5bf12357a745c77138781e1fdc16",
+      "DynamicFlows.paddedStable": "3b2006aa8c12097a7039eb9fe0dc5a653a813c4f6a625b90917f5e14c751750c",
+      "DynamicFlows.pathAffine": "7bf34d6e897b67d84e9a40c8da8b9247d262c6d1a0b3b688cb57bb090562f164",
+      "DynamicFlows.pathAgreement": "baacc0a8e6c0d0bf95a786339ba276ea330d7cd8027e78019853919ac2217b1d",
+      "DynamicFlows.pathBill": "8ae1344854eece092f4ddedf309d2010df371d84232a820a47db57629a4faa23",
+      "DynamicFlows.pathExtension": "9ecf42d1738997b7fad0e1e6a35a3b24b7726b7e7a39a2f6afbebbf27de6b391",
+      "DynamicFlows.pathMinimum": "22dcbb1aaa90ad6de23e4a2efdea6f86d8b7c8786f555e5b316b13c2e8f9671d",
+      "DynamicFlows.pathStatic": "beaf74c9837a0f7666a0eff1c59e7ffa97d64a04ed09438cbafc83f5e5862376",
+      "DynamicFlows.pathSurrounding": "bdfd9431f86c07369ca237268c59c6647bbf8179736c49a058f2e93c59bcdea1",
+      "DynamicFlows.planGroups": "d82c9deb5d45b8d5d3d32f3eb49a08b6afe8f72b74eb17a4617215bd42ad050c",
+      "DynamicFlows.rateDifference": "2bb95848b5ac8704797cf30784381aab00865946e08bf3552bf533ab84828c77",
+      "DynamicFlows.riseSort": "03a12b8325d10e011cda2a505c10081d40a9dbf2871258fc5004929df02c053d",
+      "DynamicFlows.sampleInterval": "5da8eedcfccb71f163a5a19d1713960ef16e650e1cec6844980c11f581d890ea",
+      "DynamicFlows.scheduleDirection": "103484feb30ece639722810e36e97ba5ab4ec76b9d8cfa6035d5a864bb5cef9c",
+      "DynamicFlows.spliceCharge": "2bb34c7a678f820ba29779f5050e7eab648b2ee31c45a08ba648aca1b883ea3a",
+      "DynamicFlows.spliceValid": "a6f492e24835e4150697cf5d551fc8b6fb2fd78fa5cb5af224b730ac978ed68c",
+      "DynamicFlows.staticExists": "95614bb40219c56be9056b1ed6bcbe39ed7993f8d7b1632d2acab7032452eed1",
+      "DynamicFlows.staticGap": "923b7e35e3a0cc2a794b1e8c3e663ec1d5e97a959017ad7e36694dee4435b9d4",
+      "DynamicFlows.staticSubmodular": "9431b99f0e028ea67b12e5cdd4f28090fa3206db592486f68dcbe8eb9c40032f",
+      "DynamicFlows.staticTie": "29d1823a61b6a01c7da1b41f0d314ab7d6561be103d497a1847bcefaa296d633",
+      "DynamicFlows.surrounding": "da66c932378cc9a357da669becddcb0eb21f00a35411c7ddda8b1ed793cdb777",
+      "DynamicFlows.tieSides": "0d228ce848e13a7e3753443d443ed21d01fe165fff0c6ba477cd46dab5454d8a",
+      "DynamicFlows.transitionCosts": "5d5366178166589e9bdf3b9f9105045febf2bbb6be5aeb396a1eea776a806900",
+      "DynamicFlows.transitionSides": "ba32aea39dedb6c4135af77d5ad1f90e081decfcc790816a2ead52f9f446b3c3",
+      "DynamicFlows.windowIntegrable": "637591f8380107a6e9e3ab917a2c5c301937b863262a80431d1159e2f7017a70",
+      "DynamicFlows.zeroDelaySolution": "e50dee3075f71fd83aed1895719ab7eed9635b9a5e6813ef28f69f080e64eae6"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "DynamicFlows"
+}

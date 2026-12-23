@@ -1,0 +1,1413 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "0 ≤ q"
+            },
+            {
+              "binder": "explicit",
+              "name": "below",
+              "type": "min (N.cap N.changed) N.newCap ≤ q"
+            },
+            {
+              "binder": "explicit",
+              "name": "above",
+              "type": "q ≤ max (N.cap N.changed) N.newCap"
+            },
+            {
+              "binder": "explicit",
+              "name": "bound",
+              "type": "∀ (S : DynamicFlows.SourceSide N), N.admissible S → m ≤ N.atRate q S"
+            },
+            {
+              "binder": "explicit",
+              "name": "loEq",
+              "type": "lo = m + min 0 (N.cap N.changed - q)"
+            },
+            {
+              "binder": "explicit",
+              "name": "hiEq",
+              "type": "hi = m + min 0 (N.newCap - q)"
+            },
+            {
+              "binder": "explicit",
+              "name": "optL",
+              "type": "N.opt (N.cap N.changed) L"
+            },
+            {
+              "binder": "explicit",
+              "name": "optH",
+              "type": "N.opt N.newCap H"
+            },
+            {
+              "binder": "explicit",
+              "name": "valL",
+              "type": "N.atRate (N.cap N.changed) L = lo"
+            },
+            {
+              "binder": "explicit",
+              "name": "valH",
+              "type": "N.atRate N.newCap H = hi"
+            },
+            {
+              "binder": "explicit",
+              "name": "least",
+              "type": "∀ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S → L ⊆ S"
+            },
+            {
+              "binder": "explicit",
+              "name": "greatest",
+              "type": "∀ (S : DynamicFlows.SourceSide N), N.opt N.newCap S → S ⊆ H"
+            }
+          ],
+          "name": "DynamicFlows.Balanced.mk",
+          "type": "∀ {N : DynamicFlows.Net} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N},\n  0 ≤ q →\n    min (N.cap N.changed) N.newCap ≤ q →\n      q ≤ max (N.cap N.changed) N.newCap →\n        (∀ (S : DynamicFlows.SourceSide N), N.admissible S → m ≤ N.atRate q S) →\n          lo = m + min 0 (N.cap N.changed - q) →\n            hi = m + min 0 (N.newCap - q) →\n              N.opt (N.cap N.changed) L →\n                N.opt N.newCap H →\n                  N.atRate (N.cap N.changed) L = lo →\n                    N.atRate N.newCap H = hi →\n                      (∀ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S → L ⊆ S) →\n                        (∀ (S : DynamicFlows.SourceSide N), N.opt N.newCap S → S ⊆ H) →\n                          DynamicFlows.Balanced N q m lo hi L H"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "DynamicFlows.Balanced.nonneg",
+          "type": "0 ≤ q"
+        },
+        {
+          "binder": "explicit",
+          "name": "below",
+          "projection": "DynamicFlows.Balanced.below",
+          "type": "min (N.cap N.changed) N.newCap ≤ q"
+        },
+        {
+          "binder": "explicit",
+          "name": "above",
+          "projection": "DynamicFlows.Balanced.above",
+          "type": "q ≤ max (N.cap N.changed) N.newCap"
+        },
+        {
+          "binder": "explicit",
+          "name": "bound",
+          "projection": "DynamicFlows.Balanced.bound",
+          "type": "∀ (S : DynamicFlows.SourceSide N), N.admissible S → m ≤ N.atRate q S"
+        },
+        {
+          "binder": "explicit",
+          "name": "loEq",
+          "projection": "DynamicFlows.Balanced.loEq",
+          "type": "lo = m + min 0 (N.cap N.changed - q)"
+        },
+        {
+          "binder": "explicit",
+          "name": "hiEq",
+          "projection": "DynamicFlows.Balanced.hiEq",
+          "type": "hi = m + min 0 (N.newCap - q)"
+        },
+        {
+          "binder": "explicit",
+          "name": "optL",
+          "projection": "DynamicFlows.Balanced.optL",
+          "type": "N.opt (N.cap N.changed) L"
+        },
+        {
+          "binder": "explicit",
+          "name": "optH",
+          "projection": "DynamicFlows.Balanced.optH",
+          "type": "N.opt N.newCap H"
+        },
+        {
+          "binder": "explicit",
+          "name": "valL",
+          "projection": "DynamicFlows.Balanced.valL",
+          "type": "N.atRate (N.cap N.changed) L = lo"
+        },
+        {
+          "binder": "explicit",
+          "name": "valH",
+          "projection": "DynamicFlows.Balanced.valH",
+          "type": "N.atRate N.newCap H = hi"
+        },
+        {
+          "binder": "explicit",
+          "name": "least",
+          "projection": "DynamicFlows.Balanced.least",
+          "type": "∀ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S → L ⊆ S"
+        },
+        {
+          "binder": "explicit",
+          "name": "greatest",
+          "projection": "DynamicFlows.Balanced.greatest",
+          "type": "∀ (S : DynamicFlows.SourceSide N), N.opt N.newCap S → S ⊆ H"
+        }
+      ],
+      "kind": "structure",
+      "name": "DynamicFlows.Balanced",
+      "type": "(N : DynamicFlows.Net) → ℚ → ℚ → ℚ → ℚ → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Cut",
+      "type": "DynamicFlows.Net → Type",
+      "value": "fun (N : DynamicFlows.Net) => Fin N.n → Set ℝ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "starts",
+              "type": "N.starts L first"
+            },
+            {
+              "binder": "explicit",
+              "name": "stops",
+              "type": "N.stops H last"
+            },
+            {
+              "binder": "explicit",
+              "name": "firstMin",
+              "type": "∀ (t : Fin N.n → ℤ), N.starts L t → N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L first) ≤ N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "downMin",
+              "type": "∀ (t : Fin N.n → ℤ), N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) down) ≤ N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "upMin",
+              "type": "∀ (t : Fin N.n → ℤ), N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H up) ≤ N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "lastMin",
+              "type": "∀ (t : Fin N.n → ℤ), N.stops H t → N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ last) ≤ N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ t)"
+            }
+          ],
+          "name": "DynamicFlows.Layers.mk",
+          "type": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q : ℚ} {L H : DynamicFlows.SourceSide N} {first down up last : Fin N.n → ℤ},\n  N.starts L first →\n    N.stops H last →\n      (∀ (t : Fin N.n → ℤ),\n          N.starts L t →\n            N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L first) ≤\n              N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L t)) →\n        (∀ (t : Fin N.n → ℤ),\n            N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) down) ≤\n              N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) t)) →\n          (∀ (t : Fin N.n → ℤ),\n              N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H up) ≤\n                N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H t)) →\n            (∀ (t : Fin N.n → ℤ),\n                N.stops H t →\n                  N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ last) ≤\n                    N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ t)) →\n              DynamicFlows.Layers N D q L H first down up last"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "starts",
+          "projection": "DynamicFlows.Layers.starts",
+          "type": "N.starts L first"
+        },
+        {
+          "binder": "explicit",
+          "name": "stops",
+          "projection": "DynamicFlows.Layers.stops",
+          "type": "N.stops H last"
+        },
+        {
+          "binder": "explicit",
+          "name": "firstMin",
+          "projection": "DynamicFlows.Layers.firstMin",
+          "type": "∀ (t : Fin N.n → ℤ), N.starts L t → N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L first) ≤ N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "downMin",
+          "projection": "DynamicFlows.Layers.downMin",
+          "type": "∀ (t : Fin N.n → ℤ), N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) down) ≤ N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "upMin",
+          "projection": "DynamicFlows.Layers.upMin",
+          "type": "∀ (t : Fin N.n → ℤ), N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H up) ≤ N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "lastMin",
+          "projection": "DynamicFlows.Layers.lastMin",
+          "type": "∀ (t : Fin N.n → ℤ), N.stops H t → N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ last) ≤ N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ t)"
+        }
+      ],
+      "kind": "structure",
+      "name": "DynamicFlows.Layers",
+      "type": "(N : DynamicFlows.Net) →\n  (Fin N.m → ℕ) →\n    ℚ →\n      DynamicFlows.SourceSide N →\n        DynamicFlows.SourceSide N → (Fin N.n → ℤ) → (Fin N.n → ℤ) → (Fin N.n → ℤ) → (Fin N.n → ℤ) → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "m",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "s",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "t",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "distinct",
+              "type": "s ≠ t"
+            },
+            {
+              "binder": "explicit",
+              "name": "src",
+              "type": "Fin m → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "dst",
+              "type": "Fin m → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "delay",
+              "type": "Fin m → ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "delayNonneg",
+              "type": "∀ (e : Fin m), 0 ≤ delay e"
+            },
+            {
+              "binder": "explicit",
+              "name": "cap",
+              "type": "Fin m → ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "capNonneg",
+              "type": "∀ (e : Fin m), 0 ≤ cap e"
+            },
+            {
+              "binder": "explicit",
+              "name": "changed",
+              "type": "Fin m"
+            },
+            {
+              "binder": "explicit",
+              "name": "newCap",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "newNonneg",
+              "type": "0 ≤ newCap"
+            },
+            {
+              "binder": "explicit",
+              "name": "changes",
+              "type": "newCap ≠ cap changed"
+            },
+            {
+              "binder": "explicit",
+              "name": "z",
+              "type": "ℚ"
+            }
+          ],
+          "name": "DynamicFlows.Net.mk",
+          "type": "(n m : ℕ) →\n  (s t : Fin n) →\n    s ≠ t →\n      (Fin m → Fin n) →\n        (Fin m → Fin n) →\n          (delay : Fin m → ℚ) →\n            (∀ (e : Fin m), 0 ≤ delay e) →\n              (cap : Fin m → ℚ) →\n                (∀ (e : Fin m), 0 ≤ cap e) →\n                  (changed : Fin m) → (newCap : ℚ) → 0 ≤ newCap → newCap ≠ cap changed → ℚ → DynamicFlows.Net"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "DynamicFlows.Net.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "m",
+          "projection": "DynamicFlows.Net.m",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "s",
+          "projection": "DynamicFlows.Net.s",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "t",
+          "projection": "DynamicFlows.Net.t",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "distinct",
+          "projection": "DynamicFlows.Net.distinct",
+          "type": "s ≠ t"
+        },
+        {
+          "binder": "explicit",
+          "name": "src",
+          "projection": "DynamicFlows.Net.src",
+          "type": "Fin m → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "dst",
+          "projection": "DynamicFlows.Net.dst",
+          "type": "Fin m → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "delay",
+          "projection": "DynamicFlows.Net.delay",
+          "type": "Fin m → ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "delayNonneg",
+          "projection": "DynamicFlows.Net.delayNonneg",
+          "type": "∀ (e : Fin m), 0 ≤ delay e"
+        },
+        {
+          "binder": "explicit",
+          "name": "cap",
+          "projection": "DynamicFlows.Net.cap",
+          "type": "Fin m → ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "capNonneg",
+          "projection": "DynamicFlows.Net.capNonneg",
+          "type": "∀ (e : Fin m), 0 ≤ cap e"
+        },
+        {
+          "binder": "explicit",
+          "name": "changed",
+          "projection": "DynamicFlows.Net.changed",
+          "type": "Fin m"
+        },
+        {
+          "binder": "explicit",
+          "name": "newCap",
+          "projection": "DynamicFlows.Net.newCap",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "newNonneg",
+          "projection": "DynamicFlows.Net.newNonneg",
+          "type": "0 ≤ newCap"
+        },
+        {
+          "binder": "explicit",
+          "name": "changes",
+          "projection": "DynamicFlows.Net.changes",
+          "type": "newCap ≠ cap changed"
+        },
+        {
+          "binder": "explicit",
+          "name": "z",
+          "projection": "DynamicFlows.Net.z",
+          "type": "ℚ"
+        }
+      ],
+      "kind": "structure",
+      "name": "DynamicFlows.Net",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.actual",
+      "type": "(N : DynamicFlows.Net) → (Fin N.m → ℕ) → DynamicFlows.Path N → ℤ → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (X : DynamicFlows.Path N) (k : ℤ) => N.flux D (N.epoch k) X k"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.admissible",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N) => N.s ∈ S ∧ N.t ∉ S"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.agree",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → DynamicFlows.Cut N → ℝ → ℝ → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X Y : DynamicFlows.Cut N) (a b : ℝ) => ∀ (v : Fin N.n), ∀ r ∈ Set.Ico a b, r ∈ X v ↔ r ∈ Y v"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.atRate",
+      "type": "(N : DynamicFlows.Net) → ℚ → DynamicFlows.SourceSide N → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (p : ℚ) (S : DynamicFlows.SourceSide N) =>\n  ∑ e : Fin N.m, if N.src e ∈ S ∧ N.dst e ∉ S then if e = N.changed then p else N.cap e else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.base",
+      "type": "(N : DynamicFlows.Net) → ℚ → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → ℤ → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (p : ℚ) (R S : DynamicFlows.SourceSide N) (k : ℤ) =>\n  if k < 0 then N.atRate p R else N.atRate p S"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.charge",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → Fin N.m → ℝ → ℝ",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (e : Fin N.m) (r : ℝ) =>\n  (X (N.src e) ∩ {u : ℝ | u + ↑(N.delay e) ∉ X (N.dst e)}).indicator (N.rate e) r",
+      "value_typed": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (e : Fin N.m) (r : ℝ) =>\n  (X (N.src e) ∩ {u : ℝ | u + (↑(N.delay e) : ℝ) ∉ X (N.dst e)}).indicator (N.rate e) r"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.charges",
+      "type": "(N : DynamicFlows.Net) →\n  (Fin N.m → ℕ) →\n    ℚ →\n      DynamicFlows.SourceSide N →\n        DynamicFlows.SourceSide N → (Fin N.n → ℤ) → (Fin N.n → ℤ) → (Fin N.n → ℤ) → (Fin N.n → ℤ) → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (q : ℚ) (L H : DynamicFlows.SourceSide N)\n    (first down up last : Fin N.n → ℤ) =>\n  N.excess D (N.cap N.changed) ∅ L (DynamicFlows.rise ∅ L first) +\n      (N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) down) +\n        N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H up)) +\n    N.excess D N.newCap H Finset.univ (DynamicFlows.rise H Finset.univ last)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.closing",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → DynamicFlows.Path N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (H : DynamicFlows.SourceSide N) (Z : DynamicFlows.Path N) =>\n  DynamicFlows.goes Z H Finset.univ ∧ (∀ k < 0, H ⊆ Z k ∧ N.t ∉ Z k) ∧ ∀ k ≥ 0, Z k = Finset.univ"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.cost",
+      "type": "(N : DynamicFlows.Net) → ℝ → ℝ → DynamicFlows.Cut N → ℝ",
+      "value": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) =>\n  ∑ e : Fin N.m, ∫ (r : ℝ) in Set.Ico A (B - ↑(N.delay e)), N.charge X e r",
+      "value_typed": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) =>\n  ∑ e : Fin N.m, ∫ (r : ℝ) in Set.Ico A (B - (↑(N.delay e) : ℝ)), N.charge X e r"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.crosses",
+      "type": "(N : DynamicFlows.Net) → (Fin N.m → ℕ) → DynamicFlows.Path N → ℤ → Prop",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (X : DynamicFlows.Path N) (k : ℤ) =>\n  N.src N.changed ∈ X k ∧ N.dst N.changed ∉ X (k + ↑(D N.changed))",
+      "value_typed": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (X : DynamicFlows.Path N) (k : ℤ) =>\n  N.src N.changed ∈ X k ∧ N.dst N.changed ∉ X (k + (↑(D N.changed) : ℤ))"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.epoch",
+      "type": "DynamicFlows.Net → ℤ → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (k : ℤ) => if k < 0 then N.cap N.changed else N.newCap"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.excess",
+      "type": "(N : DynamicFlows.Net) →\n  (Fin N.m → ℕ) → ℚ → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → DynamicFlows.Path N → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (R S : DynamicFlows.SourceSide N) (X : DynamicFlows.Path N) =>\n  ∑' (k : ℤ), (N.flux D p X k - N.base p R S k)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.extension",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → ℚ → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ) =>\n  ∃ (lo : ℚ) (hi : ℚ),\n    N.staticMin false lo ∧\n      N.staticMin true hi ∧\n        ∀ (a b : ℝ),\n          a < b →\n            ∃ (R : ℝ),\n              0 < R ∧\n                -R < a ∧\n                  b < R ∧\n                    ∀ (A B : ℝ),\n                      A ≤ -R →\n                        R ≤ B →\n                          ∃ (Y : DynamicFlows.Cut N),\n                            N.minimum A B Y ∧ N.agree X Y a b ∧ N.cost A B Y = (↑N.z - A) * ↑lo + (B - ↑N.z) * ↑hi + ↑c",
+      "value_typed": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ) =>\n  ∃ (lo : ℚ) (hi : ℚ),\n    N.staticMin false lo ∧\n      N.staticMin true hi ∧\n        ∀ (a b : ℝ),\n          a < b →\n            ∃ (R : ℝ),\n              0 < R ∧\n                -R < a ∧\n                  b < R ∧\n                    ∀ (A B : ℝ),\n                      A ≤ -R →\n                        R ≤ B →\n                          ∃ (Y : DynamicFlows.Cut N),\n                            N.minimum A B Y ∧\n                              N.agree X Y a b ∧\n                                N.cost A B Y = ((↑N.z : ℝ) - A) * (↑lo : ℝ) + (B - (↑N.z : ℝ)) * (↑hi : ℝ) + (↑c : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.flux",
+      "type": "(N : DynamicFlows.Net) → (Fin N.m → ℕ) → ℚ → DynamicFlows.Path N → ℤ → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (X : DynamicFlows.Path N) (k : ℤ) =>\n  ∑ e : Fin N.m, if N.src e ∈ X k ∧ N.dst e ∉ X (k + ↑(D e)) then N.weight p e else 0",
+      "value_typed": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (p : ℚ) (X : DynamicFlows.Path N) (k : ℤ) =>\n  ∑ e : Fin N.m, if N.src e ∈ X k ∧ N.dst e ∉ X (k + (↑(D e) : ℤ)) then N.weight p e else 0"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.form",
+      "type": "(N : DynamicFlows.Net) → ℚ → (Fin N.m → ℤ) → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (p : ℚ) (d : Fin N.m → ℤ) (A B : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) =>\n  ∑ e : Fin N.m, N.weight p e * ↑(DynamicFlows.arcForm A B (N.src e) (N.dst e) (d e) t)",
+      "value_typed": "fun (N : DynamicFlows.Net) (p : ℚ) (d : Fin N.m → ℤ) (A B : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) =>\n  ∑ e : Fin N.m, N.weight p e * (↑(DynamicFlows.arcForm A B (N.src e) (N.dst e) (d e) t) : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.fresh",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) =>\n  ∃ (a : ℝ) (b : ℝ),\n    a ≤ b ∧\n      N.tails X a b ∧\n        N.minimum a b X ∧\n          ∀ (l r : ℝ),\n            l ≤ a →\n              b ≤ r →\n                ∃ (A : ℝ) (B : ℝ),\n                  A ≤ l ∧ r ≤ B ∧ (A < l ∨ r < B) ∧ ∃ (Y : DynamicFlows.Cut N), N.minimum A B Y ∧ N.agree X Y l r"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.grouped",
+      "type": "(N : DynamicFlows.Net) → ℝ → ℝ → DynamicFlows.Cut N → (Fin N.m → ℝ) → ℝ → ℝ",
+      "value": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) (shift : Fin N.m → ℝ) (r : ℝ) =>\n  ∑ e : Fin N.m, N.window A B X e (r + shift e)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.middle",
+      "type": "(N : DynamicFlows.Net) → (Fin N.m → ℕ) → ℚ → ℚ → DynamicFlows.Path N → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (lo hi : ℚ) (X : DynamicFlows.Path N) =>\n  ∑' (k : ℤ), (N.actual D X k - DynamicFlows.step lo hi k)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.minimum",
+      "type": "(N : DynamicFlows.Net) → ℝ → ℝ → DynamicFlows.Cut N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) =>\n  N.valid X ∧ ∀ (Y : DynamicFlows.Cut N), N.valid Y → N.cost A B X ≤ N.cost A B Y"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.opening",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → DynamicFlows.Path N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (L : DynamicFlows.SourceSide N) (Y : DynamicFlows.Path N) =>\n  DynamicFlows.goes Y ∅ L ∧ (∀ k < 0, Y k = ∅) ∧ ∀ k ≥ 0, N.s ∈ Y k ∧ Y k ⊆ L"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.opt",
+      "type": "(N : DynamicFlows.Net) → ℚ → DynamicFlows.SourceSide N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (p : ℚ) (S : DynamicFlows.SourceSide N) =>\n  N.admissible S ∧ ∀ (T : DynamicFlows.SourceSide N), N.admissible T → N.atRate p S ≤ N.atRate p T"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.padded",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) =>\n  ∀ (a b : ℝ), ∃ (R : ℝ), ∀ (A B : ℝ), A ≤ -R → R ≤ B → ∃ (Y : DynamicFlows.Cut N), N.minimum A B Y ∧ N.agree X Y a b"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.rate",
+      "type": "(N : DynamicFlows.Net) → Fin N.m → ℝ → ℝ",
+      "value": "fun (N : DynamicFlows.Net) (e : Fin N.m) (r : ℝ) => if e = N.changed ∧ ↑N.z ≤ r then ↑N.newCap else ↑(N.cap e)",
+      "value_typed": "fun (N : DynamicFlows.Net) (e : Fin N.m) (r : ℝ) =>\n  if e = N.changed ∧ (↑N.z : ℝ) ≤ r then (↑N.newCap : ℝ) else (↑(N.cap e) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.stable",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) =>\n  ∀ (Y : DynamicFlows.Cut N),\n    N.valid Y →\n      (∃ (a : ℝ) (b : ℝ), a < b ∧ ∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v) →\n        have diff := fun (r : ℝ) => ∑ e : Fin N.m, (N.charge Y e r - N.charge X e r);\n        MeasureTheory.Integrable diff MeasureTheory.volume ∧ 0 ≤ ∫ (r : ℝ), diff r"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.starts",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → Prop",
+      "value": "fun (N : DynamicFlows.Net) (L : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) => t N.s = 0 ∧ ∀ v ∈ L, 0 ≤ t v"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.staticCost",
+      "type": "(N : DynamicFlows.Net) → Bool → Finset (Fin N.n) → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (after : Bool) (S : Finset (Fin N.n)) =>\n  ∑ e : Fin N.m, if N.src e ∈ S ∧ N.dst e ∉ S then if after = true ∧ e = N.changed then N.newCap else N.cap e else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.staticMin",
+      "type": "DynamicFlows.Net → Bool → ℚ → Prop",
+      "value": "fun (N : DynamicFlows.Net) (after : Bool) (m : ℚ) =>\n  (∃ (S : Finset (Fin N.n)), N.s ∈ S ∧ N.t ∉ S ∧ N.staticCost after S = m) ∧\n    ∀ (S : Finset (Fin N.n)), N.s ∈ S → N.t ∉ S → m ≤ N.staticCost after S"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.stops",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → Prop",
+      "value": "fun (N : DynamicFlows.Net) (H : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) => t N.t = 0 ∧ ∀ v ∉ H, t v ≤ 0"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.tails",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → ℝ → ℝ → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (a b : ℝ) =>\n  ∀ (v : Fin N.n), (∀ r < a, ∀ u < a, r ∈ X v ↔ u ∈ X v) ∧ ∀ r ≥ b, ∀ u ≥ b, r ∈ X v ↔ u ∈ X v"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.valid",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → Prop",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) =>\n  (∀ (v : Fin N.n), MeasurableSet (X v)) ∧ X N.s = Set.univ ∧ X N.t = ∅"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Net.weight",
+      "type": "(N : DynamicFlows.Net) → ℚ → Fin N.m → ℚ",
+      "value": "fun (N : DynamicFlows.Net) (p : ℚ) (e : Fin N.m) => if e = N.changed then p else N.cap e"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Net.window",
+      "type": "(N : DynamicFlows.Net) → ℝ → ℝ → DynamicFlows.Cut N → Fin N.m → ℝ → ℝ",
+      "value": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) (e : Fin N.m) =>\n  (Set.Ico A (B - ↑(N.delay e))).indicator (N.charge X e)",
+      "value_typed": "fun (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N) (e : Fin N.m) =>\n  (Set.Ico A (B - (↑(N.delay e) : ℝ))).indicator (N.charge X e)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.Path",
+      "type": "DynamicFlows.Net → Type",
+      "value": "fun (N : DynamicFlows.Net) => ℤ → DynamicFlows.SourceSide N"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "DynamicFlows.Side.always",
+          "type": "DynamicFlows.Side"
+        },
+        {
+          "arguments": [],
+          "name": "DynamicFlows.Side.never",
+          "type": "DynamicFlows.Side"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "time",
+              "type": "ℚ"
+            }
+          ],
+          "name": "DynamicFlows.Side.joins",
+          "type": "ℚ → DynamicFlows.Side"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "time",
+              "type": "ℚ"
+            }
+          ],
+          "name": "DynamicFlows.Side.leaves",
+          "type": "ℚ → DynamicFlows.Side"
+        }
+      ],
+      "kind": "inductive",
+      "name": "DynamicFlows.Side",
+      "type": "Type"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.Side.times",
+      "type": "DynamicFlows.Side → Set ℝ",
+      "value": "fun (x : DynamicFlows.Side) =>\n  match x with\n  | DynamicFlows.Side.always => Set.univ\n  | DynamicFlows.Side.never => ∅\n  | DynamicFlows.Side.joins r => Set.Ici ↑r\n  | DynamicFlows.Side.leaves r => Set.Iio ↑r",
+      "value_typed": "fun (x : DynamicFlows.Side) =>\n  match x with\n  | DynamicFlows.Side.always => Set.univ\n  | DynamicFlows.Side.never => ∅\n  | DynamicFlows.Side.joins r => Set.Ici (↑r : ℝ)\n  | DynamicFlows.Side.leaves r => Set.Iio (↑r : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.SourceSide",
+      "type": "DynamicFlows.Net → Type",
+      "value": "fun (N : DynamicFlows.Net) => Finset (Fin N.n)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "sub",
+              "type": "A ⊆ B"
+            },
+            {
+              "binder": "explicit",
+              "name": "upper",
+              "type": "∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p B ≤ N.atRate p (B \\ U)"
+            },
+            {
+              "binder": "explicit",
+              "name": "lower",
+              "type": "∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p A ≤ N.atRate p (A ∪ U)"
+            }
+          ],
+          "name": "DynamicFlows.Tight.mk",
+          "type": "∀ {N : DynamicFlows.Net} {p : ℚ} {A B : DynamicFlows.SourceSide N} {a : Fin N.n},\n  A ⊆ B →\n    (∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p B ≤ N.atRate p (B \\ U)) →\n      (∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p A ≤ N.atRate p (A ∪ U)) → DynamicFlows.Tight N p A B a"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "sub",
+          "projection": "DynamicFlows.Tight.sub",
+          "type": "A ⊆ B"
+        },
+        {
+          "binder": "explicit",
+          "name": "upper",
+          "projection": "DynamicFlows.Tight.upper",
+          "type": "∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p B ≤ N.atRate p (B \\ U)"
+        },
+        {
+          "binder": "explicit",
+          "name": "lower",
+          "projection": "DynamicFlows.Tight.lower",
+          "type": "∀ U ⊆ B, Disjoint U A → a ∉ U → N.atRate p A ≤ N.atRate p (A ∪ U)"
+        }
+      ],
+      "kind": "structure",
+      "name": "DynamicFlows.Tight",
+      "type": "(N : DynamicFlows.Net) → ℚ → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → Fin N.n → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.arcForm",
+      "type": "{n : ℕ} → Finset (Fin n) → Finset (Fin n) → Fin n → Fin n → ℤ → (Fin n → ℤ) → ℤ",
+      "value": "fun {n : ℕ} (A B : Finset (Fin n)) (i j : Fin n) (d : ℤ) (t : Fin n → ℤ) =>\n  if i ∈ A then if j ∈ B ∧ j ∉ A then t j - d else 0\n  else if i ∈ B then if j ∈ A then 0 else if j ∈ B then max 0 (t j - t i - d) else -t i else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "DynamicFlows.bill.eq_1",
+          "statement": "∀ (A B r : ℝ) (i j k : Prop), DynamicFlows.bill A B r i j k = ((((if A ≤ r ∧ r < B - 1 ∧ ¬i then if 0 ≤ r then 3 else 1 else 0) + if A ≤ r + 1 ∧ r + 1 < B - 4 ∧ i ∧ ¬j then 4 else 0) + if A ≤ r + 5 ∧ r + 5 < B - 1 ∧ j then 2 else 0) + if A ≤ r ∧ r < B - 1 ∧ ¬k then 1 else 0) + if A ≤ r + 1 ∧ r + 1 < B - 1 ∧ k then 2 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.bill",
+      "type": "ℝ → ℝ → ℝ → Prop → Prop → Prop → ℝ",
+      "value": "fun (A B r : ℝ) (i j k : Prop) =>\n  ((((if A ≤ r ∧ r < B - 1 ∧ ¬i then if 0 ≤ r then 3 else 1 else 0) +\n          if A ≤ r + 1 ∧ r + 1 < B - 4 ∧ i ∧ ¬j then 4 else 0) +\n        if A ≤ r + 5 ∧ r + 5 < B - 1 ∧ j then 2 else 0) +\n      if A ≤ r ∧ r < B - 1 ∧ ¬k then 1 else 0) +\n    if A ≤ r + 1 ∧ r + 1 < B - 1 ∧ k then 2 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.core",
+      "type": "(N : DynamicFlows.Net) →\n  (Fin N.m → ℕ) →\n    DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → (Fin N.n → ℤ) → DynamicFlows.Path N",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (L H : DynamicFlows.SourceSide N) (t u : Fin N.n → ℤ) =>\n  if L ⊆ H then DynamicFlows.rise L H (DynamicFlows.pin N D (N.newCap < N.cap N.changed) u)\n  else DynamicFlows.fall L (L ∩ H) (DynamicFlows.pin N D (N.cap N.changed < N.newCap) t)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.encNet",
+      "type": "DynamicFlows.Net → List Bool",
+      "value": "fun (N : DynamicFlows.Net) =>\n  DynamicFlows.natCode N.n ++ List.replicate N.n false ++ DynamicFlows.natCode N.m ++ DynamicFlows.natCode ↑N.s ++\n            DynamicFlows.natCode ↑N.t ++\n          DynamicFlows.natCode ↑N.changed ++\n        DynamicFlows.ratCode N.newCap ++\n      DynamicFlows.ratCode N.z ++\n    (List.ofFn fun (e : Fin N.m) =>\n        DynamicFlows.natCode ↑(N.src e) ++ DynamicFlows.natCode ↑(N.dst e) ++ DynamicFlows.ratCode (N.delay e) ++\n          DynamicFlows.ratCode (N.cap e)).flatten",
+      "value_typed": "fun (N : DynamicFlows.Net) =>\n  DynamicFlows.natCode N.n ++ List.replicate N.n false ++ DynamicFlows.natCode N.m ++ DynamicFlows.natCode (↑N.s : ℕ) ++\n            DynamicFlows.natCode (↑N.t : ℕ) ++\n          DynamicFlows.natCode (↑N.changed : ℕ) ++\n        DynamicFlows.ratCode N.newCap ++\n      DynamicFlows.ratCode N.z ++\n    (List.ofFn fun (e : Fin N.m) =>\n        DynamicFlows.natCode (↑(N.src e) : ℕ) ++ DynamicFlows.natCode (↑(N.dst e) : ℕ) ++\n            DynamicFlows.ratCode (N.delay e) ++\n          DynamicFlows.ratCode (N.cap e)).flatten"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.encOut",
+      "type": "List DynamicFlows.Side × ℚ → List Bool",
+      "value": "fun (out : List DynamicFlows.Side × ℚ) => DynamicFlows.encSchedule out.1 ++ DynamicFlows.ratCode out.2"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.encSchedule",
+      "type": "List DynamicFlows.Side → List Bool",
+      "value": "fun (out : List DynamicFlows.Side) => DynamicFlows.natCode out.length ++ List.flatMap DynamicFlows.sideCode out"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.fall",
+      "type": "{N : DynamicFlows.Net} → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → DynamicFlows.Path N",
+      "value": "fun {N : DynamicFlows.Net} (R S : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) (k : ℤ) =>\n  {v : Fin N.n | v ∈ S ∨ v ∈ R ∧ k < t v}"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.fits",
+      "type": "ℚ → ℚ → Prop → Prop",
+      "value": "fun (q r : ℚ) (c : Prop) => (r < q → c) ∧ (q < r → ¬c)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.freshClaim",
+      "type": "Prop",
+      "value": "¬∃ (X : DynamicFlows.Cut DynamicFlows.twoPaths), DynamicFlows.twoPaths.fresh X"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.fromGroups",
+      "type": "Set ℝ → Set ℝ → Set ℝ → DynamicFlows.Cut DynamicFlows.twoPaths",
+      "value": "fun (U V W : Set ℝ) => ![Set.univ, {t : ℝ | t - 1 ∈ U}, {t : ℝ | t - 5 ∈ V}, {t : ℝ | t - 1 ∈ W}, ∅]"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.goes",
+      "type": "{N : DynamicFlows.Net} → DynamicFlows.Path N → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → Prop",
+      "value": "fun {N : DynamicFlows.Net} (X : DynamicFlows.Path N) (R S : DynamicFlows.SourceSide N) =>\n  ∃ (lo : ℤ) (hi : ℤ), (∀ k < lo, X k = R) ∧ ∀ k ≥ hi, X k = S"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.instant",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → DynamicFlows.Cut N",
+      "value": "fun (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N) (v : Fin N.n) => (DynamicFlows.schedule N L H v).times"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.natCode",
+      "type": "ℕ → List Bool",
+      "value": "fun (n : ℕ) => List.replicate n.bits.length true ++ [false] ++ n.bits"
+    },
+    {
+      "equations": [
+        {
+          "name": "DynamicFlows.offsets.eq_1",
+          "statement": "DynamicFlows.offsets = ![0, 1, 5, 0, 1]"
+        }
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.offsets",
+      "type": "Fin DynamicFlows.twoPaths.m → ℝ",
+      "value": "![0, 1, 5, 0, 1]"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.oneChangeMinCut",
+      "type": "Prop",
+      "value": "∃ (alg : DynamicFlows.Net → List DynamicFlows.Side),\n  Nonempty (Turing.TM2ComputableInPolyTime DynamicFlows.encNet DynamicFlows.encSchedule alg) ∧\n    ∀ (N : DynamicFlows.Net),\n      ∃ (σ : Fin N.n → DynamicFlows.Side),\n        alg N = List.ofFn σ ∧\n          have X := fun (v : Fin N.n) => (σ v).times;\n          N.valid X ∧ N.padded X"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.pathCut",
+      "type": "DynamicFlows.Cut DynamicFlows.twoPaths",
+      "value": "fun (v : Fin DynamicFlows.twoPaths.n) => (DynamicFlows.pathSides v).times"
+    },
+    {
+      "equations": [
+        {
+          "name": "DynamicFlows.pathPlan.eq_1",
+          "statement": "∀ (A B : ℝ), DynamicFlows.pathPlan A B = DynamicFlows.fromGroups (Set.Ici A ∩ (Set.Ici 0 ∪ Set.Ici (B - 6))) (Set.Ici A ∩ (Set.Ici 0 ∪ Set.Ici (B - 6))) (Set.Ici A ∩ Set.Ici (B - 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.pathPlan",
+      "type": "ℝ → ℝ → DynamicFlows.Cut DynamicFlows.twoPaths",
+      "value": "fun (A B : ℝ) =>\n  have U := Set.Ici A ∩ (Set.Ici 0 ∪ Set.Ici (B - 6));\n  DynamicFlows.fromGroups U U (Set.Ici A ∩ Set.Ici (B - 2))"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.pathSides",
+      "type": "Fin 5 → DynamicFlows.Side",
+      "value": "![DynamicFlows.Side.always, DynamicFlows.Side.joins 1, DynamicFlows.Side.joins 5, DynamicFlows.Side.never,\n  DynamicFlows.Side.never]"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.pathValue",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (A B r : ℝ) =>\n  (if r ∈ Set.Ico A (B - 6) then if 0 ≤ r then 2 else 1 else 0) + if r ∈ Set.Ico A (B - 2) then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.pin",
+      "type": "(N : DynamicFlows.Net) → (Fin N.m → ℕ) → Prop → (Fin N.n → ℤ) → Fin N.n → ℤ",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (tail : Prop) (t : Fin N.n → ℤ) (v : Fin N.n) =>\n  t v + if tail then -t (N.src N.changed) else ↑(D N.changed) - t (N.dst N.changed)",
+      "value_typed": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (tail : Prop) (t : Fin N.n → ℤ) (v : Fin N.n) =>\n  t v + if tail then -t (N.src N.changed) else (↑(D N.changed) : ℤ) - t (N.dst N.changed)"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.ratCode",
+      "type": "ℚ → List Bool",
+      "value": "fun (x : ℚ) => [decide (x.num < 0)] ++ DynamicFlows.natCode x.num.natAbs ++ DynamicFlows.natCode x.den"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.rise",
+      "type": "{N : DynamicFlows.Net} → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → (Fin N.n → ℤ) → DynamicFlows.Path N",
+      "value": "fun {N : DynamicFlows.Net} (R S : DynamicFlows.SourceSide N) (t : Fin N.n → ℤ) (k : ℤ) =>\n  {v : Fin N.n | v ∈ R ∨ v ∈ S ∧ t v ≤ k}"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.schedule",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.SourceSide N → DynamicFlows.SourceSide N → Fin N.n → DynamicFlows.Side",
+      "value": "fun (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N) (v : Fin N.n) =>\n  if v ∈ L then if v ∈ H then DynamicFlows.Side.always else DynamicFlows.Side.leaves N.z\n  else if v ∈ H then DynamicFlows.Side.joins N.z else DynamicFlows.Side.never"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.sideCode",
+      "type": "DynamicFlows.Side → List Bool",
+      "value": "fun (x : DynamicFlows.Side) =>\n  match x with\n  | DynamicFlows.Side.always => [true, true]\n  | DynamicFlows.Side.never => [false, false]\n  | DynamicFlows.Side.joins r => [true, false] ++ DynamicFlows.ratCode r\n  | DynamicFlows.Side.leaves r => [false, true] ++ DynamicFlows.ratCode r"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.sides",
+      "type": "(N : DynamicFlows.Net) →\n  (Fin N.m → ℕ) →\n    ℚ →\n      DynamicFlows.SourceSide N →\n        DynamicFlows.SourceSide N → (Fin N.n → ℤ) → (Fin N.n → ℤ) → Fin N.n → DynamicFlows.Side",
+      "value": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (δ : ℚ) (L H : DynamicFlows.SourceSide N) (down up : Fin N.n → ℤ)\n    (v : Fin N.n) =>\n  if L ⊆ H then\n    if v ∈ L then DynamicFlows.Side.always\n    else\n      if v ∈ H then DynamicFlows.Side.joins (N.z + ↑(DynamicFlows.pin N D (N.newCap < N.cap N.changed) up v) * δ)\n      else DynamicFlows.Side.never\n  else\n    if v ∈ L ∩ H then DynamicFlows.Side.always\n    else\n      if v ∈ L then DynamicFlows.Side.leaves (N.z + ↑(DynamicFlows.pin N D (N.cap N.changed < N.newCap) down v) * δ)\n      else DynamicFlows.Side.never",
+      "value_typed": "fun (N : DynamicFlows.Net) (D : Fin N.m → ℕ) (δ : ℚ) (L H : DynamicFlows.SourceSide N) (down up : Fin N.n → ℤ)\n    (v : Fin N.n) =>\n  if L ⊆ H then\n    if v ∈ L then DynamicFlows.Side.always\n    else\n      if v ∈ H then DynamicFlows.Side.joins (N.z + (↑(DynamicFlows.pin N D (N.newCap < N.cap N.changed) up v) : ℚ) * δ)\n      else DynamicFlows.Side.never\n  else\n    if v ∈ L ∩ H then DynamicFlows.Side.always\n    else\n      if v ∈ L then\n        DynamicFlows.Side.leaves (N.z + (↑(DynamicFlows.pin N D (N.cap N.changed < N.newCap) down v) : ℚ) * δ)\n      else DynamicFlows.Side.never"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.slice",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → ℝ → DynamicFlows.SourceSide N",
+      "value": "fun (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (r : ℝ) => {v : Fin N.n | r ∈ X v}"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.splice",
+      "type": "(N : DynamicFlows.Net) → DynamicFlows.Cut N → DynamicFlows.Cut N → ℝ → ℝ → DynamicFlows.Cut N",
+      "value": "fun (N : DynamicFlows.Net) (Y W : DynamicFlows.Cut N) (a b : ℝ) (v : Fin N.n) => Y v ∩ Set.Ico a b ∪ W v \\ Set.Ico a b"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.step",
+      "type": "ℚ → ℚ → ℤ → ℚ",
+      "value": "fun (lo hi : ℚ) (k : ℤ) => if k < 0 then lo else hi"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.surroundingClaim",
+      "type": "Prop",
+      "value": "∃ (alg : DynamicFlows.Net → List DynamicFlows.Side × ℚ),\n  Nonempty (Turing.TM2ComputableInPolyTime DynamicFlows.encNet DynamicFlows.encOut alg) ∧\n    ∀ (N : DynamicFlows.Net),\n      ∃ (σ : Fin N.n → DynamicFlows.Side),\n        (alg N).1 = List.ofFn σ ∧\n          DynamicFlows.uniformDirection σ ∧\n            have X := fun (v : Fin N.n) => (σ v).times;\n            N.valid X ∧ (∃ (a : ℝ) (b : ℝ), a < b ∧ N.tails X a b) ∧ N.stable X ∧ N.extension X (alg N).2"
+    },
+    {
+      "equations": [
+        {
+          "name": "DynamicFlows.twoPaths.eq_1",
+          "statement": "DynamicFlows.twoPaths = { n := 5, m := 5, s := 0, t := 4, distinct := DynamicFlows.twoPaths._proof_2, src := ![0, 1, 2, 0, 3], dst := ![1, 2, 4, 3, 4], delay := ![1, 4, 1, 1, 1], delayNonneg := DynamicFlows.twoPaths._proof_3, cap := ![1, 4, 2, 1, 2], capNonneg := DynamicFlows.twoPaths._proof_4, changed := 0, newCap := 3, newNonneg := DynamicFlows.twoPaths._proof_5, changes := DynamicFlows.twoPaths._proof_6, z := 0 }"
+        }
+      ],
+      "kind": "def",
+      "name": "DynamicFlows.twoPaths",
+      "type": "DynamicFlows.Net",
+      "value": "{ n := 5, m := 5, s := 0, t := 4, distinct := DynamicFlows.twoPaths._proof_2, src := ![0, 1, 2, 0, 3],\n  dst := ![1, 2, 4, 3, 4], delay := ![1, 4, 1, 1, 1], delayNonneg := DynamicFlows.twoPaths._proof_3,\n  cap := ![1, 4, 2, 1, 2], capNonneg := DynamicFlows.twoPaths._proof_4, changed := 0, newCap := 3,\n  newNonneg := DynamicFlows.twoPaths._proof_5, changes := DynamicFlows.twoPaths._proof_6, z := 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "DynamicFlows.uniformDirection",
+      "type": "{n : ℕ} → (Fin n → DynamicFlows.Side) → Prop",
+      "value": "fun {n : ℕ} (σ : Fin n → DynamicFlows.Side) =>\n  (∀ (i : Fin n) (r : ℚ), σ i ≠ DynamicFlows.Side.joins r) ∨ ∀ (i : Fin n) (r : ℚ), σ i ≠ DynamicFlows.Side.leaves r"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DynamicFlows.Balanced",
+      "details": [
+        "Balanced"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "DynamicFlows.Net.cost",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DynamicFlows.Net.excess",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DynamicFlows.Net.middle",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DynamicFlows.Net.stable",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DynamicFlows.Path",
+      "details": [
+        "Path"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "DynamicFlows.groupCost",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DynamicFlows.pathMinimum",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "DynamicFlows.admissibleJoin",
+      "statement": "∀ (N : DynamicFlows.Net) {S T : DynamicFlows.SourceSide N}, N.admissible S → N.admissible T → N.admissible (S ∪ T)",
+      "statement_sha256": "a5ce640b784939557ce760700d39ddca69215f0134e35fc75509b023cd0a6582"
+    },
+    {
+      "name": "DynamicFlows.admissibleMeet",
+      "statement": "∀ (N : DynamicFlows.Net) {S T : DynamicFlows.SourceSide N}, N.admissible S → N.admissible T → N.admissible (S ∩ T)",
+      "statement_sha256": "7a1037d187005e81549c01db924586c06fcc9d518e70543482b8d2fac2b837d3"
+    },
+    {
+      "name": "DynamicFlows.balance",
+      "statement": "∀ (N : DynamicFlows.Net) {lo hi : ℚ},\n  (∃ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S ∧ N.atRate (N.cap N.changed) S = lo) →\n    (∃ (S : DynamicFlows.SourceSide N), N.opt N.newCap S ∧ N.atRate N.newCap S = hi) →\n      have q := min (N.cap N.changed) N.newCap + |hi - lo|;\n      have m := max lo hi;\n      min (N.cap N.changed) N.newCap ≤ q ∧ q ≤ max (N.cap N.changed) N.newCap ∧ (∀ (S : DynamicFlows.SourceSide N), N.admissible S → m ≤ N.atRate q S) ∧ lo = m + min 0 (N.cap N.changed - q) ∧ hi = m + min 0 (N.newCap - q)",
+      "statement_sha256": "e8b4122dd3eb2b29ba042fa9f7b7a931174414814062b72a2eee88b03e3caf3a"
+    },
+    {
+      "name": "DynamicFlows.balancedExists",
+      "statement": "∀ (N : DynamicFlows.Net), ∃ (q : ℚ) (m : ℚ) (lo : ℚ) (hi : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), DynamicFlows.Balanced N q m lo hi L H",
+      "statement_sha256": "5d7224b03a2c8e3ad0dacd6506bc69db1ff90834f85f467297918e892e196c3e"
+    },
+    {
+      "name": "DynamicFlows.bestBill",
+      "statement": "∀ (A B r : ℝ) (i j k : Prop), DynamicFlows.pathValue A B r ≤ DynamicFlows.bill A B r i j k",
+      "statement_sha256": "3299ae3637892aa797a5817fec84167e757caa39e13f0a99b15a1ebd83a20e3a"
+    },
+    {
+      "name": "DynamicFlows.billComparison",
+      "statement": "∀ (A B : ℝ) (X : Fin 5 → Set ℝ), DynamicFlows.twoPaths.minimum A B X → ∀ (U V W : Set ℝ), MeasurableSet U → MeasurableSet V → MeasurableSet W → (∀ (r : ℝ), DynamicFlows.bill A B r (r ∈ U) (r ∈ V) (r ∈ W) ≤ DynamicFlows.bill A B r (r + 1 ∈ X 1) (r + 5 ∈ X 2) (r + 1 ∈ X 3)) → ∀ᵐ (r : ℝ), DynamicFlows.bill A B r (r ∈ U) (r ∈ V) (r ∈ W) = DynamicFlows.bill A B r (r + 1 ∈ X 1) (r + 5 ∈ X 2) (r + 1 ∈ X 3)",
+      "statement_sha256": "4ab1d85542dce358ea3f84b978cb41b6aa6bb970df602953132997664e07e4fa"
+    },
+    {
+      "name": "DynamicFlows.bitSort",
+      "statement": "∀ (a b c d : Prop) [inst : Decidable a] [inst_1 : Decidable b] [inst_2 : Decidable c] [inst_3 : Decidable d] (r : ℚ), 0 ≤ r → ((if (a ∧ b) ∧ ¬(c ∧ d) then r else 0) + if (a ∨ b) ∧ ¬(c ∨ d) then r else 0) ≤ (if a ∧ ¬c then r else 0) + if b ∧ ¬d then r else 0",
+      "statement_sha256": "7586294947e5b8f57c7a9ba7aa76cb4b8a1939df07c7e4786f2296487878858e"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.chargeCongr",
+      "statement": "∀ (N : DynamicFlows.Net) (X Y : DynamicFlows.Cut N) (e : Fin N.m) (r : ℝ), (r ∈ X (N.src e) ↔ r ∈ Y (N.src e)) → (r + ↑(N.delay e) ∈ X (N.dst e) ↔ r + ↑(N.delay e) ∈ Y (N.dst e)) → N.charge X e r = N.charge Y e r",
+      "statement_sha256": "507c65369ae7ebd9620a48e25134505989850c3b74f64a86bf9f1ed9ed513887",
+      "statement_typed": "∀ (N : DynamicFlows.Net) (X Y : DynamicFlows.Cut N) (e : Fin N.m) (r : ℝ), (r ∈ X (N.src e) ↔ r ∈ Y (N.src e)) → (r + (↑(N.delay e) : ℝ) ∈ X (N.dst e) ↔ r + (↑(N.delay e) : ℝ) ∈ Y (N.dst e)) → N.charge X e r = N.charge Y e r"
+    },
+    {
+      "name": "DynamicFlows.closedMinima",
+      "statement": "∀ (N : DynamicFlows.Net) (p : ℚ), 0 ≤ p → ∀ (S T : DynamicFlows.SourceSide N), N.opt p S → N.opt p T → N.opt p (S ∩ T) ∧ N.opt p (S ∪ T)",
+      "statement_sha256": "567013e7b68a3be39cb7ee30120970fc8ac122cd5e5438189603202c4915d63b"
+    },
+    {
+      "name": "DynamicFlows.completeBill",
+      "statement": "∀ (A B r : ℝ), A ≤ r → r < B - 6 → ∀ (i j k : Prop), DynamicFlows.bill A B r (0 ≤ r) (0 ≤ r) False ≤ DynamicFlows.bill A B r i j k ∧ (DynamicFlows.bill A B r (0 ≤ r) (0 ≤ r) False = DynamicFlows.bill A B r i j k → (i ↔ 0 ≤ r) ∧ (j ↔ 0 ≤ r) ∧ ¬k)",
+      "statement_sha256": "a0eaa65d297daa8b1e1dd45a3ad1698abc32ae0e1b79de82e56e8caaaf30fcf7"
+    },
+    {
+      "name": "DynamicFlows.completeGroups",
+      "statement": "∀ (A B : ℝ) (X : Fin 5 → Set ℝ), DynamicFlows.twoPaths.minimum A B X → ∀ᵐ (r : ℝ), r ∈ Set.Ico A (B - 6) → (r + 1 ∈ X 1 ↔ 0 ≤ r) ∧ (r + 5 ∈ X 2 ↔ 0 ≤ r) ∧ r + 1 ∉ X 3",
+      "statement_sha256": "2fa9d1d5919d014218ae559e489f8fa084eb16ef89ab70e3d547c6a42243885e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "DynamicFlows.excessFall",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} (p : ℚ) {R S : DynamicFlows.SourceSide N}, S ⊆ R → ∀ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.fall R S t) = N.form p (fun (e : Fin N.m) => -↑(D e)) S R fun (v : Fin N.n) => -t v",
+      "statement_sha256": "db55c6f28e575d3069dc251fe736dca90d3ad05c8e26f9bab8f225eec80d6e99",
+      "statement_typed": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} (p : ℚ) {R S : DynamicFlows.SourceSide N}, S ⊆ R → ∀ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.fall R S t) = N.form p (fun (e : Fin N.m) => -(↑(D e) : ℤ)) S R fun (v : Fin N.n) => -t v"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "DynamicFlows.excessRise",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} (p : ℚ) {R S : DynamicFlows.SourceSide N}, R ⊆ S → ∀ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.rise R S t) = N.form p (fun (e : Fin N.m) => ↑(D e)) R S t",
+      "statement_sha256": "a083a1c009150afec145cd6d182c5a8fb257dc6dbef70ce0be6b4c0012f8e92e",
+      "statement_typed": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} (p : ℚ) {R S : DynamicFlows.SourceSide N}, R ⊆ S → ∀ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.rise R S t) = N.form p (fun (e : Fin N.m) => (↑(D e) : ℤ)) R S t"
+    },
+    {
+      "name": "DynamicFlows.extensionPadded",
+      "statement": "∀ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ), N.extension X c → N.padded X",
+      "statement_sha256": "a60e77abade53185b18cf1360605e4270fbf94886da54eab24c1c2fd5af1959f"
+    },
+    {
+      "name": "DynamicFlows.extensionStable",
+      "statement": "∀ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N) (c : ℚ), N.extension X c → N.stable X",
+      "statement_sha256": "3dc96013b0daa2b048978677c889d86a59c86c4137a2e0ae934954fc9c905ba3"
+    },
+    {
+      "name": "DynamicFlows.extremeMinima",
+      "statement": "∀ (N : DynamicFlows.Net) (p : ℚ), 0 ≤ p → ∃ (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), N.opt p L ∧ N.opt p H ∧ ∀ (S : DynamicFlows.SourceSide N), N.opt p S → L ⊆ S ∧ S ⊆ H",
+      "statement_sha256": "25388cf0ecfcac646d375c15e49f5b46dcddfacaa224df5424bc593f50210498"
+    },
+    {
+      "name": "DynamicFlows.fallSort",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {p : ℚ}, 0 ≤ p → ∀ {X : DynamicFlows.Path N} {R S : DynamicFlows.SourceSide N}, DynamicFlows.goes X R S → (∀ (k : ℤ), S ⊆ X k) → (∀ (k : ℤ), X k ⊆ R) → ∃ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.fall R S t) ≤ N.excess D p R S X",
+      "statement_sha256": "722d2990efb32cd67b74ce80a1c14dc95af5397c014f2f9ded464ef6aa4cc91d"
+    },
+    {
+      "name": "DynamicFlows.finalRate",
+      "statement": "∀ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N), N.atRate N.newCap S = N.staticCost true S",
+      "statement_sha256": "2192aa39091168f25887e3aaba51f3132f8fa8f4a071c1f48aa01a9048fa7234"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "DynamicFlows.formMinimum",
+      "statement": "∀ {N : DynamicFlows.Net} {p : ℚ} {d : Fin N.m → ℤ} {A B : DynamicFlows.SourceSide N} {a : Fin N.n}, DynamicFlows.Tight N p A B a → ∀ {M : ℕ}, (∀ (e : Fin N.m), |d e| ≤ ↑M) → ∃ (u : Fin N.n → ℤ), u a = 0 ∧ (∀ (v : Fin N.n), |u v| ≤ ↑N.n * (↑M + 1)) ∧ ∀ (t : Fin N.n → ℤ), t a = 0 → N.form p d A B u ≤ N.form p d A B t",
+      "statement_sha256": "83587c16e0d5e7221af99e131dfe96ba697e1362b070ea2181a0b8748b86261e",
+      "statement_typed": "∀ {N : DynamicFlows.Net} {p : ℚ} {d : Fin N.m → ℤ} {A B : DynamicFlows.SourceSide N} {a : Fin N.n}, DynamicFlows.Tight N p A B a → ∀ {M : ℕ}, (∀ (e : Fin N.m), |d e| ≤ (↑M : ℤ)) → ∃ (u : Fin N.n → ℤ), u a = 0 ∧ (∀ (v : Fin N.n), |u v| ≤ (↑N.n : ℤ) * ((↑M : ℤ) + 1)) ∧ ∀ (t : Fin N.n → ℤ), t a = 0 → N.form p d A B u ≤ N.form p d A B t"
+    },
+    {
+      "name": "DynamicFlows.freshImpossible",
+      "statement": "DynamicFlows.freshClaim",
+      "statement_sha256": "88f2e70fbdf588bd3cf19423e82b674d78269679d706cf5de60248586c495871"
+    },
+    {
+      "name": "DynamicFlows.generalOptimum",
+      "statement": "∀ (N : DynamicFlows.Net),\n  ∃ (σ : Fin N.n → DynamicFlows.Side) (c : ℚ),\n    DynamicFlows.uniformDirection σ ∧\n      have X := fun (v : Fin N.n) => (σ v).times;\n      N.valid X ∧ (∃ (a : ℝ) (b : ℝ), a < b ∧ N.tails X a b) ∧ N.stable X ∧ N.extension X c ∧ N.padded X",
+      "statement_sha256": "296b47104a5ec82333c8f1c50ce3e41b798d64f5107ed1e9098e63e1c709e0d1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "DynamicFlows.generalSchedule",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N},\n  DynamicFlows.Balanced N q m lo hi L H →\n    ∀ {first down up last : Fin N.n → ℤ},\n      DynamicFlows.Layers N D q L H first down up last →\n        ∀ {δ : ℚ},\n          0 < δ →\n            (∀ (e : Fin N.m), N.delay e = ↑(D e) * δ) →\n              have σ := DynamicFlows.sides N D δ L H down up;\n              have X := fun (v : Fin N.n) => (σ v).times;\n              DynamicFlows.uniformDirection σ ∧ N.valid X ∧ (∃ (a : ℝ) (b : ℝ), a < b ∧ N.tails X a b) ∧ N.stable X ∧ N.extension X (δ * N.charges D q L H first down up last)",
+      "statement_sha256": "bd4ec71bd48980b5d98e535dddd450b570be3b4e2d735d64455e3b9c17c9f3db",
+      "statement_typed": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N},\n  DynamicFlows.Balanced N q m lo hi L H →\n    ∀ {first down up last : Fin N.n → ℤ},\n      DynamicFlows.Layers N D q L H first down up last →\n        ∀ {δ : ℚ},\n          0 < δ →\n            (∀ (e : Fin N.m), N.delay e = (↑(D e) : ℚ) * δ) →\n              have σ := DynamicFlows.sides N D δ L H down up;\n              have X := fun (v : Fin N.n) => (σ v).times;\n              DynamicFlows.uniformDirection σ ∧ N.valid X ∧ (∃ (a : ℝ) (b : ℝ), a < b ∧ N.tails X a b) ∧ N.stable X ∧ N.extension X (δ * N.charges D q L H first down up last)"
+    },
+    {
+      "name": "DynamicFlows.groupCost",
+      "statement": "∀ (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N), N.valid X → ∀ (shift : Fin N.m → ℝ), MeasureTheory.Integrable (N.grouped A B X shift) MeasureTheory.volume ∧ ∫ (r : ℝ), N.grouped A B X shift r = N.cost A B X",
+      "statement_sha256": "8dee60ec8cab76d1fd5c64d96a5387a9a44f535665fb2d7a63f4cc7b0bafc616"
+    },
+    {
+      "name": "DynamicFlows.groupsValid",
+      "statement": "∀ (U V W : Set ℝ), MeasurableSet U → MeasurableSet V → MeasurableSet W → DynamicFlows.twoPaths.valid (DynamicFlows.fromGroups U V W)",
+      "statement_sha256": "9457d3199e2e746490c82dffa0b544cfb1e779e9a4689ec447ec1d86e244e346"
+    },
+    {
+      "name": "DynamicFlows.incomparableEnds",
+      "statement": "∀ (N : DynamicFlows.Net), N.cap N.changed ≤ N.newCap → ∀ (l h : ℚ), N.staticMin false l → N.staticMin true h → ∀ (L H : DynamicFlows.SourceSide N), N.admissible L → N.admissible H → N.staticCost false L = l → N.staticCost true H = h → (∀ (S : DynamicFlows.SourceSide N), N.admissible S → N.staticCost false S = l → L ⊆ S) → (∀ (S : DynamicFlows.SourceSide N), N.admissible S → N.staticCost true S = h → S ⊆ H) → ¬L ⊆ H → N.src N.changed ∈ L ∧ N.dst N.changed ∉ L ∧ N.src N.changed ∉ H ∧ N.dst N.changed ∉ H",
+      "statement_sha256": "dc0506301506f1d37c92bb96dbbb4ab9832632667d016a72f6cce8a9df5521f5"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.instantCost",
+      "statement": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (L H : DynamicFlows.SourceSide N), N.admissible L → N.admissible H → ∀ (A B : ℝ), A ≤ ↑N.z → ↑N.z ≤ B → N.cost A B (DynamicFlows.instant N L H) = (↑N.z - A) * ↑(N.staticCost false L) + (B - ↑N.z) * ↑(N.staticCost true H)",
+      "statement_sha256": "99de5278aad4dbbd2b9c41c3dc755f438cd01ac191b5f32093a73bc4c603922b",
+      "statement_typed": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (L H : DynamicFlows.SourceSide N), N.admissible L → N.admissible H → ∀ (A B : ℝ), A ≤ (↑N.z : ℝ) → (↑N.z : ℝ) ≤ B → N.cost A B (DynamicFlows.instant N L H) = ((↑N.z : ℝ) - A) * (↑(N.staticCost false L) : ℝ) + (B - (↑N.z : ℝ)) * (↑(N.staticCost true H) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.instantDensity",
+      "statement": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (A B r : ℝ) (X : DynamicFlows.Cut N), N.grouped A B X (fun (x : Fin N.m) => 0) r = if r ∈ Set.Ico A B then ↑(N.staticCost (decide (↑N.z ≤ r)) (DynamicFlows.slice N X r)) else 0",
+      "statement_sha256": "49e2de76cfc139f6b5938d3e4df2bc26f66eec49b18b7bae931ac521afb9cb7f",
+      "statement_typed": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (A B r : ℝ) (X : DynamicFlows.Cut N), N.grouped A B X (fun (x : Fin N.m) => 0) r = if r ∈ Set.Ico A B then (↑(N.staticCost (decide ((↑N.z : ℝ) ≤ r)) (DynamicFlows.slice N X r)) : ℝ) else 0"
+    },
+    {
+      "name": "DynamicFlows.instantExtension",
+      "statement": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (L H : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) L → N.opt N.newCap H → N.extension (DynamicFlows.instant N L H) 0",
+      "statement_sha256": "b1e77f1e44d75d775103f5d4ea74e11eff2020dcfa7a4246f5413249f26cd35d"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.instantMem",
+      "statement": "∀ (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N) (r : ℝ) (v : Fin N.n), r ∈ DynamicFlows.instant N L H v ↔ v ∈ if ↑N.z ≤ r then H else L",
+      "statement_sha256": "38b22fb97d397fe83c6e1e2e0c0771a7801ab14e2cb2d390737232219040078b",
+      "statement_typed": "∀ (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N) (r : ℝ) (v : Fin N.n), r ∈ DynamicFlows.instant N L H v ↔ v ∈ if (↑N.z : ℝ) ≤ r then H else L"
+    },
+    {
+      "name": "DynamicFlows.instantMinimum",
+      "statement": "∀ (N : DynamicFlows.Net), (∀ (e : Fin N.m), N.delay e = 0) → ∀ (L H : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) L → N.opt N.newCap H → ∀ (A B : ℝ), N.minimum A B (DynamicFlows.instant N L H)",
+      "statement_sha256": "faed791cdd4827652ad8e94a291175bc330ff9ccc91bffb13ecdc53688436f48"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.instantValid",
+      "statement": "∀ (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N), N.admissible L → N.admissible H → N.valid (DynamicFlows.instant N L H) ∧ N.tails (DynamicFlows.instant N L H) (↑N.z - 1) ↑N.z",
+      "statement_sha256": "52d5d6fbe69d61ec84bf49a626f01a93de30dc2cead79c7761935733f97ed92a",
+      "statement_typed": "∀ (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N), N.admissible L → N.admissible H → N.valid (DynamicFlows.instant N L H) ∧ N.tails (DynamicFlows.instant N L H) ((↑N.z : ℝ) - 1) (↑N.z : ℝ)"
+    },
+    {
+      "name": "DynamicFlows.lastGroups",
+      "statement": "∀ (A B : ℝ) (X : Fin 5 → Set ℝ), DynamicFlows.twoPaths.minimum A B X → A ≤ B - 2 → ∀ᵐ (r : ℝ), r ∈ Set.Ico (B - 2) (B - 1) → r + 1 ∈ X 3",
+      "statement_sha256": "9ac08e897d05483a1246b0de743b75f748e60ba46f2d16bbdf51da828c750226"
+    },
+    {
+      "name": "DynamicFlows.middleBound",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N}, DynamicFlows.Balanced N q m lo hi L H → ∀ {X : DynamicFlows.Path N}, DynamicFlows.goes X L H → N.excess D q L H X ≤ N.middle D lo hi X ∧ ((∀ (k : ℤ), DynamicFlows.fits q (N.epoch k) (N.crosses D X k)) → N.middle D lo hi X = N.excess D q L H X)",
+      "statement_sha256": "8b8165c1adab947b29fb63c1488002a45ebd0d74ff8972d169d5e241385a8c29"
+    },
+    {
+      "name": "DynamicFlows.middleOptimum",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N},\n  DynamicFlows.Balanced N q m lo hi L H →\n    ∀ {first down up last : Fin N.n → ℤ},\n      DynamicFlows.Layers N D q L H first down up last →\n        have c := N.excess D q L (L ∩ H) (DynamicFlows.fall L (L ∩ H) down) + N.excess D q (L ∩ H) H (DynamicFlows.rise (L ∩ H) H up);\n        IsLeast {r : ℚ | ∃ (X : DynamicFlows.Path N), DynamicFlows.goes X L H ∧ (∀ (k : ℤ), N.admissible (X k)) ∧ N.middle D lo hi X = r} c ∧ ∀ (i j : ℤ), ∃ (T : DynamicFlows.Path N), DynamicFlows.goes T L H ∧ (∀ (k : ℤ), N.admissible (T k)) ∧ N.middle D lo hi T = c ∧ ∀ (k : ℤ), i ≤ k → k < j → T k = DynamicFlows.core N D L H down up k",
+      "statement_sha256": "765240de0ab8d10420e920e55fd2ed9a947cb803b7f962473f06e2f5d792ef78"
+    },
+    {
+      "name": "DynamicFlows.nestedIncrease",
+      "statement": "∀ (N : DynamicFlows.Net) (p q : ℚ), 0 ≤ p → p ≤ q → ∃ (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), N.opt p L ∧ N.opt q H ∧ (L ⊆ H ∨ H ⊆ L)",
+      "statement_sha256": "bf23df4c0389e2220183be4af79fed5681f219cd29353519c50adbebb78db576"
+    },
+    {
+      "name": "DynamicFlows.nestedSides",
+      "statement": "∀ (N : DynamicFlows.Net), ∃ (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) L ∧ N.opt N.newCap H ∧ (L ⊆ H ∨ H ⊆ L)",
+      "statement_sha256": "1f18ed2b797d3bc3cd9441276cfee92bdeff2aab4791d468bae1dea9c2a01ef5"
+    },
+    {
+      "name": "DynamicFlows.noFreshWindow",
+      "statement": "∀ (a b l u A B : ℝ) (X Y : Fin 5 → Set ℝ), l ≤ min a (-10) → max b 10 + 6 ≤ u → A ≤ l → u ≤ B → DynamicFlows.twoPaths.tails X a b → ¬(DynamicFlows.twoPaths.minimum a b X ∧ DynamicFlows.twoPaths.minimum A B Y ∧ DynamicFlows.twoPaths.agree X Y l u)",
+      "statement_sha256": "f9b68c46554b11575cdff791e1c52a0408b496e01fe7a8a907caa8d0c649d7d6"
+    },
+    {
+      "name": "DynamicFlows.oneChange",
+      "statement": "DynamicFlows.oneChangeMinCut",
+      "statement_sha256": "29455f0f42aa929131bb0ed459dabed03d1673827b38970f918ce53775d95e28"
+    },
+    {
+      "name": "DynamicFlows.optimalGroups",
+      "statement": "∀ (N : DynamicFlows.Net) (A B : ℝ) (X Y : DynamicFlows.Cut N), N.minimum A B X → N.valid Y → ∀ (shift : Fin N.m → ℝ), (∀ (r : ℝ), N.grouped A B Y shift r ≤ N.grouped A B X shift r) → N.grouped A B Y shift =ᵐ[MeasureTheory.volume] N.grouped A B X shift",
+      "statement_sha256": "415039a83d709c43262918c4df32218751f7107bdba355626c3c45fb9223c705"
+    },
+    {
+      "name": "DynamicFlows.originalRate",
+      "statement": "∀ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N), N.atRate (N.cap N.changed) S = N.staticCost false S",
+      "statement_sha256": "4fd2841e3722828f4a55c014a3c145003fdd5bf12357a745c77138781e1fdc16"
+    },
+    {
+      "name": "DynamicFlows.paddedStable",
+      "statement": "∀ (N : DynamicFlows.Net) (X : DynamicFlows.Cut N), N.padded X → N.stable X",
+      "statement_sha256": "3b2006aa8c12097a7039eb9fe0dc5a653a813c4f6a625b90917f5e14c751750c"
+    },
+    {
+      "name": "DynamicFlows.pathAffine",
+      "statement": "∀ (A B : ℝ), A ≤ 0 → 6 ≤ B → DynamicFlows.twoPaths.cost A B (DynamicFlows.pathPlan A B) = -A * 2 + B * 3 - 14",
+      "statement_sha256": "7bf34d6e897b67d84e9a40c8da8b9247d262c6d1a0b3b688cb57bb090562f164"
+    },
+    {
+      "name": "DynamicFlows.pathAgreement",
+      "statement": "∀ (a b A B : ℝ), A ≤ a - 5 → b + 6 ≤ B → DynamicFlows.twoPaths.agree DynamicFlows.pathCut (DynamicFlows.pathPlan A B) a b",
+      "statement_sha256": "baacc0a8e6c0d0bf95a786339ba276ea330d7cd8027e78019853919ac2217b1d"
+    },
+    {
+      "name": "DynamicFlows.pathBill",
+      "statement": "∀ (A B r : ℝ) (X : Fin 5 → Set ℝ), DynamicFlows.twoPaths.valid X → DynamicFlows.twoPaths.grouped A B X DynamicFlows.offsets r = DynamicFlows.bill A B r (r + 1 ∈ X 1) (r + 5 ∈ X 2) (r + 1 ∈ X 3)",
+      "statement_sha256": "8ae1344854eece092f4ddedf309d2010df371d84232a820a47db57629a4faa23"
+    },
+    {
+      "name": "DynamicFlows.pathExtension",
+      "statement": "DynamicFlows.twoPaths.extension DynamicFlows.pathCut (-14)",
+      "statement_sha256": "9ecf42d1738997b7fad0e1e6a35a3b24b7726b7e7a39a2f6afbebbf27de6b391"
+    },
+    {
+      "name": "DynamicFlows.pathMinimum",
+      "statement": "∀ (A B : ℝ), DynamicFlows.twoPaths.minimum A B (DynamicFlows.pathPlan A B) ∧ DynamicFlows.twoPaths.cost A B (DynamicFlows.pathPlan A B) = ∫ (r : ℝ), DynamicFlows.pathValue A B r",
+      "statement_sha256": "22dcbb1aaa90ad6de23e4a2efdea6f86d8b7c8786f555e5b316b13c2e8f9671d"
+    },
+    {
+      "name": "DynamicFlows.pathStatic",
+      "statement": "DynamicFlows.twoPaths.staticMin false 2 ∧ DynamicFlows.twoPaths.staticMin true 3",
+      "statement_sha256": "beaf74c9837a0f7666a0eff1c59e7ffa97d64a04ed09438cbafc83f5e5862376"
+    },
+    {
+      "name": "DynamicFlows.pathSurrounding",
+      "statement": "DynamicFlows.uniformDirection DynamicFlows.pathSides ∧ DynamicFlows.twoPaths.valid DynamicFlows.pathCut ∧ DynamicFlows.twoPaths.tails DynamicFlows.pathCut 1 5 ∧ DynamicFlows.twoPaths.stable DynamicFlows.pathCut ∧ DynamicFlows.twoPaths.extension DynamicFlows.pathCut (-14)",
+      "statement_sha256": "bdfd9431f86c07369ca237268c59c6647bbf8179736c49a058f2e93c59bcdea1"
+    },
+    {
+      "name": "DynamicFlows.planGroups",
+      "statement": "∀ (A B r : ℝ), DynamicFlows.twoPaths.grouped A B (DynamicFlows.pathPlan A B) DynamicFlows.offsets r = DynamicFlows.pathValue A B r",
+      "statement_sha256": "d82c9deb5d45b8d5d3d32f3eb49a08b6afe8f72b74eb17a4617215bd42ad050c"
+    },
+    {
+      "name": "DynamicFlows.rateDifference",
+      "statement": "∀ (N : DynamicFlows.Net) (S : DynamicFlows.SourceSide N) (p r : ℚ), N.atRate p S - N.atRate r S = if N.src N.changed ∈ S ∧ N.dst N.changed ∉ S then p - r else 0",
+      "statement_sha256": "2bb95848b5ac8704797cf30784381aab00865946e08bf3552bf533ab84828c77"
+    },
+    {
+      "name": "DynamicFlows.riseSort",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {p : ℚ}, 0 ≤ p → ∀ {X : DynamicFlows.Path N} {R S : DynamicFlows.SourceSide N}, DynamicFlows.goes X R S → (∀ (k : ℤ), R ⊆ X k) → (∀ (k : ℤ), X k ⊆ S) → ∃ (t : Fin N.n → ℤ), N.excess D p R S (DynamicFlows.rise R S t) ≤ N.excess D p R S X ∧ ∀ v ∈ S, v ∉ R → ((∀ k < 0, v ∉ X k) → 0 ≤ t v) ∧ ((∀ k ≥ 0, v ∈ X k) → t v ≤ 0)",
+      "statement_sha256": "03a12b8325d10e011cda2a505c10081d40a9dbf2871258fc5004929df02c053d"
+    },
+    {
+      "name": "DynamicFlows.sampleInterval",
+      "statement": "∀ (a b : ℝ), a < b → ∀ (P : ℝ → Prop), (∀ᵐ (r : ℝ), P r) → ∃ r ∈ Set.Ico a b, P r",
+      "statement_sha256": "5da8eedcfccb71f163a5a19d1713960ef16e650e1cec6844980c11f581d890ea"
+    },
+    {
+      "name": "DynamicFlows.scheduleDirection",
+      "statement": "∀ (N : DynamicFlows.Net) (L H : DynamicFlows.SourceSide N), L ⊆ H ∨ H ⊆ L → DynamicFlows.uniformDirection (DynamicFlows.schedule N L H)",
+      "statement_sha256": "103484feb30ece639722810e36e97ba5ab4ec76b9d8cfa6035d5a864bb5cef9c"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "DynamicFlows.spliceCharge",
+      "statement": "∀ (N : DynamicFlows.Net) (X Y W : DynamicFlows.Cut N) (a b M A B : ℝ), (∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v) → N.agree X W (a - M) (b + M) → A ≤ a - M → b + M ≤ B → ∀ (e : Fin N.m), ↑(N.delay e) ≤ M → ∀ (r : ℝ), N.window A B (DynamicFlows.splice N Y W a b) e r - N.window A B W e r = N.charge Y e r - N.charge X e r",
+      "statement_sha256": "2bb34c7a678f820ba29779f5050e7eab648b2ee31c45a08ba648aca1b883ea3a",
+      "statement_typed": "∀ (N : DynamicFlows.Net) (X Y W : DynamicFlows.Cut N) (a b M A B : ℝ), (∀ (v : Fin N.n), ∀ r ∉ Set.Ico a b, r ∈ Y v ↔ r ∈ X v) → N.agree X W (a - M) (b + M) → A ≤ a - M → b + M ≤ B → ∀ (e : Fin N.m), (↑(N.delay e) : ℝ) ≤ M → ∀ (r : ℝ), N.window A B (DynamicFlows.splice N Y W a b) e r - N.window A B W e r = N.charge Y e r - N.charge X e r"
+    },
+    {
+      "name": "DynamicFlows.spliceValid",
+      "statement": "∀ (N : DynamicFlows.Net) (Y W : DynamicFlows.Cut N) (a b : ℝ), N.valid Y → N.valid W → N.valid (DynamicFlows.splice N Y W a b)",
+      "statement_sha256": "a6f492e24835e4150697cf5d551fc8b6fb2fd78fa5cb5af224b730ac978ed68c"
+    },
+    {
+      "name": "DynamicFlows.staticExists",
+      "statement": "∀ (N : DynamicFlows.Net) (after : Bool), ∃ (m : ℚ), N.staticMin after m",
+      "statement_sha256": "95614bb40219c56be9056b1ed6bcbe39ed7993f8d7b1632d2acab7032452eed1"
+    },
+    {
+      "name": "DynamicFlows.staticGap",
+      "statement": "∀ (N : DynamicFlows.Net), N.cap N.changed ≤ N.newCap → ∀ (l h : ℚ), N.staticMin false l → N.staticMin true h → l ≤ h ∧ h - l ≤ N.newCap - N.cap N.changed",
+      "statement_sha256": "923b7e35e3a0cc2a794b1e8c3e663ec1d5e97a959017ad7e36694dee4435b9d4"
+    },
+    {
+      "name": "DynamicFlows.staticSubmodular",
+      "statement": "∀ (N : DynamicFlows.Net) (p : ℚ), 0 ≤ p → ∀ (S T : DynamicFlows.SourceSide N), N.atRate p (S ∩ T) + N.atRate p (S ∪ T) ≤ N.atRate p S + N.atRate p T",
+      "statement_sha256": "9431b99f0e028ea67b12e5cdd4f28090fa3206db592486f68dcbe8eb9c40032f"
+    },
+    {
+      "name": "DynamicFlows.staticTie",
+      "statement": "∀ (N : DynamicFlows.Net),\n  N.cap N.changed ≤ N.newCap →\n    ∀ (l h : ℚ),\n      N.staticMin false l →\n        N.staticMin true h →\n          have p := N.cap N.changed + (h - l);\n          N.cap N.changed ≤ p ∧ p ≤ N.newCap ∧ ∀ (S : DynamicFlows.SourceSide N), N.admissible S → h ≤ N.atRate p S ∧ (N.staticCost false S = l ∨ N.staticCost true S = h → N.atRate p S = h)",
+      "statement_sha256": "29d1823a61b6a01c7da1b41f0d314ab7d6561be103d497a1847bcefaa296d633"
+    },
+    {
+      "name": "DynamicFlows.surrounding",
+      "statement": "DynamicFlows.surroundingClaim",
+      "statement_sha256": "da66c932378cc9a357da669becddcb0eb21f00a35411c7ddda8b1ed793cdb777"
+    },
+    {
+      "name": "DynamicFlows.tieSides",
+      "statement": "∀ (N : DynamicFlows.Net), ∃ (q : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), min (N.cap N.changed) N.newCap ≤ q ∧ q ≤ max (N.cap N.changed) N.newCap ∧ N.opt (N.cap N.changed) L ∧ (∀ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S → L ⊆ S) ∧ N.opt N.newCap H ∧ (∀ (S : DynamicFlows.SourceSide N), N.opt N.newCap S → S ⊆ H) ∧ N.opt q L ∧ N.opt q H ∧ (¬L ⊆ H → N.cap N.changed < q ∧ q < N.newCap ∧ N.src N.changed ∈ L ∧ N.dst N.changed ∉ L ∧ N.src N.changed ∉ H ∧ N.dst N.changed ∉ H ∨ N.newCap < q ∧ q < N.cap N.changed ∧ N.src N.changed ∈ L ∧ N.src N.changed ∈ H ∧ N.dst N.changed ∈ L ∧ N.dst N.changed ∉ H)",
+      "statement_sha256": "0d228ce848e13a7e3753443d443ed21d01fe165fff0c6ba477cd46dab5454d8a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "DynamicFlows.transitionCosts",
+      "statement": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N}, DynamicFlows.Balanced N q m lo hi L H → ∀ {M : ℕ}, (∀ (e : Fin N.m), D e ≤ M) → ∃ (first : Fin N.n → ℤ) (down : Fin N.n → ℤ) (up : Fin N.n → ℤ) (last : Fin N.n → ℤ), (∀ (v : Fin N.n), |first v| ≤ ↑N.n * (↑M + 1) ∧ |down v| ≤ ↑N.n * (↑M + 1) ∧ |up v| ≤ ↑N.n * (↑M + 1) ∧ |last v| ≤ ↑N.n * (↑M + 1)) ∧ DynamicFlows.Layers N D q L H first down up last ∧ IsLeast {c : ℚ | ∃ (Y : DynamicFlows.Path N), N.opening L Y ∧ N.excess D (N.cap N.changed) ∅ L Y = c} (N.form (N.cap N.changed) (fun (e : Fin N.m) => ↑(D e)) ∅ L first) ∧ IsLeast {c : ℚ | ∃ (X : DynamicFlows.Path N), DynamicFlows.goes X L (L ∩ H) ∧ (∀ (k : ℤ), N.admissible (X k)) ∧ N.excess D q L (L ∩ H) X = c} (N.form q (fun (e : Fin N.m) => -↑(D e)) (L ∩ H) L fun (v : Fin N.n) => -down v) ∧ IsLeast {c : ℚ | ∃ (X : DynamicFlows.Path N), DynamicFlows.goes X (L ∩ H) H ∧ (∀ (k : ℤ), N.admissible (X k)) ∧ N.excess D q (L ∩ H) H X = c} (N.form q (fun (e : Fin N.m) => ↑(D e)) (L ∩ H) H up) ∧ IsLeast {c : ℚ | ∃ (Z : DynamicFlows.Path N), N.closing H Z ∧ N.excess D N.newCap H Finset.univ Z = c} (N.form N.newCap (fun (e : Fin N.m) => ↑(D e)) H Finset.univ last)",
+      "statement_sha256": "5d5366178166589e9bdf3b9f9105045febf2bbb6be5aeb396a1eea776a806900",
+      "statement_typed": "∀ {N : DynamicFlows.Net} {D : Fin N.m → ℕ} {q m lo hi : ℚ} {L H : DynamicFlows.SourceSide N}, DynamicFlows.Balanced N q m lo hi L H → ∀ {M : ℕ}, (∀ (e : Fin N.m), D e ≤ M) → ∃ (first : Fin N.n → ℤ) (down : Fin N.n → ℤ) (up : Fin N.n → ℤ) (last : Fin N.n → ℤ), (∀ (v : Fin N.n), |first v| ≤ (↑N.n : ℤ) * ((↑M : ℤ) + 1) ∧ |down v| ≤ (↑N.n : ℤ) * ((↑M : ℤ) + 1) ∧ |up v| ≤ (↑N.n : ℤ) * ((↑M : ℤ) + 1) ∧ |last v| ≤ (↑N.n : ℤ) * ((↑M : ℤ) + 1)) ∧ DynamicFlows.Layers N D q L H first down up last ∧ IsLeast {c : ℚ | ∃ (Y : DynamicFlows.Path N), N.opening L Y ∧ N.excess D (N.cap N.changed) ∅ L Y = c} (N.form (N.cap N.changed) (fun (e : Fin N.m) => (↑(D e) : ℤ)) ∅ L first) ∧ IsLeast {c : ℚ | ∃ (X : DynamicFlows.Path N), DynamicFlows.goes X L (L ∩ H) ∧ (∀ (k : ℤ), N.admissible (X k)) ∧ N.excess D q L (L ∩ H) X = c} (N.form q (fun (e : Fin N.m) => -(↑(D e) : ℤ)) (L ∩ H) L fun (v : Fin N.n) => -down v) ∧ IsLeast {c : ℚ | ∃ (X : DynamicFlows.Path N), DynamicFlows.goes X (L ∩ H) H ∧ (∀ (k : ℤ), N.admissible (X k)) ∧ N.excess D q (L ∩ H) H X = c} (N.form q (fun (e : Fin N.m) => (↑(D e) : ℤ)) (L ∩ H) H up) ∧ IsLeast {c : ℚ | ∃ (Z : DynamicFlows.Path N), N.closing H Z ∧ N.excess D N.newCap H Finset.univ Z = c} (N.form N.newCap (fun (e : Fin N.m) => (↑(D e) : ℤ)) H Finset.univ last)"
+    },
+    {
+      "name": "DynamicFlows.transitionSides",
+      "statement": "∀ (N : DynamicFlows.Net), N.cap N.changed ≤ N.newCap → ∃ (l : ℚ) (h : ℚ) (p : ℚ) (L : DynamicFlows.SourceSide N) (H : DynamicFlows.SourceSide N), N.staticMin false l ∧ N.staticMin true h ∧ N.cap N.changed ≤ p ∧ p ≤ N.newCap ∧ p = N.cap N.changed + (h - l) ∧ N.opt (N.cap N.changed) L ∧ N.opt N.newCap H ∧ (∀ (S : DynamicFlows.SourceSide N), N.opt (N.cap N.changed) S → L ⊆ S) ∧ (∀ (S : DynamicFlows.SourceSide N), N.opt N.newCap S → S ⊆ H) ∧ N.opt p L ∧ N.opt p H ∧ N.opt p (L ∩ H) ∧ N.opt p (L ∪ H) ∧ N.atRate p L = h ∧ N.atRate p H = h ∧ (L ⊆ H ∨ N.src N.changed ∈ L ∧ N.dst N.changed ∉ L ∧ N.src N.changed ∉ H ∧ N.dst N.changed ∉ H)",
+      "statement_sha256": "ba32aea39dedb6c4135af77d5ad1f90e081decfcc790816a2ead52f9f446b3c3"
+    },
+    {
+      "name": "DynamicFlows.windowIntegrable",
+      "statement": "∀ (N : DynamicFlows.Net) (A B : ℝ) (X : DynamicFlows.Cut N), N.valid X → ∀ (e : Fin N.m), MeasureTheory.Integrable (N.window A B X e) MeasureTheory.volume",
+      "statement_sha256": "637591f8380107a6e9e3ab917a2c5c301937b863262a80431d1159e2f7017a70"
+    },
+    {
+      "name": "DynamicFlows.zeroDelaySolution",
+      "statement": "∀ (N : DynamicFlows.Net),\n  (∀ (e : Fin N.m), N.delay e = 0) →\n    ∃ (σ : Fin N.n → DynamicFlows.Side),\n      DynamicFlows.uniformDirection σ ∧\n        have X := fun (v : Fin N.n) => (σ v).times;\n        N.valid X ∧ (∃ (a : ℝ) (b : ℝ), a < b ∧ N.tails X a b) ∧ N.stable X ∧ N.extension X 0 ∧ ∀ (A B : ℝ), N.minimum A B X",
+      "statement_sha256": "e50dee3075f71fd83aed1895719ab7eed9635b9a5e6813ef28f69f080e64eae6"
+    }
+  ]
+}

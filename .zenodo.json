@@ -1,0 +1,40 @@
+{
+  "title": "Polynomial-time minimum cuts over all time with one capacity change",
+  "upload_type": "software",
+  "description": "One arc of a finite network changes its capacity once. All capacities, transit times and the change time are rational. The formalization proves that a minimum cut over all time can be computed in time polynomial in the length of the binary input, with the surrounding network retained. In the computed cut each vertex switches sides at most once and all switches have the same direction. On every bounded interval it agrees with an optimal cut of every sufficiently padded window. The optimal cost of such windows is affine in their two ends, with a computed rational intercept. A network of two paths shows that no such cut need exist if the central interval must also be optimal in isolation. The proofs cover arbitrary measurable competitors. They concern cuts and give no maximum flow. The 65 compared theorems use the standard Lean axioms. AI systems constructed the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "network flows",
+    "minimum cuts",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.SAND.2026.23",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s10479-026-07461-x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0041-5553(80)90061-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

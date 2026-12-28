@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "unique_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "unique_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "outside",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "saving": {
+      "auxiliary": false,
+      "key": "saving",
+      "note": "Saving on the last unit when only the incoming arc fits",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    }
+  }
+}

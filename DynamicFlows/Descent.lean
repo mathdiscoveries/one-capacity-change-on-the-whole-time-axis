@@ -41,7 +41,8 @@ def energy (E : List Arc) (t : ℕ → ℤ) : ℤ :=
 /-- The potential stored in a list, zero by default. -/
 def pot (t : List ℤ) (i : ℕ) : ℤ := t.getD i 0
 
-/-- Decrease of the cost of `e` when its difference falls by `m`. -/
+/-- The nonnegative part of the cost decrease when `m` is subtracted from the
+potential difference. For `m ≥ 0` this is the exact decrease. -/
 def dip (e : Arc) (t : List ℤ) (m : ℤ) : ℕ :=
   (hinge e.2.2.1 e.2.2.2 (pot t e.2.1 - pot t e.1) -
     hinge e.2.2.1 e.2.2.2 (pot t e.2.1 - pot t e.1 - m)).toNat

@@ -108,7 +108,7 @@ theorem noFreshWindow (a b l u A B : ℝ) (X Y : Fin 5 → Set ℝ)
   have out := (hrg ⟨by linarith, by linarith⟩).2.2
   exact out ((eq (3 : Fin 5) _ ⟨by linarith, by linarith⟩).mp (hrl hr))
 
-/-- The two disjoint paths refute existence with fresh finite boundaries. -/
+/-- The two internally vertex-disjoint paths refute existence with fresh finite boundaries. -/
 theorem freshImpossible : freshClaim := by
   rintro ⟨X,a,b,_,tails,small,extend⟩
   obtain ⟨A,B,ha,hb,_,Y,large,eq⟩ :=

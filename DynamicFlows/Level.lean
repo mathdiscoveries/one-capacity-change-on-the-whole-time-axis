@@ -35,7 +35,8 @@ theorem heldLe (X : Path N) (c c' : ℤ) (v : Fin N.n) : held X c c' v ≤ (c' -
   rw [← Int.card_Ico]
   exact Finset.card_filter_le _ _
 
-/-- Vertices held less than the whole interval, counted by levels. -/
+/-- For one occupation count `z`, the number of levels below `T` missing that
+vertex is the truncated difference `T − z`. -/
 theorem levelCount (z T : ℕ) :
     ((Finset.range T).filter fun y => ¬ y < z).card = T - z := by
   rw [show (Finset.range T).filter (fun y => ¬ y < z) = Finset.Ico z T by

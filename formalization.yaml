@@ -54,9 +54,9 @@ sources:
     id: "https://doi.org/10.1016/0041-5553(80)90061-0"
     type: paper
     location: "https://doi.org/10.1016/0041-5553(80)90061-0"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "The written proof uses the 1980 polynomial bit bound. The Lean proof uses integer descent."
+    note: "The written proof uses Khachiyan's 1980 polynomial-time theorem and bit bound for rational linear programming to solve the four transition problems. The Lean proofs of DynamicFlows.surrounding (C64) and DynamicFlows.oneChange (C65) use integer descent for this step. DynamicFlows.layersData verifies the computed switch times using DynamicFlows.solveNet, DynamicFlows.solveSpec and DynamicFlows.descend_spec."
 related_formalizations: []
 status:
   scope: "The two algorithmic main claims are proved for arbitrary nonnegative rational delays and either sign of the change. The third main claim, the fresh-boundary impossibility, is proved for one explicit two-path network. All 65 compared theorems use pure-kernel proofs, with 65 intentional sorry placeholders only in Challenge.lean. No theorem has an unproved hypothesis standing for an external result."
@@ -75,7 +75,7 @@ automation:
         hardware: "cloud build VM"
       prompting_notes: "The specification retains both readings of finite-window optimality. Raw prompt and session transcripts are not archived."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "Lean computes the extreme static cuts by breaking ties with modified weights and using capacity-scaling residual augmentations. It finds transition times by integer descent. The companion proof solves the continuous transition problems by linear programming for nonnegative arc weights. The identities for Net.form and its integer minimum also allow a negative rate p on the changed arc under their stated hypotheses. All other arc weights are nonnegative. Its time bound is a polynomial with no stated degree. No strongly polynomial algorithm, maximum flow or general result for insufficiently padded windows is claimed."
 review:

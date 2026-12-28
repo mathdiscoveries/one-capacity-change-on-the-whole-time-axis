@@ -461,7 +461,7 @@ theorem noFreshWindow (a b l u A B : ℝ) (X Y : Fin 5 → Set ℝ)
     : ¬ (twoPaths.minimum a b X ∧ twoPaths.minimum A B Y ∧ twoPaths.agree X Y l u) := by
   sorry
 
-/-- The two disjoint paths refute existence with fresh finite boundaries. -/
+/-- The two internally vertex-disjoint paths refute existence with fresh finite boundaries. -/
 theorem freshImpossible : freshClaim := by
   sorry
 
@@ -819,8 +819,8 @@ def Net.starts (N : Net) (L : SourceSide N) (t : Fin N.n → ℤ) : Prop :=
 def Net.stops (N : Net) (H : SourceSide N) (t : Fin N.n → ℤ) : Prop :=
   t N.t = 0 ∧ ∀ v ∉ H, t v ≤ 0
 
-/-- Optimal switch times of the four layers. The first two endpoint problems
-use the original and the final rate. The middle layers use the balancing rate. -/
+/-- Optimal switch times of the four layers. The first and last layers use
+the original and final rates, respectively. The middle layers use the balancing rate. -/
 structure Layers (N : Net) (D : Fin N.m → ℕ) (q : ℚ) (L H : SourceSide N)
     (first down up last : Fin N.n → ℤ) : Prop where
   starts : N.starts L first
@@ -834,7 +834,9 @@ structure Layers (N : Net) (D : Fin N.m → ℕ) (q : ℚ) (L H : SourceSide N)
   lastMin : ∀ t, N.stops H t → N.excess D N.newCap H Finset.univ (rise H Finset.univ last) ≤
     N.excess D N.newCap H Finset.univ (rise H Finset.univ t)
 
-/-- The intercept in units of the grid. -/
+/-- The sum of the four excesses at the supplied times. With balanced cuts,
+minimizing layers and compatible delays on a positive grid, this is the affine
+intercept in grid units. -/
 def Net.charges (N : Net) (D : Fin N.m → ℕ) (q : ℚ) (L H : SourceSide N)
     (first down up last : Fin N.n → ℤ) : ℚ :=
   N.excess D (N.cap N.changed) ∅ L (rise ∅ L first) +

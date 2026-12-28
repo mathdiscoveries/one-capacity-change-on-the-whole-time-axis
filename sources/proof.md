@@ -1,7 +1,7 @@
 # A static tie and four transition costs
 
 We prove the theorem of target.md. The distinction about I matters even
-for disjoint paths. We first solve the whole-line optimization with its
+for internally vertex-disjoint paths. We first solve the whole-line optimization with its
 finite extension requirement, then address the alternative literal reading.
 
 Translate the change to time zero. Assume an increase on arc (a,b) of

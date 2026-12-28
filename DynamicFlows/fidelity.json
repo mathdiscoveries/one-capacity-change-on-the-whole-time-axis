@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "tcs",
-  "sources_sha256": "0b6e53dd73e7a8dcd9b93c664d0869586e5f608c7fb64404824faaa7c29a004c",
+  "sources_sha256": "cf923b5d9e501f6343363533bb9b7d3e71e2b67e19f56bd10ccb012e9e17a6cb",
   "scope": {
     "axiom_reports": 690,
     "specification_definitions": 72,
@@ -1592,5 +1592,6 @@
       "fidelity": "exact",
       "notes": "A single polynomial TM2 function returns the vertex list with validity and padded agreement. Uniform direction and an intercept are absent from this output contract."
     }
-  ]
+  ],
+  "shipped_source_files": 40
 }

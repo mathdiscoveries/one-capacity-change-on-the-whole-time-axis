@@ -1,4 +1,4 @@
-# Polynomial-time minimum cuts over all time with one capacity change
+# One capacity change on the whole time axis
 
 One arc of a network changes its capacity once. This package proves that a minimum cut over all time can be computed in polynomial time when the surrounding network is retained. The input consists of rational capacities, transit times and a rational change time.
 

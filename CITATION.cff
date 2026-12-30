@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this formalization using the following metadata."
-title: "Polynomial-time minimum cuts over all time with one capacity change"
+title: "One capacity change on the whole time axis"
 type: software
 authors:
   - family-names: Hughes
